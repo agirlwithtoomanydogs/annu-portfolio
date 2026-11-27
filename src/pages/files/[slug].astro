@@ -6,6 +6,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArtifactCard from '../../components/lifecycle/ArtifactCard.astro';
+import RedactedDeck from '../../components/files/RedactedDeck.astro';
 import LedgerCounter from '../../components/ledger/LedgerCounter.astro';
 import site from '../../content/data/site.json';
 import lc from '../../content/data/lifecycle.json';
@@ -26,6 +27,12 @@ interface Props { file: CollectionEntry<'files'>; next: CollectionEntry<'files'>
 const { file, next } = Astro.props;
 const d = file.data;
 const t = site.casePage;
+// Funnel bars use a log scale so 520 and 1 can share a chart and both stay visible.
+const funnelWidth = (v: string, max: string) => {
+  const n = parseFloat(v), m = parseFloat(max);
+  return `${Math.max(4, (Math.log(n + 1) / Math.log(m + 1)) * 100).toFixed(1)}%`;
+};
+const phaseSize = (v: string, max: string) => `${(Math.sqrt(parseFloat(v) / parseFloat(max)) * 100).toFixed(1)}%`;
 const onRecord = testimonials.items.filter((q) => q.file === file.id);
 const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suffix}` : '';
 ---
@@ -109,6 +116,68 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
             </li>
           ))}
         </ol>
+      </section>
+    )}
+
+    <!-- Client story: a funnel -->
+    {d.story && (
+      <section class="wrap case-story" aria-labelledby="story-title">
+        <h2 class="t-label case-section-label" id="story-title">{d.story.label}</h2>
+        <p class="case-story__title" data-reveal>{d.story.title}</p>
+        <ol class="case-story__funnel">
+          {d.story.steps.map((st, i) => (
+            <li class:list={[{ 'is-last': i === d.story!.steps.length - 1 }]} data-reveal>
+              <span class="case-story__value">{st.value}</span>
+              <span class="case-story__label t-label">{st.label}</span>
+              <span class="case-story__bar" aria-hidden="true"><span style={`width:${funnelWidth(st.value, d.story!.steps[0].value)}`}></span></span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Phased rollout -->
+    {d.phases && (
+      <section class="wrap case-phases" aria-labelledby="phases-title">
+        <h2 class="t-label case-section-label" id="phases-title">{d.phases.label}</h2>
+        <ol class="case-phases__list">
+          {d.phases.steps.map((st, i) => (
+            <li data-reveal>
+              <span class="case-phases__dot" aria-hidden="true"><span style={`width:${phaseSize(st.value, d.phases!.steps[d.phases!.steps.length - 1].value)}`}></span></span>
+              <span class="case-phases__value">{st.value}</span>
+              <span class="t-label">{String(i + 1).padStart(2, '0')} · {st.label}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Decks: a fanned stack, plus a plain index so nothing depends on hover -->
+    {d.decks && (
+      <section class="case-decks" aria-labelledby="decks-title">
+        <div class="case-decks__fan" data-deck-fan>
+          {d.decks.map((dk, i) => (
+            <div class="case-decks__item" style={`--i:${i - (d.decks!.length - 1) / 2};--ai:${Math.abs(i - (d.decks!.length - 1) / 2)}`} data-deck-item={i}>
+              <RedactedDeck {...dk} index={i} />
+            </div>
+          ))}
+        </div>
+        <div class="wrap">
+          <h2 class="t-label case-section-label" id="decks-title">{site.decks.indexLabel}</h2>
+          <ol class="case-decks__index">
+            {d.decks.map((dk, i) => (
+              <li data-deck-row={i}>
+                <span class="case-decks__no">{String(i + 1).padStart(2, '0')}</span>
+                <span class="case-decks__company">{dk.company}</span>
+                <span class="case-decks__purpose">{dk.purpose}</span>
+                <span class="case-decks__role">{dk.role}</span>
+                <a class="case-decks__req" href={`mailto:${site.meta.email}?subject=${encodeURIComponent(`${site.decks.subjectPrefix} ${dk.company}: ${dk.purpose.replace(/[“”]/g, '')}`)}`}>
+                  {site.decks.request} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     )}
 
@@ -303,6 +372,71 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
   .case-record__name { color: var(--pearl); font-weight: 500; }
   @media (max-width: 767px) {
     .case-record__item blockquote, .case-record__item figcaption { grid-column: 1 / -1; }
+  }
+
+  /* ---------- Story funnel ---------- */
+  .case-story { padding-bottom: clamp(4rem, 10vh, 7rem); }
+  .case-story__title { margin-top: 2rem; font-size: clamp(1.75rem, 3.2vw, 3rem); letter-spacing: -0.04em; font-weight: 500; color: var(--pearl); max-width: none; }
+  .case-story__funnel { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.9rem; }
+  .case-story__funnel li { display: grid; grid-template-columns: 7rem 12rem 1fr; align-items: center; gap: 1.5rem; }
+  .case-story__value { font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -0.04em; font-weight: 500; color: var(--pearl); line-height: 1; }
+  .case-story__label { color: var(--pearl-dim); }
+  .case-story__bar { height: 10px; background: var(--ink-raised); border-radius: 5px; overflow: hidden; }
+  .case-story__bar span { display: block; height: 100%; background: var(--pearl-dim); border-radius: 5px; }
+  .case-story__funnel li.is-last .case-story__value { color: var(--accent); }
+  .case-story__funnel li.is-last .case-story__bar span { background: var(--accent); }
+
+  /* ---------- Phases ---------- */
+  .case-phases { padding-bottom: clamp(4rem, 10vh, 7rem); }
+  .case-phases__list { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); position: relative; }
+  .case-phases__list::before { content: ''; position: absolute; left: 3.5rem; right: 10%; top: 3.5rem; height: 1px; background: var(--line); }
+  .case-phases__list li { position: relative; display: grid; gap: 0.6rem; justify-items: start; }
+  .case-phases__dot { position: relative; width: 7rem; height: 7rem; display: grid; place-items: center; }
+  .case-phases__dot span { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--pearl-dim); background: var(--ink); }
+  .case-phases__list li:last-child .case-phases__dot span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--ink)); }
+  .case-phases__value { font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -0.05em; font-weight: 500; line-height: 0.9; color: var(--pearl); }
+
+  /* ---------- Decks ---------- */
+  .case-decks { padding-block: clamp(3rem, 8vh, 5rem) clamp(4rem, 10vh, 7rem); overflow: hidden; }
+  .case-decks__fan { display: flex; justify-content: center; padding: 3rem var(--margin) 8rem; }
+  .case-decks__item {
+    flex: 0 0 auto;
+    width: clamp(13rem, 20vw, 19rem);
+    margin-left: clamp(-6rem, -5.5vw, -3rem);
+    transform: translateY(calc(var(--ai) * 1.25rem)) rotate(calc(var(--i) * 5deg));
+    transition: transform var(--dur-base) var(--ease-out);
+    position: relative;
+  }
+  .case-decks__item:first-child { margin-left: 0; }
+  /* In the stack, the next card covers each card's right side: keep its stamp in the visible part */
+  .case-decks__item:not(:last-child) :global(.rdeck__stamp) { left: 40%; }
+  .case-decks__item:hover, .case-decks__item:focus-within, .case-decks__item.is-lit { transform: translateY(-1.75rem) rotate(0deg); z-index: 5; }
+  .case-decks__index { list-style: none; padding: 0; margin: 0; }
+  .case-decks__index li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--dur-quick);
+  }
+  .case-decks__index li.is-lit .case-decks__company { color: var(--accent); }
+  .case-decks__no { font-family: var(--font-mono); font-size: var(--step-label); color: var(--accent); }
+  .case-decks__company { color: var(--pearl); font-weight: 500; transition: color var(--dur-quick); }
+  .case-decks__purpose, .case-decks__role { color: var(--pearl-dim); font-size: 0.9375rem; }
+  .case-decks__req { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pearl); white-space: nowrap; border-bottom: 1px solid var(--accent); padding-bottom: 0.15rem; }
+  .case-decks__req span { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .case-story__funnel li { grid-template-columns: 4.5rem 1fr; }
+    .case-story__bar { grid-column: 1 / -1; }
+    .case-phases__list { grid-template-columns: 1fr; }
+    .case-phases__list::before { display: none; }
+    .case-decks__fan { flex-direction: column; align-items: center; gap: 1.25rem; padding-block: 1rem 3rem; }
+    .case-decks__item { margin-left: 0; width: min(100%, 24rem); transform: none; }
+    .case-decks__index li { grid-template-columns: 2.5rem 1fr; }
+    .case-decks__purpose, .case-decks__role, .case-decks__req { grid-column: 2; }
   }
 
   /* ---------- Next ---------- */

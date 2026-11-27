@@ -12,9 +12,20 @@ import { prefersReducedMotion } from './reduced-motion';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
+/** Deck stack ↔ deck index: hovering either lights its partner (works without motion too). */
+function linkDecks(page: HTMLElement) {
+  page.querySelectorAll<HTMLElement>('[data-deck-item], [data-deck-row]').forEach((el) => {
+    const i = el.dataset.deckItem ?? el.dataset.deckRow;
+    const pair = page.querySelectorAll(`[data-deck-item="${i}"], [data-deck-row="${i}"]`);
+    el.addEventListener('mouseenter', () => pair.forEach((p) => p.classList.add('is-lit')));
+    el.addEventListener('mouseleave', () => pair.forEach((p) => p.classList.remove('is-lit')));
+  });
+}
+
 export function initCasePage() {
   const page = document.querySelector<HTMLElement>('[data-case]');
   if (!page) return;
+  linkDecks(page);
   const curtain = document.querySelector<HTMLElement>('[data-curtain]');
   const fromFolder = document.documentElement.classList.contains('from-folder');
 

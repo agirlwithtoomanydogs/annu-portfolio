@@ -20,10 +20,12 @@ chapters:
   - title: New initiatives
     body: "Growth for new launches, including corporate comms, investor relations and GTM for an Alternative Investment Fund in entertainment (AIF decks, “Financing for Movies”), the BI Wallet announcement and channel partner material."
     result: { value: ₹300 Cr + ₹200 Cr, caption: "BetterInvest Media & Entertainment Fund (AIF Cat II, close-ended). Fund size plus green-shoe option." }
-  - title: Hindi market
-    body: Business development for the Hindi-speaking market.
-  - title: Performance creative
-    body: Creative strategy for PPC.
+  - title: Bollywood, in person
+    body: "Business development for the Hindi-speaking market. I was chosen to fly to Mumbai and meet Bollywood production houses for BetterInvest, to find out first-hand whether invoice discounting was something they needed, and how it could help them."
+    result: { value: Mumbai, caption: "Face to face with production houses, testing demand for invoice discounting." }
+  - title: The Meta ads engine
+    body: "Owned the entire creative strategy for BetterInvest's Meta ads: the paid lead engine that fuelled the platform's growth."
+    result: { value: ₹100 Cr → ₹500 Cr+, caption: "The GTV climb those leads helped fuel." }
 results:
   - { value: "+40%", caption: "engagement across social, newsletters and investor campaigns" }
   - { value: "+35%", caption: "audience engagement from webinars, case studies and website revamps" }

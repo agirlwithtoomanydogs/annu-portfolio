@@ -17,6 +17,8 @@ const card = z.object({
   value: z.string().optional(),
 });
 
+const step = z.object({ value: z.string(), label: z.string() });
+
 const files = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/files' }),
   schema: z.object({
@@ -38,6 +40,9 @@ const files = defineCollection({
     alsoOwned: z.array(z.string()).optional(),
     artifacts: z.array(card).optional(),
     ledger: z.object({ from: z.number(), to: z.number(), prefix: z.string(), suffix: z.string() }).optional(),
+    story: z.object({ label: z.string(), title: z.string(), steps: z.array(step) }).optional(),
+    phases: z.object({ label: z.string(), steps: z.array(step) }).optional(),
+    decks: z.array(z.object({ company: z.string(), purpose: z.string(), role: z.string() })).optional(),
   }),
 });
 

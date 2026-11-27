@@ -180,8 +180,13 @@ Intro: "Most marketers own a stage. I own the journey."
   2. **New initiatives**: growth for new launches incl. corporate comms, investor relations
      and GTM for an Alternative Investment Fund in entertainment (AIF decks, "Financing for
      Movies"), BI Wallet announcement, channel partner material.
-  3. **Hindi market**: business development for the Hindi-speaking market.
-  4. **Performance creative**: creative strategy for PPC.
+  3. **Bollywood, in person** (expanded by Annu in Step 5): business development for the
+     Hindi-speaking market. Annu was chosen to fly to Mumbai and meet Bollywood production
+     houses for BetterInvest, to find out first-hand whether invoice discounting was something
+     they needed and how it could help them.
+  4. **The Meta ads engine** (expanded by Annu in Step 5): owned the entire creative strategy
+     for BetterInvest's Meta ads, the paid lead engine that fuelled the growth from ₹100 Cr to
+     ₹500 Cr+ GTV.
 - Supporting results: +40% engagement across social, newsletters and investor campaigns;
   +35% audience engagement and +20% lead-to-client conversion from webinars, case studies
   and website revamps; founder personal branding; escalation communications.
@@ -220,6 +225,8 @@ Intro: "Most marketers own a stage. I own the journey."
 - CredX investor deck (sister brand of Jobscoot), Geniffy pitch deck, BetterInvest AIF decks,
   "Financing for Movies" deck, company overview decks. **All blurred + stamped.**
 - Show as a fanned stack; each card hover-reveals: company, purpose, Annu's role.
+  Built in Step 5 as a fanned stack plus a plain index (company · purpose · role · request access),
+  so nothing depends on hover. Role wording per deck is Claude's draft: confirm with Annu.
 
 ### The Ledger (selected numbers)
 Large display numbers, mono captions, silver accents:

@@ -89,6 +89,15 @@
     "resultsLabel": "What else moved",
     "alsoLabel": "Also owned",
     "nextLabel": "Next file",
-    "pending": "In preparation"
+    "pending": "In preparation",
+    "storyLabel": "Proof, one client at a time"
+  },
+  "decks": {
+    "subjectPrefix": "Deck request:",
+    "indexLabel": "The decks",
+    "company": "Company",
+    "purpose": "Purpose",
+    "role": "My role",
+    "request": "Request access"
   }
 }

@@ -1,0 +1,107 @@
+---
+/**
+ * Redacted deck (CLAUDE.md §7.5). Never readable: blurred slide shapes (no real image is
+ * ever shipped sharp), a black redaction bar, and a rotated mauve stamp.
+ * Hover: one scan-line sweep. Click: opens a pre-filled "request access" email.
+ * When real thumbnails arrive they must come from raw-assets/confidential via the
+ * prepare-assets script, which only ever outputs pre-blurred files.
+ */
+import site from '../../content/data/site.json';
+import lc from '../../content/data/lifecycle.json';
+
+interface Props { company: string; purpose: string; role: string; index: number }
+const { company, purpose, role, index } = Astro.props;
+
+const subject = `${site.decks.subjectPrefix} ${company}: ${purpose.replace(/[“”]/g, '')}`;
+const href = `mailto:${site.meta.email}?subject=${encodeURIComponent(subject)}`;
+// Vary the blurred layout per deck so the stack doesn't look cloned.
+const layouts = [
+  ['l8 t14 w55 h14', 'l8 t36 w38 h8', 'l60 t34 w30 h50 hi', 'l8 t56 w44 h26'],
+  ['l8 t12 w40 h10', 'l8 t30 w84 h40 hi', 'l8 t76 w30 h8', 'l46 t76 w46 h8'],
+  ['l50 t12 w42 h70 hi', 'l8 t16 w36 h12', 'l8 t36 w30 h8', 'l8 t52 w34 h28'],
+  ['l8 t14 w84 h12', 'l8 t36 w26 h44', 'l38 t36 w26 h44 hi', 'l68 t36 w24 h44'],
+  ['l8 t10 w30 h80 hi', 'l44 t16 w48 h12', 'l44 t36 w40 h8', 'l44 t52 w48 h30'],
+];
+const shapes = layouts[index % layouts.length];
+---
+
+<a class="rdeck" href={href} data-deck={index} aria-label={`${company}, ${purpose}. ${lc.stamp}. Request access by email.`}>
+  <span class="rdeck__slide" aria-hidden="true">
+    <span class="rdeck__blur">
+      {shapes.map((c) => <span class={`sh ${c}`} />)}
+    </span>
+    <span class="rdeck__bar"></span>
+    <span class="rdeck__stamp">
+      {lc.stamp.split(' · ').map((part, i) => <span class={i === 0 ? 'big' : ''}>{part}</span>)}
+    </span>
+    <span class="rdeck__scan"></span>
+  </span>
+</a>
+
+<style>
+  .rdeck {
+    display: block;
+    position: relative;
+    border-radius: 6px;
+    background: #1C1D20;
+    padding: 0.6rem;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.95);
+    border: 1px solid #2A2C30;
+  }
+  .rdeck__slide {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #26282C;
+  }
+  .rdeck__blur { position: absolute; inset: 0; filter: blur(12px); }
+  .sh { position: absolute; background: #5A5D63; border-radius: 4px; }
+  .sh.hi { background: #7A7D83; }
+  .l8 { left: 8%; } .l38 { left: 38%; } .l44 { left: 44%; } .l46 { left: 46%; } .l50 { left: 50%; } .l60 { left: 60%; } .l68 { left: 68%; }
+  .t10 { top: 10%; } .t12 { top: 12%; } .t14 { top: 14%; } .t16 { top: 16%; } .t30 { top: 30%; } .t34 { top: 34%; } .t36 { top: 36%; } .t52 { top: 52%; } .t56 { top: 56%; } .t76 { top: 76%; }
+  .w24 { width: 24%; } .w26 { width: 26%; } .w30 { width: 30%; } .w34 { width: 34%; } .w36 { width: 36%; } .w38 { width: 38%; } .w40 { width: 40%; } .w42 { width: 42%; } .w44 { width: 44%; } .w46 { width: 46%; } .w48 { width: 48%; } .w55 { width: 55%; } .w84 { width: 84%; }
+  .h8 { height: 8%; } .h10 { height: 10%; } .h12 { height: 12%; } .h14 { height: 14%; } .h26 { height: 26%; } .h28 { height: 28%; } .h30 { height: 30%; } .h40 { height: 40%; } .h44 { height: 44%; } .h50 { height: 50%; } .h70 { height: 70%; } .h80 { height: 80%; }
+
+  .rdeck__bar { position: absolute; left: 7%; right: 28%; top: 20%; height: 15%; background: var(--redact); }
+  .rdeck__stamp {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.45rem 0.75rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    background: rgba(16, 17, 18, 0.6);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) rotate(-7deg);
+  }
+  .rdeck__stamp .big { font-size: 0.8125rem; letter-spacing: 0.16em; font-weight: 500; }
+
+  /* One-pass scan line on hover / focus */
+  .rdeck__scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30%;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent) 80%, color-mix(in srgb, var(--accent) 70%, transparent) 100%);
+    transform: translateY(-110%);
+    pointer-events: none;
+  }
+  .rdeck:hover .rdeck__scan,
+  .rdeck:focus-visible .rdeck__scan { animation: scan 0.9s var(--ease-in-out) 1; }
+  @keyframes scan { to { transform: translateY(380%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rdeck:hover .rdeck__scan, .rdeck:focus-visible .rdeck__scan { animation: none; }
+  }
+</style>
