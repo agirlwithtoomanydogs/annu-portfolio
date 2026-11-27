@@ -1,0 +1,162 @@
+---
+/**
+ * One format on the Range table, drawn in miniature with CSS until real samples arrive.
+ * Only titles verified in CLAUDE.md appear as text; everything else is neutral lines.
+ */
+interface Item { kind: string; label: string; w: number; title?: string; cta?: string; note?: string }
+interface Props { item: Item; index: number }
+const { item, index } = Astro.props;
+const dark = ['deck', 'long', 'short', 'meta'].includes(item.kind);
+---
+
+<button
+  type="button"
+  class:list={['rcard', `rcard--${item.kind}`, { 'rcard--dark': dark }]}
+  style={`--w:${item.w}px`}
+  data-range-card={index}
+  aria-label={`${item.label}: open larger`}
+>
+  <span class="rcard__art" aria-hidden="true">
+    {item.kind === 'deck' && (<>
+      <span class="r-blur"><span class="b1" /><span class="b2" /><span class="b3 hi" /></span>
+      <span class="r-redact" /><span class="r-stamp">Confidential</span>
+    </>)}
+    {item.kind === 'newsletter' && (<>
+      <span class="r-title">{item.title}</span>
+      <span class="r-line w90" /><span class="r-line w70" /><span class="r-block" /><span class="r-line w80" /><span class="r-line w60" />
+    </>)}
+    {item.kind === 'webinar' && (<>
+      <span class="r-kicker">Live</span><span class="r-title big">{item.title}</span>
+      <span class="r-row"><span class="r-avatar" /><span class="r-avatar" /><span class="r-avatar" /></span>
+    </>)}
+    {item.kind === 'ebook' && (<>
+      <span class="r-spine" /><span class="r-line w70 thick" /><span class="r-line w50 thick" /><span class="r-block tall" />
+    </>)}
+    {item.kind === 'onepager' && (<>
+      <span class="r-line w60 thick" />
+      <span class="r-cols"><span><span class="r-line w90" /><span class="r-line w80" /><span class="r-line w90" /></span><span><span class="r-block" /></span></span>
+      <span class="r-line w90" /><span class="r-line w70" />
+    </>)}
+    {item.kind === 'carousel' && (<>
+      <span class="r-title big">{item.title}</span>
+      <span class="r-dots"><span class="on" /><span /><span /><span /><span /></span>
+    </>)}
+    {item.kind === 'meta' && (<>
+      <span class="r-block photo" /><span class="r-line w70 light" /><span class="r-btn">{item.cta}</span>
+    </>)}
+    {item.kind === 'whatsapp' && (<>
+      <span class="r-bubble in"><span class="r-line w90" /><span class="r-line w60" /></span>
+      <span class="r-bubble out"><span class="r-line w80" /></span>
+      <span class="r-bubble in"><span class="r-block small" /></span>
+    </>)}
+    {item.kind === 'ppc' && (<>
+      <span class="r-banner"><span class="r-line w60 thick" /><span class="r-line w40" /></span><span class="r-btn">{item.cta}</span>
+    </>)}
+    {(item.kind === 'short' || item.kind === 'long') && (<>
+      <span class="r-play" /><span class="r-progress"><span /></span>
+    </>)}
+    {item.kind === 'whitepaper' && (<>
+      <span class="r-kicker">Whitepaper</span><span class="r-title">{item.title}</span>
+      <span class="r-line w90" /><span class="r-line w90" /><span class="r-line w70" /><span class="r-line w90" /><span class="r-line w50" />
+    </>)}
+    {item.kind === 'technical' && (<>
+      <span class="r-code"><span class="w60" /><span class="w80 ind" /><span class="w50 ind" /><span class="w70 ind" /><span class="w40" /></span>
+    </>)}
+    {item.kind === 'blog' && (<>
+      <span class="r-block" /><span class="r-title">{item.title}</span><span class="r-line w90" /><span class="r-line w70" />
+    </>)}
+    {item.kind === 'meme' && (<>
+      <span class="r-line w80 thick center" /><span class="r-block photo light" /><span class="r-line w60 thick center" />
+    </>)}
+    {item.kind === 'writing' && (<>
+      <span class="r-quote">“</span><span class="r-line w90" /><span class="r-line w80" /><span class="r-line w90" /><span class="r-line w40" />
+    </>)}
+  </span>
+  <span class="rcard__label">{item.label}</span>
+</button>
+
+<style>
+  .rcard {
+    width: var(--w);
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.75rem 0.75rem 0.6rem;
+    background: var(--pearl);
+    color: var(--ink);
+    border-radius: 4px;
+    text-align: left;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 24px 44px -22px rgba(0, 0, 0, 0.9);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .rcard:active { cursor: grabbing; }
+  .rcard--dark { background: #1C1D20; color: var(--pearl); border: 1px solid #2A2C30; }
+  .rcard__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #55585D;
+    padding-top: 0.5rem;
+    border-top: 1px solid #D9D6D0;
+  }
+  .rcard--dark .rcard__label { color: var(--pearl-dim); border-color: #2C2E32; }
+
+  .rcard__art { position: relative; display: grid; gap: 0.4rem; align-content: start; overflow: hidden; border-radius: 2px; pointer-events: none; }
+
+  /* Aspect per format */
+  .rcard--deck .rcard__art, .rcard--webinar .rcard__art, .rcard--long .rcard__art, .rcard--ppc .rcard__art { aspect-ratio: 16 / 9; }
+  .rcard--carousel .rcard__art, .rcard--meta .rcard__art, .rcard--meme .rcard__art { aspect-ratio: 1; }
+  .rcard--short .rcard__art { aspect-ratio: 9 / 16; }
+  .rcard--ebook .rcard__art, .rcard--onepager .rcard__art, .rcard--whitepaper .rcard__art, .rcard--newsletter .rcard__art, .rcard--writing .rcard__art, .rcard--whatsapp .rcard__art { aspect-ratio: 3 / 4; }
+  .rcard--technical .rcard__art, .rcard--blog .rcard__art { aspect-ratio: 4 / 3; }
+
+  /* Primitives */
+  .r-line { display: block; height: 5px; border-radius: 3px; background: #D3D0CA; }
+  .r-line.thick { height: 9px; background: #B9B6B0; }
+  .r-line.light { background: #4A4D52; }
+  .r-line.center { justify-self: center; }
+  .w40 { width: 40%; } .w50 { width: 50%; } .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
+  .r-block { display: block; height: 3.2rem; border-radius: 2px; background: linear-gradient(135deg, #CFCBC4, #E4E1DB); }
+  .r-block.tall { height: auto; flex: 1; min-height: 4rem; }
+  .r-block.small { height: 2.2rem; width: 70%; }
+  .r-block.photo { height: auto; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #3A3D42, #26282C); }
+  .r-block.photo.light { background: linear-gradient(135deg, #C4C0B9, #E2DFD9); }
+  .r-title { font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .r-title.big { font-size: 1.25rem; letter-spacing: -0.035em; }
+  .r-kicker { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); justify-self: start; padding: 0.1rem 0.35rem; border-radius: 2px; }
+
+  .r-blur { position: absolute; inset: 0; background: #26282C; filter: blur(8px); }
+  .r-blur span { position: absolute; background: #5A5D63; border-radius: 3px; }
+  .r-blur .b1 { left: 8%; top: 14%; width: 50%; height: 14%; } .r-blur .b2 { left: 8%; top: 40%; width: 36%; height: 30%; } .r-blur .b3 { left: 56%; top: 30%; width: 34%; height: 50%; background: #7A7D83; }
+  .r-redact { position: absolute; left: 6%; right: 32%; top: 20%; height: 15%; background: var(--redact); }
+  .r-stamp { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%) rotate(-7deg); border: 1.5px solid var(--accent); color: var(--accent); border-radius: 3px; padding: 0.15rem 0.45rem; font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(16, 17, 18, 0.6); }
+
+  .r-row { display: flex; gap: 0.3rem; margin-top: auto; }
+  .r-avatar { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #C4C0B9; }
+  .r-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); }
+  .rcard--ebook .rcard__art { padding-left: 12px; }
+  .r-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  .r-cols > span { display: grid; gap: 0.35rem; align-content: start; }
+  .r-dots { display: flex; gap: 0.25rem; margin-top: auto; }
+  .r-dots span { width: 5px; height: 5px; border-radius: 50%; background: #C4C0B9; }
+  .r-dots span.on { background: var(--ink); }
+  .rcard--carousel .rcard__art { align-content: space-between; padding: 0.4rem; }
+  .r-btn { justify-self: start; font-size: 0.6875rem; font-weight: 500; padding: 0.3rem 0.6rem; border-radius: 3px; background: var(--accent); color: var(--accent-ink); }
+  .r-bubble { display: grid; gap: 0.3rem; padding: 0.45rem 0.5rem; border-radius: 8px; max-width: 80%; }
+  .r-bubble.in { background: #E4E1DB; justify-self: start; border-top-left-radius: 2px; }
+  .r-bubble.out { background: color-mix(in srgb, var(--accent) 35%, var(--pearl)); justify-self: end; border-top-right-radius: 2px; width: 70%; }
+  .rcard--whatsapp .rcard__art { background: #EDEAE4; padding: 0.4rem; }
+  .r-banner { display: grid; gap: 0.35rem; align-content: center; padding: 0.5rem; background: #E4E1DB; border-radius: 2px; height: 70%; }
+  .rcard--ppc .rcard__art { grid-template-columns: 1fr auto; align-items: center; }
+  .rcard--short .rcard__art, .rcard--long .rcard__art { background: linear-gradient(160deg, #3A3D42, #1F2023); place-items: center; align-content: center; }
+  .r-play { width: 0; height: 0; border-left: 16px solid var(--pearl); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+  .r-progress { position: absolute; left: 8%; right: 8%; bottom: 8%; height: 3px; background: #4A4D52; border-radius: 2px; }
+  .r-progress span { display: block; width: 35%; height: 100%; background: var(--accent); border-radius: 2px; }
+  .r-code { display: grid; gap: 0.45rem; padding: 0.6rem; background: #1C1D20; border-radius: 3px; height: 100%; align-content: start; }
+  .r-code span { display: block; height: 5px; border-radius: 3px; background: #4A4D52; }
+  .r-code span.ind { margin-left: 12%; background: color-mix(in srgb, var(--accent) 45%, #4A4D52); }
+  .r-quote { font-size: 2.25rem; line-height: 0.6; color: var(--accent); font-weight: 500; }
+</style>

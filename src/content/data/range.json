@@ -1,0 +1,101 @@
+{
+  "count": "16 formats",
+  "hint": "Drag, toss, double-click to open",
+  "hintTouch": "Tap to open",
+  "request": "Samples on request",
+  "requestSubject": "Sample request:",
+  "close": "Close",
+  "items": [
+    {
+      "kind": "deck",
+      "label": "Investor decks",
+      "w": 250
+    },
+    {
+      "kind": "newsletter",
+      "label": "Newsletters",
+      "w": 200,
+      "title": "The BetterInvest Insider"
+    },
+    {
+      "kind": "webinar",
+      "label": "Webinar decks",
+      "w": 240,
+      "title": "Monthly webinar"
+    },
+    {
+      "kind": "ebook",
+      "label": "Ebooks & brochures",
+      "w": 170
+    },
+    {
+      "kind": "onepager",
+      "label": "One-pagers",
+      "w": 180
+    },
+    {
+      "kind": "carousel",
+      "label": "LinkedIn carousels",
+      "w": 210,
+      "title": "Most marketers own a stage."
+    },
+    {
+      "kind": "meta",
+      "label": "Meta creatives",
+      "w": 200,
+      "cta": "Learn more"
+    },
+    {
+      "kind": "whatsapp",
+      "label": "WhatsApp creatives",
+      "w": 190
+    },
+    {
+      "kind": "ppc",
+      "label": "PPC creatives",
+      "w": 260,
+      "cta": "Learn more"
+    },
+    {
+      "kind": "short",
+      "label": "Short-form video",
+      "w": 150,
+      "time": "0:30"
+    },
+    {
+      "kind": "long",
+      "label": "Long-form video",
+      "w": 260,
+      "time": "24:10"
+    },
+    {
+      "kind": "whitepaper",
+      "label": "Whitepapers",
+      "w": 180,
+      "title": "Legacy Network",
+      "note": "Legacy Network"
+    },
+    {
+      "kind": "technical",
+      "label": "Technical content",
+      "w": 230
+    },
+    {
+      "kind": "blog",
+      "label": "Blogs",
+      "w": 210,
+      "title": "Has BetterInvest ever defaulted?"
+    },
+    {
+      "kind": "meme",
+      "label": "Memes",
+      "w": 190
+    },
+    {
+      "kind": "writing",
+      "label": "Creative writing",
+      "w": 190
+    }
+  ],
+  "_note": "Mock cards use only titles verified in CLAUDE.md; everything else is neutral placeholder lines until real samples arrive from raw-assets."
+}
