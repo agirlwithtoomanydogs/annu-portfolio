@@ -6,7 +6,8 @@
       "value": "₹500 Cr+",
       "caption": "GTV, grown from ₹100 Cr during my tenure",
       "source": "BetterInvest",
-      "tier": 1
+      "tier": 1,
+      "countFrom": 100
     },
     {
       "value": "₹8.3 Cr",
@@ -23,11 +24,6 @@
       "value": "45%",
       "caption": "client onboarding lift from 30 case studies in 30 days",
       "source": "Blockwiz"
-    },
-    {
-      "value": "385,000",
-      "caption": "YouTube views in 7 days",
-      "source": "gDex"
     }
   ]
 }

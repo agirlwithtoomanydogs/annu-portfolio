@@ -1,9 +1,9 @@
 ---
 /**
- * File No. 06 · The Range (CLAUDE.md §7.6). Formats as paper cards on a dark table.
- * Default: a calm masonry grid (phones, reduced motion, no JS).
- * Desktop + fine pointer + motion: Matter.js is lazy-loaded as the section nears,
- * gravity off, high friction; drag and toss. Double-click (or Enter) opens a lightbox.
+ * File No. 06 · The Range. Sixteen formats as two crossing rails of paper cards that drift in
+ * opposite directions, speed up and steer with your scroll, slow to a stop on hover, and open
+ * on click (scripts/motion/range.ts). Effortless: nothing to drag, works the same on touch.
+ * Reduced motion: rails sit still and scroll sideways by hand.
  */
 import Folio from '../ui/Folio.astro';
 import RangeCard from './RangeCard.astro';
@@ -11,21 +11,38 @@ import site from '../../content/data/site.json';
 import range from '../../content/data/range.json';
 
 const section = site.sections.find((s) => s.id === 'range')!;
+const half = Math.ceil(range.items.length / 2);
+const rails = [range.items.slice(0, half), range.items.slice(half)].map((items, r) =>
+  items.map((item, j) => ({ item, index: r === 0 ? j : half + j })),
+);
 ---
 
 <section class="section range" id="range" aria-labelledby="range-title" data-range>
   <div class="wrap">
     <Folio folio={section.folio} />
     <div class="grid range__head">
-      <h2 class="t-section range__title" id="range-title">{section.title}</h2>
-      <p class="t-label range__hint">
-        <span>{range.count}</span> · <span class="range__hint-fine">{range.hint}</span><span class="range__hint-touch">{range.hintTouch}</span>
-      </p>
+      <h2 class="t-section range__title" id="range-title" data-title-reveal>{section.title}</h2>
+      <div class="range__aside">
+        <p class="range__statement">{range.statement}</p>
+        <p class="t-label range__hint">
+          <span>{range.count}</span> · <span class="range__hint-fine">{range.hint}</span><span class="range__hint-touch">{range.hintTouch}</span>
+        </p>
+      </div>
     </div>
   </div>
 
-  <div class="range__table" data-range-table>
-    {range.items.map((item, i) => <RangeCard item={item} index={i} />)}
+  <div class="range__stage" data-range-stage>
+    {rails.map((cards, r) => (
+      <div class:list={['rail', `rail--${r === 0 ? 'a' : 'b'}`]} data-rail={r}>
+        <div class="rail__track" data-rail-track>
+          {[0, 1].map((copy) => (
+            <div class="rail__set" aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1 ? true : undefined}>
+              {cards.map(({ item, index }) => <RangeCard item={item} index={index} />)}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
 
   <dialog class="range__lightbox" data-range-lightbox aria-labelledby="range-lb-title">
@@ -46,48 +63,40 @@ const section = site.sections.find((s) => s.id === 'range')!;
 </script>
 
 <style>
-  .range__head { padding-top: clamp(3rem, 7vw, 6rem); align-items: end; row-gap: 1rem; }
-  .range__title { grid-column: 1 / span 7; }
-  .range__hint { grid-column: 8 / -1; justify-self: end; text-align: right; }
+  .range { overflow: hidden; }
+  .range__head { padding-top: clamp(3rem, 7vw, 6rem); align-items: end; row-gap: 1.5rem; }
+  .range__title { grid-column: 1 / span 6; }
+  .range__aside { grid-column: 8 / -1; display: grid; gap: 1rem; justify-items: end; text-align: right; }
+  .range__statement { font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; color: var(--pearl); max-width: 16ch; }
+  .range__hint { color: var(--pearl-dim); }
   .range__hint-touch { display: none; }
   @media (hover: none) { .range__hint-fine { display: none; } .range__hint-touch { display: inline; } }
 
-  /* Default: masonry grid */
-  .range__table {
-    max-width: calc(var(--max-width) + var(--margin) * 2);
-    margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
-    padding-inline: var(--margin);
-    columns: 4 13rem;
-    column-gap: 1.25rem;
+  /* ---------- Two crossing rails ---------- */
+  .range__stage { margin-top: clamp(3rem, 7vw, 5rem); padding-block: clamp(2rem, 5vw, 4rem); display: grid; gap: clamp(4.5rem, 10vw, 9rem); }
+  .rail { width: 112%; margin-left: -6%; }
+  .rail--a { rotate: -2deg; }
+  .rail--b { rotate: 1.5deg; }
+  .rail__track { display: flex; width: max-content; will-change: transform; }
+  .rail__set { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); padding-right: clamp(1rem, 2vw, 1.75rem); }
+  .rail__set > :global(.rcard) {
+    flex: 0 0 auto;
+    width: calc(var(--w) * 0.95);
+    transition: translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
   }
-  .range__table > :global(.rcard) { width: 100%; margin-bottom: 1.25rem; break-inside: avoid; }
+  .rail__set > :global(.rcard:nth-child(odd)) { rotate: -1.2deg; }
+  .rail__set > :global(.rcard:nth-child(even)) { rotate: 1deg; }
+  .rail__set > :global(.rcard:hover),
+  .rail__set > :global(.rcard:focus-visible) { rotate: 0deg; translate: 0 -14px; box-shadow: 0 40px 60px -26px rgba(0, 0, 0, 0.95); }
 
-  /* Physics mode (class set by JS) */
-  .range__table:global(.is-physics) {
-    position: relative;
-    columns: auto;
-    height: min(86svh, 54rem);
-    margin-inline: var(--margin);
-    max-width: none;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background:
-      radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.035), transparent 65%),
-      var(--ink-raised);
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-  .range__table:global(.is-physics) > :global(.rcard) {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: calc(var(--w) * 0.72);
-    margin: 0;
-    will-change: transform;
+  /* Reduced motion: still rails you can scroll sideways */
+  @media (prefers-reduced-motion: reduce) {
+    .rail { width: 100%; margin-left: 0; rotate: 0deg; overflow-x: auto; }
+    .rail__set[aria-hidden='true'] { display: none; }
+    .rail__set { padding-inline: var(--margin); }
   }
 
-  /* Lightbox */
+  /* ---------- Lightbox ---------- */
   .range__lightbox {
     width: min(92vw, 60rem);
     max-height: 90svh;
@@ -121,7 +130,6 @@ const section = site.sections.find((s) => s.id === 'range')!;
   .range__lb-close:hover { color: var(--pearl); border-color: var(--pearl-dim); }
 
   @media (max-width: 900px) {
-    .range__title, .range__hint { grid-column: 1 / -1; justify-self: start; text-align: left; }
-    .range__table { columns: 2 9rem; }
+    .range__title, .range__aside { grid-column: 1 / -1; justify-items: start; text-align: left; }
   }
 </style>

@@ -1,45 +1,60 @@
 {
+  "_note": "Earlier Chapter = one engagement: 30 B2B case studies written for Blockwiz in 30 days, which lifted Blockwiz's client onboarding 45%. gDex, Arcade2Earn, Bybit, Tron and Walken are clients featured IN those case studies; their numbers are results the case studies told, so they are always labelled 'Featured result', never presented as Annu's own campaigns. (How many case studies Annu has on hand is context only, not site copy.)",
   "intro": "Before fintech, I learned growth at internet speed.",
-  "columns": {
-    "project": "Project",
-    "what": "What I did",
-    "result": "Result"
-  },
-  "rows": [
-    {
-      "project": "gDex",
-      "what": "YouTube growth campaign",
-      "value": "385,000",
-      "unit": "views / 7 days"
-    },
-    {
-      "project": "Arcade2Earn",
-      "what": "SEO content pipeline, Web3 gaming",
-      "value": "25,000+",
-      "unit": "organic visitors / 90 days"
-    },
-    {
-      "project": "Blockwiz",
-      "what": "30 B2B case studies in 30 days",
+  "engagement": {
+    "client": "Blockwiz",
+    "what": "B2B case studies, Web3",
+    "count": "30",
+    "countLabel": "case studies",
+    "span": "in 30 days",
+    "gridLabel": "One a day, for thirty days",
+    "result": {
       "value": "+45%",
-      "unit": "client onboarding"
+      "caption": "client onboarding for Blockwiz"
+    },
+    "dayLabel": "Day {n} · {n} of 30 written"
+  },
+  "shelfLabel": "Inside the thirty",
+  "shelfNote": "A few of the case studies. Ask and I'll send them.",
+  "featuredLabel": "Featured result",
+  "shelf": [
+    {
+      "brand": "Tron",
+      "result": {
+        "value": "8.3 Million",
+        "unit": "reach in 30 days · TRON Grand Hackathon 2022"
+      }
     },
     {
-      "project": "Nitro Network",
-      "what": "IoT / NFT content strategy",
-      "value": "+50%",
-      "unit": "website traffic lift"
+      "brand": "Bybit",
+      "result": {
+        "value": "600K",
+        "unit": "reach in 30 days of campaigning"
+      }
+    },
+    {
+      "brand": "gDex",
+      "result": {
+        "value": "385,000",
+        "unit": "YouTube views in 7 days"
+      }
+    },
+    {
+      "brand": "Arcade2Earn",
+      "result": {
+        "value": "25,000+",
+        "unit": "organic visitors in 90 days"
+      }
+    },
+    {
+      "brand": "Walken",
+      "result": {
+        "value": "25K",
+        "unit": "visitors through press release in 15 days"
+      }
     }
   ],
-  "more": {
-    "label": "Also on file",
-    "names": [
-      "Bybit",
-      "Tron",
-      "Walken"
-    ],
-    "what": "Case studies",
-    "cta": "Request the PDFs",
-    "subject": "Case study request: Web3"
-  }
+  "kind": "Case study · Blockwiz",
+  "cta": "Request",
+  "subjectPrefix": "Case study request:"
 }

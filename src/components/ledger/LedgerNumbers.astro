@@ -16,14 +16,14 @@ const parts = (v: string) => v.split(/([₹%+\/])/).filter(Boolean).map((t) => (
   <div class="wrap">
     <Folio folio={section.folio} />
     <div class="grid ledger-sec__head">
-      <h2 class="t-section ledger-sec__title" id="ledger-title">{ledger.title}</h2>
+      <h2 class="t-section ledger-sec__title" id="ledger-title" data-title-reveal>{ledger.title}</h2>
     </div>
 
     <ol class="ledger-sec__list">
       {ledger.entries.map((e, i) => (
         <li class:list={['grid', 'entry', { 'entry--lead': e.tier === 1 }]} data-entry>
           <span class="entry__no">{String(i + 1).padStart(2, '0')}</span>
-          <span class="entry__value"><span class="entry__mask"><span class="entry__digits" data-entry-value>
+          <span class="entry__value"><span class="entry__mask"><span class="entry__digits" data-entry-value data-count-from={(e as { countFrom?: number }).countFrom}>
             {parts(e.value).map((p) => (p.unit ? <span class="u">{p.t}</span> : p.t))}
           </span></span></span>
           <span class="entry__caption">{e.caption}</span>
@@ -44,6 +44,9 @@ const parts = (v: string) => v.split(/([₹%+\/])/).filter(Boolean).map((t) => (
   .ledger-sec__title { grid-column: 1 / span 8; }
   .ledger-sec__count { grid-column: 10 / -1; justify-self: end; }
 
+  /* Pointing at one entry quietens the others */
+  .entry { transition: opacity var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .ledger-sec__list:has(.entry:hover) .entry:not(:hover) { opacity: 0.4; } }
   .ledger-sec__list { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 5rem) 0 0; border-top: 1px solid var(--line); }
 
   .entry {

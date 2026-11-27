@@ -86,12 +86,11 @@ const dark = ['deck', 'long', 'short', 'meta'].includes(item.kind);
     border-radius: 4px;
     text-align: left;
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 24px 44px -22px rgba(0, 0, 0, 0.9);
-    cursor: grab;
+    cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
   }
-  .rcard:active { cursor: grabbing; }
   .rcard--dark { background: #1C1D20; color: var(--pearl); border: 1px solid #2A2C30; }
   .rcard__label {
     font-family: var(--font-mono);

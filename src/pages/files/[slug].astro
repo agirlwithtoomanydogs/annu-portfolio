@@ -98,17 +98,17 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     <!-- Chapters -->
     {d.chapters && (
       <section class="wrap case-chapters" aria-labelledby="chapters-title">
-        <h2 class="t-label case-section-label" id="chapters-title">{t.chaptersLabel}</h2>
+        <h2 class="t-label case-section-label ruled" id="chapters-title">{t.chaptersLabel}</h2>
         <ol class="case-chapters__list">
           {d.chapters.map((c, i) => (
-            <li class="grid case-chapter" data-reveal>
+            <li class="grid case-chapter ruled" data-reveal>
               <span class="case-chapter__no">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="case-chapter__title">{c.title}</h3>
               <div class="case-chapter__body">
                 <p>{c.body}</p>
                 {c.result && (
                   <p class="case-chapter__result">
-                    <span class="case-chapter__result-value">{c.result.value}</span>
+                    <span class="case-chapter__result-value"><span class="visually-hidden">{c.result.value}</span><span aria-hidden="true" data-count-view>{c.result.value}</span></span>
                     <span class="t-label">{c.result.caption}</span>
                   </p>
                 )}
@@ -122,14 +122,14 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     <!-- Client story: a funnel -->
     {d.story && (
       <section class="wrap case-story" aria-labelledby="story-title">
-        <h2 class="t-label case-section-label" id="story-title">{d.story.label}</h2>
-        <p class="case-story__title" data-reveal>{d.story.title}</p>
-        <ol class="case-story__funnel">
+        <h2 class="t-label case-section-label ruled" id="story-title">{d.story.label}</h2>
+        <p class="case-story__title" data-title-reveal>{d.story.title}</p>
+        <ol class="case-story__funnel" data-grow>
           {d.story.steps.map((st, i) => (
             <li class:list={[{ 'is-last': i === d.story!.steps.length - 1 }]} data-reveal>
-              <span class="case-story__value">{st.value}</span>
+              <span class="case-story__value"><span class="visually-hidden">{st.value}</span><span aria-hidden="true" data-count-view>{st.value}</span></span>
               <span class="case-story__label t-label">{st.label}</span>
-              <span class="case-story__bar" aria-hidden="true"><span style={`width:${funnelWidth(st.value, d.story!.steps[0].value)}`}></span></span>
+              <span class="case-story__bar" aria-hidden="true"><span data-grow-mark style={`width:${funnelWidth(st.value, d.story!.steps[0].value)}`}></span></span>
             </li>
           ))}
         </ol>
@@ -139,11 +139,11 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     <!-- Phased rollout -->
     {d.phases && (
       <section class="wrap case-phases" aria-labelledby="phases-title">
-        <h2 class="t-label case-section-label" id="phases-title">{d.phases.label}</h2>
-        <ol class="case-phases__list">
+        <h2 class="t-label case-section-label ruled" id="phases-title">{d.phases.label}</h2>
+        <ol class="case-phases__list" data-grow="scale">
           {d.phases.steps.map((st, i) => (
             <li data-reveal>
-              <span class="case-phases__dot" aria-hidden="true"><span style={`width:${phaseSize(st.value, d.phases!.steps[d.phases!.steps.length - 1].value)}`}></span></span>
+              <span class="case-phases__dot" aria-hidden="true"><span data-grow-mark style={`width:${phaseSize(st.value, d.phases!.steps[d.phases!.steps.length - 1].value)}`}></span></span>
               <span class="case-phases__value">{st.value}</span>
               <span class="t-label">{String(i + 1).padStart(2, '0')} · {st.label}</span>
             </li>
@@ -163,10 +163,10 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
           ))}
         </div>
         <div class="wrap">
-          <h2 class="t-label case-section-label" id="decks-title">{site.decks.indexLabel}</h2>
+          <h2 class="t-label case-section-label ruled" id="decks-title">{site.decks.indexLabel}</h2>
           <ol class="case-decks__index">
             {d.decks.map((dk, i) => (
-              <li data-deck-row={i}>
+              <li class="ruled" data-deck-row={i}>
                 <span class="case-decks__no">{String(i + 1).padStart(2, '0')}</span>
                 <span class="case-decks__company">{dk.company}</span>
                 <span class="case-decks__purpose">{dk.purpose}</span>
@@ -184,11 +184,11 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     <!-- Supporting results -->
     {d.results && (
       <section class="wrap case-results" aria-labelledby="results-title">
-        <h2 class="t-label case-section-label" id="results-title">{t.resultsLabel}</h2>
+        <h2 class="t-label case-section-label ruled" id="results-title">{t.resultsLabel}</h2>
         <ul class="grid case-results__list" role="list">
           {d.results.map((r) => (
             <li data-reveal>
-              <span class="case-results__value">{r.value}</span>
+              <span class="case-results__value"><span class="visually-hidden">{r.value}</span><span aria-hidden="true" data-count-view>{r.value}</span></span>
               <span class="case-results__cap">{r.caption}</span>
             </li>
           ))}
@@ -205,7 +205,7 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     <!-- On the record: what people who worked with Annu here said (LinkedIn, verbatim) -->
     {onRecord.length > 0 && (
       <section class="wrap case-record" aria-labelledby="record-title">
-        <h2 class="t-label case-section-label" id="record-title">{testimonials.label}</h2>
+        <h2 class="t-label case-section-label ruled" id="record-title">{testimonials.label}</h2>
         {onRecord.map((q) => (
           <figure class="case-record__item" data-reveal>
             <blockquote><p>{q.quote}</p></blockquote>
@@ -334,10 +334,10 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
   .case-quote p::after { content: '”'; color: var(--accent); }
 
   /* ---------- Chapters ---------- */
-  .case-section-label { color: var(--pearl-dim); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .case-section-label { color: var(--pearl-dim); padding-bottom: 1rem; }
   .case-chapters { padding-bottom: clamp(4rem, 10vh, 7rem); }
   .case-chapters__list { list-style: none; padding: 0; margin: 0; }
-  .case-chapter { padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); row-gap: 1rem; align-items: baseline; }
+  .case-chapter { padding-block: clamp(2rem, 4vw, 3rem); row-gap: 1rem; align-items: baseline; }
   .case-chapter__no { grid-column: 1 / span 1; font-family: var(--font-mono); font-size: var(--step-label); color: var(--accent); }
   .case-chapter__title { grid-column: 2 / span 4; font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -0.035em; font-weight: 500; line-height: 1.05; }
   .case-chapter__body { grid-column: 7 / -1; display: grid; gap: 1.5rem; }
@@ -418,7 +418,6 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     gap: 1rem;
     align-items: baseline;
     padding-block: 1.1rem;
-    border-bottom: 1px solid var(--line);
     transition: background var(--dur-quick);
   }
   .case-decks__index li.is-lit .case-decks__company { color: var(--accent); }

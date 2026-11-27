@@ -19,7 +19,7 @@ const section = site.sections.find((s) => s.id === 'method')!;
 
     <ol class="method__rows" data-method-rows>
       {m.method.map((s, i) => (
-        <li class="method__row" data-method-row>
+        <li class="method__row ruled" data-method-row>
           <span class="method__no">{String(i + 1).padStart(2, '0')}</span>
           <span class="method__step">{s.step}</span>
           <span class="method__detail">{s.detail}</span>
@@ -62,7 +62,6 @@ const section = site.sections.find((s) => s.id === 'method')!;
     gap: var(--gutter);
     align-items: center;
     padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
-    border-bottom: 1px solid var(--line);
   }
   .method__no {
     font-family: var(--font-mono);

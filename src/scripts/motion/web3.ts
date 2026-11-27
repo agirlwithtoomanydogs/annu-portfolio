@@ -1,66 +1,52 @@
 /**
- * Web3 index hover preview (CLAUDE.md §7.7, CSS fallback path; no images yet, so no WebGL).
- * The card trails the cursor with a lerp and leans/stretches slightly with horizontal
- * velocity, which reads as motion blur without any real blur cost.
- * Only for fine pointers with motion allowed; touch and reduced motion get the plain rows.
+ * Earlier Chapter motion.
+ *  - The 30-day grid fills one square at a time (a case study a day), while the big "30"
+ *    beside it tallies up (section-motion.ts counts it).
+ *  - "Inside the thirty" rows are ruled in and their results tallied by section-motion.ts.
+ *  - Point at (or tap) a day to scrub the month: days 1 to N light up and the caption reads
+ *    "Day N · N of 30 written". Leaving restores it.
+ * Reduced motion: the grid is already full; scrubbing still works (no movement involved).
  */
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './reduced-motion';
 
-export function initWeb3() {
-  const root = document.querySelector<HTMLElement>('[data-web3]');
-  if (!root) return;
-  if (prefersReducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+gsap.registerPlugin(ScrollTrigger);
 
-  const card = root.querySelector<HTMLElement>('[data-web3-preview]')!;
-  const fields = {
-    project: card.querySelector<HTMLElement>('[data-p-project]')!,
-    value: card.querySelector<HTMLElement>('[data-p-value]')!,
-    unit: card.querySelector<HTMLElement>('[data-p-unit]')!,
-    what: card.querySelector<HTMLElement>('[data-p-what]')!,
-  };
-
-  const mouse = { x: 0, y: 0 };
-  const pos = { x: 0, y: 0 };
-  let last = 0;
-  let active = false;
-
-  const setX = gsap.quickSetter(card, 'x', 'px');
-  const setY = gsap.quickSetter(card, 'y', 'px');
-  const setSkew = gsap.quickSetter(card, 'skewX', 'deg');
-  const setRot = gsap.quickSetter(card, 'rotation', 'deg');
-  const setScaleX = gsap.quickSetter(card, 'scaleX');
-
-  const tick = () => {
-    if (!active) return;
-    pos.x += (mouse.x - pos.x) * 0.14;
-    pos.y += (mouse.y - pos.y) * 0.14;
-    const vx = pos.x - last;
-    last = pos.x;
-    const lean = gsap.utils.clamp(-12, 12, vx * 0.35);
-    setX(pos.x + 28);
-    setY(pos.y - card.offsetHeight / 2);
-    setSkew(-lean * 0.6);
-    setRot(lean * 0.25);
-    setScaleX(1 + Math.min(Math.abs(vx) * 0.004, 0.06));
-  };
-  gsap.ticker.add(tick);
-
-  window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-
-  root.querySelectorAll<HTMLElement>('[data-web3-row]').forEach((row) => {
-    row.addEventListener('pointerenter', () => {
-      const d = row.dataset;
-      fields.project.textContent = d.project ?? '';
-      fields.value.textContent = d.value ?? '';
-      fields.unit.textContent = d.unit ?? '';
-      fields.what.textContent = d.what ?? '';
-      if (!active) { pos.x = mouse.x; pos.y = mouse.y; last = pos.x; }
-      active = true;
-      gsap.to(card, { autoAlpha: 1, duration: 0.3, ease: 'expo.out', overwrite: 'auto' });
+function initScrub(grid: HTMLElement) {
+  const days = [...grid.querySelectorAll<HTMLElement>('[data-day]')];
+  const label = grid.parentElement!.querySelector<HTMLElement>('[data-days-label]')!;
+  const box = grid.querySelector<HTMLElement>('.days')!;
+  const set = (n: number) => {
+    box.classList.toggle('is-scrub', n > 0);
+    days.forEach((d, i) => {
+      d.classList.toggle('is-on', i < n);
+      d.classList.toggle('is-here', i === n - 1);
     });
-    row.addEventListener('pointerleave', () => {
-      gsap.to(card, { autoAlpha: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto', onComplete: () => { active = false; } });
-    });
+    label.textContent = n > 0 ? label.dataset.template!.replaceAll('{n}', String(n).padStart(2, '0')) : label.dataset.default!;
+  };
+  days.forEach((d, i) => {
+    d.addEventListener('pointerenter', () => set(i + 1));
+    d.addEventListener('click', () => set(i + 1));
   });
+  box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(0); });
+}
+
+export function initWeb3() {
+  const scrub = document.querySelector<HTMLElement>('[data-days]');
+  if (scrub) initScrub(scrub);
+  if (prefersReducedMotion()) return;
+
+  // 30 days, filled in order
+  const grid = document.querySelector<HTMLElement>('[data-days]');
+  if (grid) {
+    const fills = grid.querySelectorAll<HTMLElement>('.day__fill');
+    gsap.set(fills, { scaleY: 0 });
+    ScrollTrigger.create({
+      trigger: grid,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => gsap.to(fills, { scaleY: 1, duration: 0.45, ease: 'power2.out', stagger: 0.045 }),
+    });
+  }
 }

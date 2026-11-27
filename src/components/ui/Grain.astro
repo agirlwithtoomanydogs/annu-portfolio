@@ -8,18 +8,25 @@ const noise = `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>
 const bg = `url("data:image/svg+xml,${encodeURIComponent(noise)}")`;
 ---
 
-<div class="grain" aria-hidden="true" style={`--grain:${bg}`}></div>
+<div class="grain-frame" aria-hidden="true"><div class="grain" style={`--grain:${bg}`}></div></div>
 
 <style>
-  .grain {
+  /* Screen-sized frame that clips the big moving layer, so it can never widen the page
+     (on phones an unclipped 5000px fixed layer makes the browser zoom out). */
+  .grain-frame {
     position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: var(--z-grain);
+    pointer-events: none;
+  }
+  .grain {
+    position: absolute;
     /* Fixed pixel box (not % of the viewport) so font loading or viewport changes can never shift it */
     top: -1200px;
     left: -1200px;
     width: 5000px;
     height: 5000px;
-    z-index: var(--z-grain);
-    pointer-events: none;
     background-image: var(--grain);
     background-size: 240px 240px;
     opacity: 0.05;

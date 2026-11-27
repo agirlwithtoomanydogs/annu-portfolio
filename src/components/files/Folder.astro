@@ -29,7 +29,7 @@ const href = ready ? url(`files/${slug}/`) : undefined;
   data-cursor={ready ? "Open" : undefined}
   data-flip-id={ready ? `folder-${slug}` : undefined}
 >
-  <span class="folder__papers" aria-hidden="true"><span></span><span></span></span>
+  <span class="folder__papers" aria-hidden="true"><span data-paper></span><span data-paper></span></span>
   <span class="folder__tab">Case {no}</span>
   <span class="folder__body">
     <span class="folder__top">
@@ -42,7 +42,7 @@ const href = ready ? url(`files/${slug}/`) : undefined;
     <span class="folder__title">{title}</span>
     <span class="folder__foot">
       <span class="folder__headline">
-        <span class="folder__value">{headline.value}</span>
+        <span class="folder__value"><span class="visually-hidden">{headline.value}</span><span aria-hidden="true" data-count>{headline.value}</span></span>
         <span class="folder__caption">{headline.caption}</span>
       </span>
       <span class="folder__open">
@@ -149,10 +149,12 @@ const href = ready ? url(`files/${slug}/`) : undefined;
   .folder__period { color: var(--pearl-dim); white-space: nowrap; }
 
   /* Hover / focus: lift, mauve tab, papers rise */
-  a.folder:hover, a.folder:focus-visible { transform: translateY(-8px); }
   a.folder:hover .folder__tab, a.folder:focus-visible .folder__tab { color: var(--accent); }
-  a.folder:hover .folder__papers span { transform: translateY(-10px) rotate(-2.5deg); }
-  a.folder:hover .folder__papers span + span { transform: translateY(-16px) rotate(3deg); }
+  /* CSS lift only when the script isn't driving the folders (no JS / reduced motion) */
+  :global(.casefiles__list:not(.is-live)) a.folder:hover, :global(.casefiles__list:not(.is-live)) a.folder:focus-visible { transform: translateY(-8px); }
+  :global(.casefiles__list:not(.is-live)) a.folder:hover .folder__papers span { transform: translateY(-10px) rotate(-2.5deg); }
+  :global(.casefiles__list:not(.is-live)) a.folder:hover .folder__papers span + span { transform: translateY(-16px) rotate(3deg); }
+  :global(.casefiles__list.is-live) .folder, :global(.casefiles__list.is-live) .folder__papers span { transition: none; }
   a.folder:hover .folder__arrow { transform: translateX(5px); }
   a.folder:focus-visible { outline-offset: 8px; }
 

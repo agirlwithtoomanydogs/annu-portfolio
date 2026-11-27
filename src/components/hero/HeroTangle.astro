@@ -1,0 +1,222 @@
+---
+/**
+ * Hero: "The Tangle". Annu's job, drawn: a knot of lines (a complicated product) combs itself
+ * straight into three clean leader lines, one per verb, each ending in its proof.
+ * The untangling follows the scroll (scroll back up and it knots again). Landed lines behave
+ * like strings: move across one and it vibrates.
+ *
+ * Name, line and CTAs paint immediately (LCP). The strands are drawn by
+ * scripts/motion/hero-tangle.ts into the SVG; each row's .tangle__lead span marks where its
+ * strand lands. No JS or reduced motion: no knot, the leads show as plain hairlines.
+ * (Previous heroes are kept unused: Hero.astro "The Cover", HeroEdit.astro "The Edit".)
+ */
+import hero from '../../content/data/hero.json';
+import { url } from '../../lib/url';
+
+type Part = { text: string; role?: string };
+const t = hero.tangle;
+const link = (href: string) => (href.startsWith('#') || href.startsWith('mailto:') ? href : url(href));
+
+/** Glue punctuation to the italic word before it, so a line never starts with "," or ".". */
+function glue(parts: Part[]) {
+  const out: { em?: string; punct?: string; text?: string }[] = [];
+  for (const part of parts) {
+    const prev = out[out.length - 1];
+    const m = part.text.match(/^([,.;:!?]+)(.*)$/s);
+    if (m && prev?.em && !prev.punct) {
+      prev.punct = m[1];
+      if (m[2]) out.push({ text: m[2] });
+    } else if (part.role === 'em') out.push({ em: part.text });
+    else out.push({ text: part.text });
+  }
+  return out;
+}
+const [fileNo, ...folioRest] = t.folio.split(' · ');
+---
+
+<section class="hero tangle" id="intro" aria-labelledby="hero-title" data-hero-tangle data-ledger-section={hero.ledger}>
+  <div class="tangle__stage" data-stage>
+  <svg class="tangle__svg" aria-hidden="true" focusable="false" data-strands></svg>
+
+  <div class="wrap tangle__wrap">
+    <div class="tangle__bar" data-t-fade>
+      <span class="t-label"><span class="t-accent">{fileNo}</span> · {folioRest.join(' · ')}</span>
+      <span class="t-label tangle__bar-right">{hero.issue[hero.issue.length - 1]}</span>
+    </div>
+
+    <div class="grid tangle__top">
+      <div class="tangle__intro">
+        <p class="t-label tangle__kicker" data-t-fade>{hero.kicker}</p>
+        <h1 class="tangle__name" id="hero-title">
+          <span class="visually-hidden">{hero.masthead}, {hero.srTitle}</span>
+          <span aria-hidden="true" data-t-name>{hero.masthead}</span>
+        </h1>
+        <p class="tangle__line" data-t-line>
+          {glue(hero.line as Part[]).map((g) =>
+            g.em ? (g.punct ? <span class="nowrap"><em>{g.em}</em>{g.punct}</span> : <em>{g.em}</em>) : g.text
+          )}
+        </p>
+        <p class="tangle__exp" data-t-fade>{hero.experience}.</p>
+        <nav class="tangle__ctas" aria-label="Primary" data-t-fade>
+          {hero.ctas.map((c) => (
+            <a class={`tangle__cta tangle__cta--${c.kind}`} href={c.href}>
+              {c.label} <span aria-hidden="true">{c.kind === 'scroll' ? '↓' : '↗'}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Where the knot sits on wide screens -->
+      <div class="tangle__knot" aria-hidden="true" data-knot>
+        <span class="t-label tangle__fig" data-fig-before>{t.figBefore}</span>
+      </div>
+    </div>
+
+    <div class="tangle__proof">
+      <div class="tangle__proof-head" data-t-after>
+        <span class="t-label tangle__fig-after">{t.figAfter}</span>
+        <span class="t-label tangle__hint" aria-hidden="true" data-hint>
+          <span data-hint-scroll><span class="tangle__arrow">↓</span> {t.hintScroll}</span>
+          <span data-hint-pluck>{t.hint}</span>
+        </span>
+      </div>
+      <ul class="tangle__rows" role="list">
+        {hero.coverLines.map((s, i) => (
+          <li class="tangle__row" data-row={i}>
+            <a href={link(s.href)} class="tangle__item" data-cursor="Open">
+              <span class="tangle__verb" data-t-verb>{s.verb}</span>
+              <span class="tangle__lead" aria-hidden="true" data-lead></span>
+              <span class="tangle__value">
+                <span class="visually-hidden">{s.value}</span>
+                <span aria-hidden="true" data-t-count>{s.value}</span>
+              </span>
+              <span class="tangle__cap" data-t-cap>
+                {s.caption}
+                <span class="t-label tangle__ref">{s.ref} <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  </div>
+</section>
+
+<script>
+  import { initHeroTangle } from '../../scripts/motion/hero-tangle';
+  initHeroTangle();
+</script>
+
+<style>
+  .tangle { position: relative; }
+  .tangle__stage { position: relative; min-height: 100svh; display: flex; padding-block: clamp(1.25rem, 3vh, 2rem); overflow: clip; }
+  /* A short scroll runway (the script adds .t-runway only when the whole hero fits on screen):
+     the stage holds still while the scroll combs the knot out, then the page moves on. */
+  .tangle:global(.t-runway) { height: calc(100svh + 75vh); }
+  .tangle:global(.t-runway) .tangle__stage { position: sticky; top: 0; height: 100svh; }
+  .tangle__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  .tangle__wrap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: clamp(1.25rem, 3vh, 2.5rem); width: 100%; }
+
+  .tangle__bar { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+  .tangle__bar .t-label { color: var(--pearl-dim); }
+
+  /* ---------- Top: name + line, knot to the right ---------- */
+  .tangle__top { flex: 1; align-items: center; }
+  .tangle__intro { grid-column: 1 / span 7; display: grid; justify-items: start; }
+  .tangle__kicker { color: var(--accent); margin: 0 0 clamp(0.75rem, 2vh, 1.25rem); }
+  .tangle__name {
+    margin: 0;
+    font-size: clamp(3.25rem, 8.6vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    color: var(--pearl);
+    white-space: nowrap;
+  }
+  .tangle__line {
+    margin: clamp(1rem, 2.6vh, 1.75rem) 0 0;
+    font-size: clamp(1.5rem, 2.6vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--pearl);
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .tangle__line em { font-style: italic; color: var(--accent); }
+  /* Letter and line masks: room for descenders (g, y, p) so the rise never clips them */
+  .tangle :global(.tc-mask), .tangle :global(.tl-mask) { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+  .nowrap { white-space: nowrap; }
+  .tangle__exp { margin: 0.9rem 0 0; color: var(--pearl-dim); font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); max-width: 46ch; }
+  .tangle__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: clamp(1.25rem, 3vh, 2rem); }
+  .tangle__cta { padding-bottom: 0.3rem; color: var(--pearl); border-bottom: 1px solid var(--accent); transition: color var(--dur-quick); }
+  .tangle__cta--mail { border-color: var(--line); }
+  .tangle__cta:hover { color: var(--accent); }
+  .tangle__cta span { color: var(--accent); }
+
+  .tangle__knot { grid-column: 8 / -1; align-self: stretch; position: relative; min-height: 16rem; }
+  .tangle__fig { position: absolute; right: 0; bottom: 0; color: var(--stone); }
+
+  /* ---------- Proof rows: verb · leader line · number · caption ---------- */
+  .tangle__proof-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+  .tangle__fig-after { color: var(--stone); }
+  .tangle__hint { display: grid; color: var(--pearl-dim); text-align: right; }
+  .tangle__hint > span { grid-area: 1 / 1; transition: opacity var(--dur-base) var(--ease-out); }
+  .tangle__hint [data-hint-pluck] { opacity: 0; }
+  .tangle:global(.t-straight) .tangle__hint [data-hint-scroll] { opacity: 0; }
+  .tangle:global(.t-straight) .tangle__hint [data-hint-pluck] { opacity: 1; }
+  .tangle__arrow { display: inline-block; color: var(--accent); animation: t-nudge 1.6s var(--ease-out) infinite; }
+  @keyframes t-nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+  .tangle__rows { list-style: none; margin: 0; padding: 0; }
+  .tangle__item {
+    display: grid;
+    grid-template-columns: 10rem minmax(3rem, 1fr) 19rem minmax(0, 22rem);
+    column-gap: clamp(1rem, 1.6vw, 1.5rem);
+    align-items: center;
+    padding-block: clamp(0.6rem, 1.6vh, 1rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .tangle__verb { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-style: italic; letter-spacing: -0.03em; font-weight: 500; color: var(--accent); }
+  .tangle__lead { height: 1px; background: var(--pearl-dim); opacity: 0.45; }
+  .tangle__value { font-size: clamp(1.5rem, 2.3vw, 2.4rem); letter-spacing: -0.045em; font-weight: 500; line-height: 1; color: var(--pearl); transition: color var(--dur-quick); }
+  .tangle__cap { color: var(--pearl-dim); font-size: 0.875rem; line-height: 1.4; display: grid; gap: 0.2rem; }
+  .tangle__ref { color: var(--accent); font-size: 0.6875rem; }
+  .tangle__item:hover .tangle__value { color: var(--accent); }
+
+  /* Strands take over from the plain hairlines once the script is in control */
+  .tangle:global(.t-ready) .tangle__lead { opacity: 0; }
+
+  /* Before the script takes over: hide what it will animate in.
+     Safety net: if it never runs, everything shows after 4s. */
+  :global(html.js) .tangle:not(.t-ready) :is([data-t-name], [data-t-line], [data-t-fade], [data-t-after], [data-t-verb], [data-t-cap], .tangle__value, .tangle__fig) {
+    opacity: 0; animation: t-show 0s 4s forwards;
+  }
+  @keyframes t-show { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .tangle :is([data-t-name], [data-t-line], [data-t-fade], [data-t-after], [data-t-verb], [data-t-cap], .tangle__value) { opacity: 1 !important; animation: none !important; }
+    .tangle__svg, .tangle__fig, .tangle__hint { display: none; }
+    .tangle .tangle__lead { opacity: 0.45 !important; }
+  }
+
+  @media (max-width: 1200px) {
+    .tangle__item { grid-template-columns: 8.5rem minmax(3rem, 1fr) minmax(12rem, 17rem); row-gap: 0.25rem; }
+    .tangle__cap { grid-column: 3; }
+  }
+  @media (max-width: 900px) {
+    .tangle__bar-right { display: none; }
+    .tangle__intro { grid-column: 1 / -1; }
+    .tangle__knot { display: none; }
+    .tangle__top { flex: 0; }
+    .tangle__name { font-size: clamp(3.25rem, 17vw, 6rem); }
+  }
+  @media (max-width: 640px) {
+    .tangle__item { grid-template-columns: 5.75rem minmax(2rem, 1fr); row-gap: 0.4rem; }
+    .tangle__verb { font-size: 1.125rem; }
+    .tangle__value { grid-column: 1 / -1; font-size: 1.75rem; white-space: nowrap; }
+    .tangle__cap { grid-column: 1 / -1; font-size: 0.8125rem; }
+    .tangle__proof-head { flex-direction: column; gap: 0.4rem; }
+    .tangle__hint { text-align: left; }
+  }
+</style>

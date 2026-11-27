@@ -1,7 +1,7 @@
 {
   "count": "16 formats",
-  "hint": "Drag, toss, double-click to open",
-  "hintTouch": "Tap to open",
+  "hint": "Scroll to steer · hover to pause · click to open",
+  "hintTouch": "Tap a format to open",
   "request": "Samples on request",
   "requestSubject": "Sample request:",
   "close": "Close",
@@ -97,5 +97,6 @@
       "w": 190
     }
   ],
-  "_note": "Mock cards use only titles verified in CLAUDE.md; everything else is neutral placeholder lines until real samples arrive from raw-assets."
+  "_note": "Mock cards use only titles verified in CLAUDE.md; everything else is neutral placeholder lines until real samples arrive from raw-assets.",
+  "statement": "Sixteen formats. One clear voice."
 }

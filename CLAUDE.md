@@ -21,6 +21,7 @@ proves one idea: **Annu makes complicated products easy to buy, believe in, and 
 
 **Line (hero):** I make complicated products easy to buy, believe in, and stay with.
 **Title (keep for recruiter search):** Content & Growth Strategist
+**Experience (Annu, after Step 10):** 7+ years across marketing agencies, fintech, crypto, AI and emerging tech.
 **Proof framework — the three verbs:**
 - **Buy** → acquisition & conversion (SEO/AEO, outbound, sales enablement)
 - **Believe in** → trust & fundraising (investor comms, AIF launch, pitch narratives)
@@ -102,7 +103,7 @@ Preload the display font. Fluid type with `clamp()`:
 ### Layout
 - 12-column grid, 24px gutters, max content width 1440px, generous margins (6–8vw).
 - Magazine furniture on every section: **folio label** top-left (`FILE NO. 03 · BETTERINVEST`),
-  running header top-right (`ANNU SINGH / CASE FILES / 2026`), hairline rules in `--line`.
+  running header top-right (`ANNU SINGH / CASE FILES`, no year: removed at Annu's request), hairline rules in `--line`.
 - Asymmetric compositions. Large negative space. Text never full-width on desktop (max ~62ch).
 
 ---
@@ -120,7 +121,7 @@ Single page with deep-linkable sections, plus one route per in-depth case study.
 ```
 
 Home sections, in order:
-1. **Hero**: The Cover (masthead, line, proof as cover lines)
+1. **Hero**: The Tangle (a knot of lines combs itself into three proof rows)
 2. **Logo strip**: clients & brands
 3. **The Lifecycle**: Acquire → Convert → Retain → Raise (pinned)
 4. **The Case Files**: four manila-style folders (in dark)
@@ -135,11 +136,55 @@ Home sections, in order:
 
 ## 6. Content (verified — use exactly)
 
-### Hero: "The Cover"
+### Hero: "The Tangle" (current)
+_Replaced The Edit at Annu's request ("didn't like it, try a different approach"); direction
+chosen by Claude._ Name (h1, letters rise), kicker, line, 7+ years line and CTAs on the left. On
+the right, three strands draw themselves as a turning knot, "Fig. 1 · A complicated product".
+_Made scroll-driven at Annu's request:_ the knot waits ("↓ Scroll to untangle"); scrolling combs it
+straight (scrubbed, so scrolling back re-knots it). When the whole hero fits on screen (wide, tall
+enough), the hero holds still on a short CSS-sticky runway (~75vh) while it untangles, a deliberate
+second "held" section alongside the Lifecycle pin, approved by the request; on phones/short screens
+it just scrubs as the rows scroll into view. It combs itself straight, verb end first, into the leader lines of three proof rows
+under "Fig. 2 · The same product, made easy": *buy* → 25% (Jobscoot) · *believe in* →
+₹100 Cr → ₹500 Cr+ (BetterInvest) · *stay with* → ₹8.3 Cr (BetterInvest); ends tie off with mauve
+dots, numbers count up. Landed lines are strings: moving the pointer across one makes it vibrate
+("Pluck a line"). Verbs live on `hero.json` → `coverLines[].verb`.
+Built in `HeroTangle.astro` + `scripts/motion/hero-tangle.ts`; scroll/key/tap skips the intro;
+reduced motion and no-JS show the finished rows with plain hairlines.
+
+### Interactive layer (added at Annu's request: "add other interactive elements to the entire page")
+- Magnetic CTAs (`scripts/motion/magnetic.ts`): hero CTAs, contact links/copy, LinkedIn link,
+  next-file link lean towards the pointer and spring back. Mouse only.
+- Logo strip (`scripts/motion/marquee.ts`): drifts; drag to move, fling to glide with momentum,
+  hover slows it to a stop. Cursor label "Drag". Reduced motion: static row.
+- Ledger: pointing at an entry re-writes its figure (rises again) and quietens the others.
+- Earlier Chapter 30-day grid: point at / tap day N to light days 1 to N; caption reads
+  "Day N · N of 30 written" (web3.json → engagement.dayLabel).
+- On the Record: pointing at one voice quietens the other two.
+
+### Final check fixes
+- Ledger figures now tally as they are written in (₹500 Cr+ climbs from ₹100 Cr, `countFrom` in
+  ledger.json); counts elsewhere start as soon as a number is on screen (no visible "0").
+- Phones: the grain overlay is clipped to the screen and the Contact section clips the waiting dog,
+  so the page is never wider than the screen (it was making phones zoom out).
+- Email Copy falls back to a classic copy before opening the mail app.
+
+### Hero: "The Edit" (spare, after Step 10; not in use)
+_Changed after Step 10 at Annu's request ("looks like a basic portfolio, I want out of the box").
+The first fold now shows her method instead of describing it:_ a bloated jargon sentence
+(copy in `hero.json` → `edit.draft`) is struck through phrase by phrase while a mono editor bar
+counts Words / Read time / Jargon down; a note says "Too complicated. Say it simply."; the draft
+lifts away and the line rises word by word in its place ("Draft 01" → "Final"). Then the byline
+("Edited by" · Annu Singh · role · 7+ years line), CTAs, a "Replay the edit" button, and the three
+proof cover lines below. Built in `HeroEdit.astro` + `scripts/motion/hero-edit.ts`; any scroll,
+key or tap skips to the end; reduced motion shows the final state only. The previous cover
+(`Hero.astro`) is kept in the repo, unused.
+
+### Hero: "The Cover" (previous, kept for reference)
 _Changed in Step 2 at Annu's request. The opening is a magazine cover, not a scramble on one word._
 - Masthead (h1, sized to fill the content width exactly): **Annu Singh**
   (screen readers hear "Annu Singh, Content & Growth Strategist")
-- Issue rule (mono, between two hairlines): `FILE NO. 00 · THE CASE FILES · INDIA / REMOTE · 2026`
+- Issue rule (mono, between two hairlines): `FILE NO. 00 · THE CASE FILES · INDIA / REMOTE` (no year)
   (first item in mauve)
 - Kicker (mono, mauve): `CONTENT & GROWTH STRATEGIST · 7+ YEARS`
 - Line: "I make complicated products easy to *buy*, *believe in*, and *stay with*."
@@ -152,12 +197,14 @@ _Changed in Step 2 at Annu's request. The opening is a magazine cover, not a scr
 - Barcode detail, bottom left: `7+ YRS · FINTECH · AI · B2B SAAS`
 
 ### Logo strip
-Bybit · Tron · BetterInvest · Jobscoot · Geniffy · Nitro Network · Blockwiz · ChainUp ·
-Walken · Inbox Ninjas · (add others as assets arrive). Monochrome pearl at 50% opacity,
+BetterInvest · Jobscoot · Geniffy · Nitro Network · Blockwiz · ChainUp · Inbox Ninjas
+_(Bybit, Tron and Walken removed after Step 10: they were Blockwiz's clients, not Annu's.)_
+· (add others as assets arrive). Monochrome pearl at 50% opacity,
 100% on hover. Slow infinite marquee; pauses on hover; static row under reduced motion.
 
 ### The Lifecycle (signature section)
 Intro: "Most marketers own a stage. I own the journey."
+Sub (changed at Annu's request: the stages span different audiences, not one investor): "Win the customer. Keep the investor. Pitch the round."
 | Stage | Verb | Proof |
 |---|---|---|
 | 01 Acquire | Buy | AEO/SEO frameworks; 0→1 organic across LinkedIn, Instagram, Reddit, WhatsApp; Smartlead outbound: 895 emails, up to 93% opens, up to 15% replies, <0.5% bounce |
@@ -229,7 +276,8 @@ Intro: "Most marketers own a stage. I own the journey."
   so nothing depends on hover. Role wording per deck is Claude's draft: confirm with Annu.
 
 ### The Ledger (selected numbers)
-_Trimmed in Step 9 at Annu's request: one number per entry, five entries, no count label.
+_Trimmed in Step 9 at Annu's request: one number per entry, no count label. After Step 10 the
+gDex 385,000 entry was removed: it is a client result from a Blockwiz case study, not Annu's own.
 Two-number entries (Nitro Network, Inbox Ninjas) and the 93% (shown in Lifecycle/Jobscoot)
 were dropped as confusing; their numbers stay valid elsewhere._
 Large display numbers, mono captions, mauve units:
@@ -237,20 +285,23 @@ Large display numbers, mono captions, mauve units:
 - ₹8.3 Cr retention revenue, ₹0 paid · BetterInvest
 - 25% demo-to-close · Jobscoot
 - 45% client onboarding lift · Blockwiz (30 case studies in 30 days)
-- 385,000 YouTube views in 7 days · gDex
 
-### Earlier Chapter: Web3 (index list)
+### Earlier Chapter: Web3
 Intro: "Before fintech, I learned growth at internet speed."
-_Trimmed in Step 9 at Annu's request: only the most impactful, credible rows, one number each._
-| Project | What | Result |
-|---|---|---|
-| gDex | YouTube growth campaign | 385,000 views / 7 days |
-| Arcade2Earn | SEO content pipeline, Web3 gaming | 25,000+ organic visitors / 90 days |
-| Blockwiz | 30 B2B case studies in 30 days | +45% client onboarding |
-| Nitro Network | IoT/NFT content strategy | +50% website traffic lift |
-| Also on file: Bybit · Tron · Walken | Case studies | PDFs on request |
-Dropped from display (still valid facts): Rola, Fashion League, Adaswap, ChainUp, C-Trade,
-Caldance, The Assembly NFT, Legacy Suit; Nitro's +20% conversions / +25% app retention.
+_Rethought after Step 10 with Annu's clarification. It is ONE engagement:_
+- **Blockwiz: 30 B2B case studies in 30 days → +45% client onboarding for Blockwiz.** That
+  result is Annu's. Shown as a 30-day grid that fills one square a day (day 30 in mauve),
+  a big "30" that tallies, and "+45%" in mauve.
+- **Inside the thirty:** listed biggest metric first: Tron, Bybit, gDex, Arcade2Earn, Walken. They are clients FEATURED IN those
+  case studies. Their numbers are the clients' results the case studies told, always labelled
+  "Featured result" (gDex: 385,000 YouTube views in 7 days; Arcade2Earn: 25,000+ organic
+  visitors in 90 days; Bybit: 600K reach in 30 days of campaigning; Tron: 8.3 Million reach in
+  30 days, TRON Grand Hackathon 2022; Walken: 25K visitors through press release in 15 days,
+  confirmed from the case-study covers). Never present them as Annu's own campaigns.
+  Each file = request email.
+- How many of the 30 Annu has on hand is context only: never write it on the site.
+- Not shown: Nitro Network (no case study), Rola, Fashion League, Adaswap, ChainUp, C-Trade,
+  Caldance, The Assembly NFT, Legacy Suit.
 
 ### The Range (artifact wall)
 Formats: investor decks · newsletters · webinar decks · ebooks & brochures · one-pagers ·
@@ -283,6 +334,13 @@ show name + relationship + month/year, no photos; drop em dashes by trimming, no
   0 small) and open leading (1.2 to 1.55)**, never the tight headline tracking. No italic.
 - **Only the most credible are shown** (Annu's call): people who managed Annu, hired her, or
   reported to her, with recent, specific recommendations. The other six stay stored, unused.
+  - Home layout (rethought at Annu's request: the cream letter drew too much attention; no one
+    testimony may stand out, yet it must be clear these are three different people): three equal
+    columns divided by hairlines, each with its tag (Exhibit A · From my manager / B · From a
+    client / C · From a colleague), the quote at the same size, and a signature with an outlined
+    mauve monogram. Tags, quotes and signatures align across columns (subgrid). They "speak in
+    turn" left to right with identical motion (divider draws, quote rises, ring draws). Hovering
+    one quietens the other two. Visible title "On the Record" + intro line (testimonials.json).
   - Home, File No. 08 · On the Record: Ruthvik Sai (lead; managed Annu, builds CredX),
     Tripadh Naidu (client), Kshitij Deshmukh (fintech & alternative investments). Ends with a
     link to all recommendations on LinkedIn.
@@ -294,7 +352,7 @@ show name + relationship + month/year, no photos; drop em dashes by trimming, no
 - Display: "Got a complicated product? *Good.*"
 - Sub: "Open to senior growth & content roles and select consulting. Based in India, working globally."
 - Email: annu.singh19397@gmail.com (copy-to-clipboard + mailto) · LinkedIn
-- Footer: © 2026 Annu Singh · "Made with too many dogs nearby."
+- Footer: © Annu Singh · "Made with too many dogs nearby." (no year, at Annu's request)
 
 ---
 
@@ -316,13 +374,19 @@ show name + relationship + month/year, no photos; drop em dashes by trimming, no
 4. **Case-file folders.** Four dark "folders" with tabs (`--ink-raised`, tab label in mono).
    Hover: folder lifts 8px, tab brightens to silver. Click: GSAP **Flip** transition — the
    folder expands into the case-file page; documents fan out of it.
+   _Expanded after Step 10 at Annu's request, to invite the click:_ folders land on the table
+   (tilt, settle) as they enter, papers rise out, headline numbers count up; while on screen,
+   one folder at a time has its papers "tug" up and back; on hover (mouse only) the folder lifts
+   and tilts towards the cursor in 3D and its papers fan. Reduced motion: still folders.
 5. **Redacted decks.** Blurred thumbnail (CSS `filter: blur(14px)` on a pre-blurred image
    asset — never ship the sharp image), a black redaction bar, rotated outline stamp
    `CONFIDENTIAL · AVAILABLE ON REQUEST` in silver. Hover: one-pass scan-line sweep.
    Click: opens a small "request access" mailto with prefilled subject.
-6. **The Range wall.** Artifacts as paper cards scattered on a dark table; drag & toss with
-   **Matter.js** (gentle gravity off, friction high). Double-click opens a lightbox.
-   Mobile/reduced-motion: static masonry grid.
+6. **The Range rails.** _Changed after Step 10 at Annu's request ("more effortless and
+   impactful"); the Matter.js drag table was removed._ Statement "Sixteen formats. One clear
+   voice." over two tilted rails of paper cards drifting in opposite directions (GSAP loops).
+   Scroll speed boosts the drift and scroll direction steers it; hover or focus eases a rail to a
+   stop; click opens the lightbox. Reduced motion: still rails, scrollable sideways.
 7. **Web3 index.** Rows: number · project · result (mono, right-aligned). Hover: a preview image
    follows the cursor with lerp + slight motion blur/RGB-free distortion (OGL shader or CSS
    fallback). Row text shifts 12px right.
@@ -343,6 +407,14 @@ show name + relationship + month/year, no photos; drop em dashes by trimming, no
 
 ## 8. Motion rules
 
+**Shared motion grammar (added after Step 10): "an archive coming to life".** Every file opens
+the same way, as quiet layers under each section's one hero moment (scripts/motion/section-motion.ts):
+1. File label written in: each folio's rule draws left to right, label and running header slide in.
+2. Title rises: section titles lift out of their baseline in line masks (echoes the masthead).
+3. Lines ruled: hairlines in lists and tables (`.ruled`) draw across in reading order.
+4. Numbers tallied: figures count up as they arrive (`data-count-view`); bars grow and marks
+   swell (`data-grow`). Backstop: anything not yet revealed plays when the page end is reached.
+
 - **Meaning over decoration**: every motion reveals, clarifies, or responds.
 - One easing family: `expo.out` for entrances, `power2.inOut` for scrubs. Durations 0.6–1.2s.
 - One hero moment per section. Everything else is quiet (fades, 24–40px rises, mask reveals).
@@ -359,7 +431,7 @@ show name + relationship + month/year, no photos; drop em dashes by trimming, no
 - **Astro 5** (static output), TypeScript, vanilla CSS with custom properties (no Tailwind).
 - **GSAP 3** (ScrollTrigger, SplitText, Flip — all free now) via npm `gsap`.
 - **Lenis** for smooth scroll (`lenis`).
-- **Matter.js** for the Range wall (`matter-js`), lazy-loaded when the section is near.
+- ~~Matter.js~~ removed after Step 10 (the Range is now GSAP rails).
 - **OGL** for the Web3 hover distortion (`ogl`), lazy-loaded; CSS fallback.
 - Fonts via `@fontsource-variable/schibsted-grotesk`, `@fontsource/jetbrains-mono`.
 - Images: Astro `<Image />`, AVIF/WebP, explicit sizes, lazy below the fold.
@@ -429,7 +501,7 @@ Form Videos, Technical Content, WhatsApp Creatives).
 4. Case-file folders on home + `/files/[slug]` template + BetterInvest content.
 5. Remaining case files + redacted deck component.
 6. Ledger numbers section + Web3 index list with hover preview.
-7. The Range wall (Matter.js).
+7. The Range wall (Matter.js; replaced by GSAP rails after Step 10).
 8. How I Work + Contact + the dog.
 9. Cursor, page transitions, polish pass.
 10. Reduced-motion pass, accessibility pass, performance pass, SEO, deploy.

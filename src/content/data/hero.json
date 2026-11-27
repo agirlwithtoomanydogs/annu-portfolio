@@ -5,8 +5,7 @@
   "issue": [
     "File No. 00",
     "The Case Files",
-    "India / Remote",
-    "2026"
+    "India / Remote"
   ],
   "kicker": "Content & Growth Strategist · 7+ Years",
   "line": [
@@ -49,23 +48,105 @@
   ],
   "coverLines": [
     {
+      "verb": "buy",
+      "value": "25%",
+      "caption": "Demo-to-close rate from a sales playbook built from zero",
+      "ref": "Case 02 · Jobscoot",
+      "href": "files/jobscoot/"
+    },
+    {
+      "verb": "believe in",
       "value": "₹100 Cr → ₹500 Cr+",
       "caption": "GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)",
       "ref": "Case 01 · BetterInvest",
       "href": "files/betterinvest/"
     },
     {
+      "verb": "stay with",
       "value": "₹8.3 Cr",
       "caption": "From one organic retention campaign, ₹0 paid media, 2 months",
       "ref": "Case 01 · BetterInvest",
       "href": "files/betterinvest/"
-    },
-    {
-      "value": "25%",
-      "caption": "Demo-to-close rate from a sales playbook built from zero",
-      "ref": "Case 02 · Jobscoot",
-      "href": "files/jobscoot/"
     }
   ],
-  "barcode": "7+ yrs · Fintech · AI · B2B SaaS"
+  "barcode": "Agencies · Fintech · Crypto · AI · Emerging tech",
+  "experience": "7+ years across marketing agencies, fintech, crypto, AI and emerging tech",
+  "edit": {
+    "folio": "File No. 00 · The Edit",
+    "draftLabel": "Draft 01",
+    "finalLabel": "Final",
+    "draft": [
+      {
+        "text": "We "
+      },
+      {
+        "text": "leverage",
+        "cut": true
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "synergistic,",
+        "cut": true
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "AI-powered,",
+        "cut": true
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "blockchain-enabled",
+        "cut": true
+      },
+      {
+        "text": " solutions to "
+      },
+      {
+        "text": "empower stakeholders,",
+        "cut": true
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "unlock end-to-end value",
+        "cut": true
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "drive best-in-class engagement",
+        "cut": true
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "across the omnichannel funnel.",
+        "cut": true
+      }
+    ],
+    "note": "Too complicated. Say it simply.",
+    "stats": {
+      "words": "Words",
+      "read": "Read time",
+      "jargon": "Jargon"
+    },
+    "byline": "Edited by",
+    "replay": "Replay the edit"
+  },
+  "tangle": {
+    "folio": "File No. 00 · The Case Files",
+    "figBefore": "Fig. 1 · A complicated product",
+    "figAfter": "Fig. 2 · The same product, made easy",
+    "hint": "Pluck a line",
+    "hintScroll": "Scroll to untangle"
+  }
 }

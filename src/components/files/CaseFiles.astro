@@ -16,13 +16,13 @@ const copy = site.caseFiles;
   <div class="wrap">
     <Folio folio={section.folio} />
     <div class="grid casefiles__head">
-      <h2 class="t-section casefiles__title" id="files-title">{copy.title}</h2>
+      <h2 class="t-section casefiles__title" id="files-title" data-title-reveal>{copy.title}</h2>
       <p class="t-label casefiles__count">{copy.count}</p>
     </div>
 
-    <ol class="casefiles__list" role="list">
+    <ol class="casefiles__list" role="list" data-folder-list>
       {files.map((f) => (
-        <li data-reveal>
+        <li data-folder-item>
           <Folder slug={f.id} {...f.data} pending={copy.pending} />
         </li>
       ))}

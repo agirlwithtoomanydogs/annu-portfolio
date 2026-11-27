@@ -1,7 +1,8 @@
 ---
 /**
  * Logo strip: slow infinite marquee (CLAUDE.md §6 Logo strip).
- * Pearl at 50%, 100% on hover. Pauses on hover; tap toggles pause on touch.
+ * Pearl at 50%, 100% on hover. Drifts on its own; grab it to drag, fling it and it glides,
+ * then settles back to its slow drift. Hover slows it to a stop.
  * Reduced motion: a static, wrapped row.
  * Until logo SVGs arrive, names are set as type. Add `"logo": "logos/bybit.svg"` to an item to swap in an image.
  */
@@ -21,7 +22,7 @@ const items = logos.items as Item[];
 <section class="marquee-section" id={id} aria-label={logos.label}>
   <div class="wrap"><Folio folio={folio} /></div>
 
-  <div class="marquee" data-marquee>
+  <div class="marquee" data-marquee data-cursor="Drag">
     {[0, 1].map((copy) => (
       <ul class="marquee__track" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
         {items.map((item) => (
@@ -37,10 +38,8 @@ const items = logos.items as Item[];
 </section>
 
 <script>
-  // Touch devices can't hover: a tap pauses / resumes.
-  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((m) => {
-    m.addEventListener('click', () => m.classList.toggle('is-paused'));
-  });
+  import { initMarquee } from '../../scripts/motion/marquee';
+  initMarquee();
 </script>
 
 <style>
@@ -65,6 +64,10 @@ const items = logos.items as Item[];
     list-style: none;
     animation: marquee 48s linear infinite;
   }
+  /* Script in control: it moves the tracks (drag, fling, drift) */
+  .marquee:global(.is-live) { cursor: grab; touch-action: pan-y; user-select: none; }
+  .marquee:global(.is-live.is-dragging) { cursor: grabbing; }
+  .marquee:global(.is-live) .marquee__track { animation: none; }
   .marquee:hover .marquee__track,
   .marquee.is-paused .marquee__track { animation-play-state: paused; }
 

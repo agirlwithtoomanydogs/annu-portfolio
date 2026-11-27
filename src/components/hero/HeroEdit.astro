@@ -1,0 +1,248 @@
+---
+/**
+ * Hero: "The Edit". The first fold shows Annu's craft happening: a jargon draft is struck
+ * through and rewritten, live, into her line. Editor stats tick down; the byline lands.
+ *
+ * First paint shows the draft (it's the page's main content, so LCP is immediate).
+ * Reduced motion: the final version only (CSS). No JS: the final version only (CSS).
+ * Motion lives in scripts/motion/hero-edit.ts.
+ * (The previous "Cover" hero is kept in Hero.astro.)
+ */
+import hero from '../../content/data/hero.json';
+import { url } from '../../lib/url';
+
+type Part = { text: string; role?: string };
+const e = hero.edit;
+const link = (href: string) => (href.startsWith('#') || href.startsWith('mailto:') ? href : url(href));
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const draftText = e.draft.map((p) => p.text).join('');
+const finalText = (hero.line as Part[]).map((p) => p.text).join('');
+const stat = {
+  words: [words(draftText), words(finalText)],
+  read: [Math.max(1, Math.round((words(draftText) / 200) * 60)), Math.max(1, Math.round((words(finalText) / 200) * 60))],
+  jargon: [e.draft.filter((p) => p.cut).length, 0],
+};
+
+/** Glue punctuation to the italic word before it, so a line never starts with "," or ".". */
+function glue(parts: Part[]) {
+  const out: { em?: string; punct?: string; text?: string }[] = [];
+  for (const part of parts) {
+    const prev = out[out.length - 1];
+    const m = part.text.match(/^([,.;:!?]+)(.*)$/s);
+    if (m && prev?.em && !prev.punct) {
+      prev.punct = m[1];
+      if (m[2]) out.push({ text: m[2] });
+    } else if (part.role === 'em') out.push({ em: part.text });
+    else out.push({ text: part.text });
+  }
+  return out;
+}
+---
+
+<section class="hero edit" id="intro" aria-labelledby="hero-title" data-hero-edit data-ledger-section={hero.ledger}>
+  <div class="wrap edit__wrap">
+    <!-- Furniture -->
+    <div class="edit__bar">
+      <span class="t-label"><span class="t-accent">File No. 00</span> · The Edit</span>
+      <span class="t-label edit__bar-right">{hero.issue.slice(1).join(' · ')}</span>
+    </div>
+
+    <!-- Editor meta: label + live stats -->
+    <div class="edit__meta" aria-hidden="true">
+      <span class="t-label edit__state"><span data-state-draft>{e.draftLabel}</span><span data-state-final>{e.finalLabel}</span></span>
+      <span class="edit__stats t-label">
+        <span>{e.stats.words} <b data-stat-from={stat.words[0]} data-stat-to={stat.words[1]}>{stat.words[1]}</b></span>
+        <span>{e.stats.read} <b data-stat-from={stat.read[0]} data-stat-to={stat.read[1]} data-suffix="s">{stat.read[1]}s</b></span>
+        <span>{e.stats.jargon} <b data-stat-from={stat.jargon[0]} data-stat-to={stat.jargon[1]}>{stat.jargon[1]}</b></span>
+      </span>
+    </div>
+
+    <!-- The page: draft and final share one space -->
+    <div class="edit__page">
+      <p class="edit__draft" aria-hidden="true" data-draft>
+        {e.draft.map((p) => p.cut ? <span class="x" data-cut>{p.text}<span class="x__line"></span></span> : p.text)}
+      </p>
+      <span class="edit__note" aria-hidden="true" data-note><span class="edit__note-arrow">←</span> {e.note}</span>
+
+      <h1 class="edit__final" id="hero-title" data-final>
+        <span class="visually-hidden">{hero.masthead}, {hero.srTitle}: </span>
+        <span data-final-line>{glue(hero.line as Part[]).map((g) =>
+          g.em ? (g.punct ? <span class="nowrap"><em>{g.em}</em>{g.punct}</span> : <em>{g.em}</em>) : g.text
+        )}</span><span class="edit__caret" aria-hidden="true"></span>
+      </h1>
+    </div>
+
+    <!-- Byline -->
+    <div class="grid edit__byline" data-byline>
+      <div class="edit__sig">
+        <span class="t-label edit__by">{e.byline}</span>
+        <span class="edit__name">{hero.masthead}</span>
+        <span class="edit__role">{hero.kicker.split(' · ')[0]} · {hero.experience}</span>
+      </div>
+      <div class="edit__actions">
+        <nav class="edit__ctas" aria-label="Primary">
+          {hero.ctas.map((c) => (
+            <a class={`edit__cta edit__cta--${c.kind}`} href={c.href}>
+              {c.label} <span aria-hidden="true">{c.kind === 'scroll' ? '↓' : '↗'}</span>
+            </a>
+          ))}
+        </nav>
+        <button type="button" class="t-label edit__replay" data-replay>↺ {e.replay}</button>
+      </div>
+    </div>
+
+    <!-- Proof -->
+    <ul class="grid edit__proof" role="list">
+      {hero.coverLines.map((s) => (
+        <li class="ruled">
+          <a href={link(s.href)} class="edit__proof-item" data-cursor="Open">
+            <span class="edit__proof-value"><span class="visually-hidden">{s.value}</span><span aria-hidden="true" data-proof-count>{s.value}</span></span>
+            <span class="edit__proof-cap">{s.caption}</span>
+            <span class="t-label edit__proof-ref">{s.ref} <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initHeroEdit } from '../../scripts/motion/hero-edit';
+  initHeroEdit();
+</script>
+
+<style>
+  .edit { min-height: 100svh; display: flex; padding-block: clamp(1.25rem, 3vh, 2rem) clamp(1.25rem, 3vh, 2rem); }
+  .edit__wrap { display: flex; flex-direction: column; gap: clamp(1rem, 2.4vh, 1.75rem); }
+
+  .edit__bar { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+  .edit__bar .t-label { color: var(--pearl-dim); }
+
+  /* ---------- Editor meta ---------- */
+  .edit__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-top: clamp(0.5rem, 2.5vh, 2rem); }
+  .edit__state { color: var(--accent); position: relative; }
+  .edit__state [data-state-draft] { display: none; }
+  .edit__stats { display: flex; gap: 1.5rem; color: var(--stone); }
+  .edit__stats b { font-weight: 500; color: var(--pearl); font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; }
+
+  /* ---------- The page ---------- */
+  .edit__page { position: relative; display: grid; flex: 1; align-content: center; }
+  .edit__draft, .edit__final { grid-area: 1 / 1; margin: 0; align-self: center; }
+  .edit__draft {
+    display: none; /* only shown when motion runs (below) */
+    font-size: clamp(1.75rem, 3.5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--pearl-dim);
+    max-width: 26ch;
+  }
+  .x { position: relative; white-space: nowrap; }
+  .x__line {
+    position: absolute;
+    left: -0.04em;
+    right: -0.04em;
+    top: 54%;
+    height: 0.075em;
+    border-radius: 0.04em;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(var(--strike, 0));
+  }
+  .edit__note {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    max-width: 14ch;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    rotate: -3deg;
+  }
+  .edit__final {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+    color: var(--pearl);
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+  .edit__final em { font-style: italic; color: var(--accent); }
+  .nowrap { white-space: nowrap; }
+  .edit__caret {
+    display: inline-block;
+    width: 0.06em;
+    height: 0.82em;
+    margin-left: 0.08em;
+    vertical-align: -0.06em;
+    background: var(--accent);
+    animation: caret 1.05s steps(1) infinite;
+  }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  /* Before the script takes over (html.js, not yet .edit-ready): draft on stage, final waits.
+     Safety net: if the script never runs, the final version swaps in after 5s. */
+  :global(html.js) .edit:not(.edit-ready) .edit__draft { display: block; animation: edit-out 0s 5s forwards; }
+  :global(html.js) .edit:not(.edit-ready) .edit__final,
+  :global(html.js) .edit:not(.edit-ready) [data-byline],
+  :global(html.js) .edit:not(.edit-ready) .edit__proof,
+  :global(html.js) .edit:not(.edit-ready) .edit__stats { opacity: 0; animation: edit-in 0s 5s forwards; }
+  :global(html.js) .edit:not(.edit-ready) [data-state-draft] { display: inline; }
+  :global(html.js) .edit:not(.edit-ready) [data-state-final] { display: none; }
+  @keyframes edit-in { to { opacity: 1; } }
+  @keyframes edit-out { to { opacity: 0; } }
+
+  /* Script in control (.edit-ready): it drives opacity inline; labels follow .is-final */
+  .edit:global(.edit-ready) .edit__draft, .edit:global(.edit-ready) .edit__note { display: block; }
+  .edit:global(.edit-ready) [data-state-draft] { display: inline; }
+  .edit:global(.edit-ready) [data-state-final] { display: none; }
+  .edit:global(.edit-ready.is-final) [data-state-draft] { display: none; }
+  .edit:global(.edit-ready.is-final) [data-state-final] { display: inline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .edit .edit__draft, :global(html.js) .edit .edit__note { display: none !important; }
+    :global(html.js) .edit .edit__final, :global(html.js) .edit [data-byline],
+    :global(html.js) .edit .edit__proof, :global(html.js) .edit .edit__stats { opacity: 1 !important; animation: none !important; }
+    :global(html.js) .edit [data-state-draft] { display: none !important; }
+    :global(html.js) .edit [data-state-final] { display: inline !important; }
+    .edit__caret { animation: none; }
+  }
+
+  /* ---------- Byline ---------- */
+  .edit__byline { align-items: end; row-gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .edit__sig { grid-column: 1 / span 7; display: grid; gap: 0.35rem; }
+  .edit__by { color: var(--stone); }
+  .edit__name { font-size: clamp(2rem, 4.2vw, 4rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 500; color: var(--pearl); }
+  .edit__role { color: var(--pearl-dim); font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); max-width: 52ch; }
+  .edit__actions { grid-column: 8 / -1; display: grid; justify-items: end; gap: 1rem; }
+  .edit__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; justify-content: flex-end; }
+  .edit__cta { padding-bottom: 0.3rem; color: var(--pearl); border-bottom: 1px solid var(--accent); transition: color var(--dur-quick); }
+  .edit__cta--mail { border-color: var(--line); }
+  .edit__cta:hover { color: var(--accent); }
+  .edit__cta span { color: var(--accent); }
+  .edit__replay { color: var(--stone); transition: color var(--dur-quick); }
+  .edit__replay:hover { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .edit__replay { display: none; } }
+
+  /* ---------- Proof ---------- */
+  .edit__proof { list-style: none; padding: 0; margin: 0; }
+  .edit__proof li { grid-column: span 4; }
+  .edit__proof-item { display: grid; gap: 0.3rem; padding-block: 0.9rem; }
+  .edit__proof-value { font-size: clamp(1.375rem, 2vw, 2rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1; color: var(--pearl); transition: color var(--dur-quick); }
+  .edit__proof-cap { color: var(--pearl-dim); font-size: 0.875rem; line-height: 1.4; max-width: 34ch; }
+  .edit__proof-ref { color: var(--accent); font-size: 0.6875rem; }
+  .edit__proof-item:hover .edit__proof-value { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .edit__bar-right, .edit__note { display: none !important; }
+    .edit__stats { gap: 1rem; }
+    .edit__sig, .edit__actions { grid-column: 1 / -1; justify-items: start; }
+    .edit__ctas { justify-content: flex-start; }
+    .edit__proof li { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,105 +1,122 @@
 ---
 /**
- * File No. 08 · On the Record: the most credible LinkedIn recommendations, verbatim.
- * One lead quote, two supporting; each shows who they are and how they worked with Annu.
+ * File No. 08 · On the Record. Three testimonies of equal weight, side by side, each in its own
+ * column: who they are to Annu (manager / client / colleague), the quote, their signature.
+ * Nothing is styled to stand out; the columns, rules and signatures make it plain these are
+ * three different people. They speak in turn as you arrive (scripts/motion/record.ts).
+ * Quotes are verbatim from LinkedIn.
  */
 import Folio from '../ui/Folio.astro';
 import site from '../../content/data/site.json';
 import t from '../../content/data/testimonials.json';
 
 const section = site.sections.find((s) => s.id === 'record')!;
-const picks = t.home.map((id) => t.items.find((q) => q.id === id)!);
-const [lead, ...rest] = picks;
+const exhibits = t.exhibits.map((e) => ({ ...e, q: t.items.find((q) => q.id === e.id)! }));
+const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2);
 ---
 
-<section class="section record" id="record" aria-labelledby="record-home-title">
+<section class="section record" id="record" aria-labelledby="record-home-title" data-record>
   <div class="wrap">
     <Folio folio={section.folio} />
-    <h2 class="visually-hidden" id="record-home-title">{section.title}</h2>
+    <div class="grid record__head">
+      <h2 class="t-section record__title" id="record-home-title" data-title-reveal>{section.title}</h2>
+      <p class="record__intro">{t.intro}</p>
+    </div>
 
-    <div class="grid record__body">
-      <figure class="record__lead" data-reveal>
-        <blockquote><p>{lead.quote}</p></blockquote>
-        <figcaption>
-          <span class="record__name">{lead.name}</span>
-          <span class="record__title">{lead.title}</span>
-          <span class="t-label">{lead.relation} · {lead.date}</span>
-        </figcaption>
-      </figure>
-
-      <div class="record__side">
-        {rest.map((q) => (
-          <figure class="record__item" data-reveal>
-            <blockquote><p>{q.quote}</p></blockquote>
-            <figcaption>
-              <span class="record__name">{q.name}</span>
-              <span class="record__title">{q.title}</span>
-              <span class="t-label">{q.relation} · {q.date}</span>
+    <ol class="record__cols" role="list">
+      {exhibits.map((e) => (
+        <li class="voice" data-voice>
+          <span class="voice__rule" aria-hidden="true"></span>
+          <figure class="voice__fig">
+            <p class="t-label voice__tag"><span class="t-accent">{e.exhibit}</span> · {e.from}</p>
+            <blockquote class="voice__quote"><p data-voice-quote>{e.q.quote}</p></blockquote>
+            <figcaption class="voice__sign">
+              <span class="voice__mono" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" pathLength="1" data-voice-ring /></svg>
+                <span>{initials(e.q.name)}</span>
+              </span>
+              <span class="voice__who">
+                <span class="voice__name">{e.q.name}</span>
+                <span class="voice__title">{e.q.title}</span>
+                <span class="t-label voice__meta">{e.q.relation} · {e.q.date}</span>
+              </span>
             </figcaption>
           </figure>
-        ))}
-        <a class="record__source" href={t.linkedin.href} target="_blank" rel="noopener">
-          {t.linkedin.label} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ol>
+
+    <a class="record__source" href={t.linkedin.href} target="_blank" rel="noopener">
+      {t.linkedin.label} <span aria-hidden="true">↗</span>
+    </a>
   </div>
 </section>
 
+<script>
+  import { initRecord } from '../../scripts/motion/record';
+  initRecord();
+</script>
+
 <style>
-  .record__body { padding-top: clamp(3rem, 7vw, 6rem); row-gap: 3.5rem; align-items: start; }
+  .record__head { padding-top: clamp(2.5rem, 6vw, 5rem); row-gap: 1.25rem; align-items: end; }
+  .record__title { grid-column: 1 / span 6; margin: 0; }
+  .record__intro { grid-column: 8 / -1; margin: 0; color: var(--pearl-dim); max-width: 40ch; }
 
-  blockquote { margin: 0; }
-  /* Quotes are read as sentences, not headlines: lighter weight, near-neutral tracking, open leading. */
-  blockquote p::before { content: '“'; color: var(--accent); }
-  blockquote p::after { content: '”'; color: var(--accent); }
-
-  .record__lead { grid-column: 1 / span 7; margin: 0; }
-  .record__lead blockquote p {
-    font-size: clamp(1.75rem, 3.3vw, 3.25rem);
-    line-height: 1.22;
-    letter-spacing: -0.015em;
-    font-weight: 400;
-    color: var(--pearl);
-    max-width: 24ch;
-    text-indent: -0.42em;
-  }
-
-  .record__side { grid-column: 9 / -1; display: grid; gap: 3rem; padding-top: clamp(0rem, 4vw, 3.5rem); }
-  .record__item { margin: 0; }
-  .record__item blockquote p {
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    line-height: 1.55;
-    letter-spacing: 0.002em;
-    font-weight: 400;
-    color: var(--pearl);
-    text-indent: -0.42em;
-  }
-
-  figcaption {
+  /* ---------- Three equal columns ---------- */
+  .record__cols {
+    list-style: none;
+    margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+    padding: 0;
     display: grid;
-    gap: 0.25rem;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto; /* tag · quote · signature, shared so all three line up */
     border-top: 1px solid var(--line);
   }
-  .record__lead figcaption { max-width: 34rem; margin-top: 2rem; }
-  .record__name { color: var(--pearl); font-weight: 500; }
-  .record__title { color: var(--pearl-dim); font-size: 0.9375rem; }
+  .voice { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.4vw, 2.25rem) 0; transition: opacity var(--dur-base) var(--ease-out); }
+  .voice:first-child { padding-left: 0; }
+  .voice:last-child { padding-right: 0; }
+  /* Vertical hairline between voices (drawn top to bottom by the script) */
+  .voice__rule { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); transform-origin: top; }
+  .voice:first-child .voice__rule { display: none; }
 
-  .record__source {
-    justify-self: start;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid var(--accent);
+  .voice__fig { margin: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .voice__tag { margin: 0 0 1.75rem; color: var(--pearl-dim); }
+  .voice__quote { margin: 0; }
+  .voice__quote p {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+    line-height: 1.4;
+    letter-spacing: -0.012em;
+    font-weight: 400;
     color: var(--pearl);
-    font-size: 0.9375rem;
-    transition: color var(--dur-quick);
+    text-indent: -0.42em;
+    max-width: 30ch;
   }
+  .voice__quote p::before { content: '“'; color: var(--accent); }
+  .voice__quote p::after { content: '”'; color: var(--accent); }
+
+  .voice__sign { display: flex; align-items: flex-start; gap: 0.9rem; margin-top: 2rem; padding-block: 1.1rem 0.25rem; border-top: 1px solid var(--line); }
+  .voice__mono { position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--accent); }
+  .voice__mono svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+  .voice__mono circle { fill: none; stroke: var(--accent); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+  .voice__who { display: grid; gap: 0.15rem; min-width: 0; }
+  .voice__name { color: var(--pearl); font-weight: 500; }
+  .voice__title { color: var(--pearl-dim); font-size: 0.875rem; line-height: 1.4; }
+  .voice__meta { color: var(--stone); margin-top: 0.2rem; }
+
+  /* Pointing at one voice quietens the other two (mouse only; nothing is emphasised at rest) */
+  @media (hover: hover) {
+    .record__cols:has(.voice:hover) .voice:not(:hover) { opacity: 0.45; }
+  }
+
+  .record__source { display: inline-block; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: 0.25rem; border-bottom: 1px solid var(--accent); color: var(--pearl); font-size: 0.9375rem; transition: color var(--dur-quick); }
   .record__source:hover { color: var(--accent); }
   .record__source span { color: var(--accent); }
 
   @media (max-width: 900px) {
-    .record__lead, .record__side { grid-column: 1 / -1; }
-    .record__side { padding-top: 0; }
+    .record__title, .record__intro { grid-column: 1 / -1; }
+    .record__cols { grid-template-columns: 1fr; grid-template-rows: none; border-top: 0; }
+    .voice, .voice:first-child, .voice:last-child { padding: 1.75rem 0 1.5rem; border-top: 1px solid var(--line); }
+    .voice .voice__rule { display: none; }
   }
 </style>

@@ -116,5 +116,24 @@
     "ruthvik",
     "tripadh",
     "kshitij"
-  ]
+  ],
+  "exhibits": [
+    {
+      "id": "ruthvik",
+      "exhibit": "Exhibit A",
+      "from": "From my manager"
+    },
+    {
+      "id": "tripadh",
+      "exhibit": "Exhibit B",
+      "from": "From a client"
+    },
+    {
+      "id": "kshitij",
+      "exhibit": "Exhibit C",
+      "from": "From a colleague"
+    }
+  ],
+  "_exhibitsNote": "Home 'On the Record' shows each person as a different document: manager = statement, client = letter, colleague = index card. 'Re' for Tripadh comes from his own words ('working with Anu on our content strategy').",
+  "intro": "Three people who saw the work up close: the one who managed it, the one who paid for it, the one who worked beside it."
 }

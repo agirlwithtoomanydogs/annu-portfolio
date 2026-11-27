@@ -1,60 +1,75 @@
 ---
 /**
- * File No. 05 · Earlier Chapter: Web3 (CLAUDE.md §7.7). An editorial index:
- * number · project · what · result. Hover (fine pointers only): a typographic preview
- * card follows the cursor with lerp and leans with velocity; the row shifts 12px and its
- * result turns mauve. All information is in the row itself, so touch loses nothing.
+ * File No. 05 · Earlier Chapter: Web3. One engagement, told honestly:
+ *   Blockwiz: 30 B2B case studies in 30 days → +45% client onboarding (Annu's result).
+ *   Inside the thirty: a few of those case studies (gDex, Arcade2Earn, Bybit, Tron, Walken).
+ *   Their numbers are the clients' results the case studies told, always labelled
+ *   "Featured result". Each file opens a pre-filled request email.
+ * Motion (web3.ts): the 30-day grid fills one square a day; the files are dealt onto the shelf.
  */
 import Folio from '../ui/Folio.astro';
 import site from '../../content/data/site.json';
 import w from '../../content/data/web3.json';
 
 const section = site.sections.find((s) => s.id === 'web3')!;
-const mail = `mailto:${site.meta.email}?subject=${encodeURIComponent(w.more.subject)}`;
+const e = w.engagement;
+const days = Array.from({ length: Number(e.count) }, (_, i) => String(i + 1).padStart(2, '0'));
+const mail = (brand: string) =>
+  `mailto:${site.meta.email}?subject=${encodeURIComponent(`${w.subjectPrefix} ${brand} (Blockwiz)`)}`;
 ---
 
 <section class="section web3" id="web3" aria-labelledby="web3-title" data-web3>
   <div class="wrap">
     <Folio folio={section.folio} />
     <div class="grid web3__head">
-      <h2 class="t-section web3__title" id="web3-title">{w.intro}</h2>
+      <h2 class="t-section web3__title" id="web3-title" data-title-reveal>{w.intro}</h2>
     </div>
 
-    <div class="web3__table" role="table" aria-label={section.title}>
-      <div class="web3__row web3__row--head" role="row">
-        <span role="columnheader" class="web3__no"><span class="visually-hidden">No.</span></span>
-        <span role="columnheader" class="t-label">{w.columns.project}</span>
-        <span role="columnheader" class="t-label">{w.columns.what}</span>
-        <span role="columnheader" class="t-label web3__result">{w.columns.result}</span>
+    <!-- The engagement -->
+    <div class="grid engagement">
+      <div class="engagement__story">
+        <p class="t-label engagement__client"><span class="t-accent">{e.client}</span> · {e.what}</p>
+        <p class="engagement__count">
+          <span class="engagement__num"><span class="visually-hidden">{e.count}</span><span aria-hidden="true" data-count-view>{e.count}</span></span>
+          <span class="engagement__count-label">{e.countLabel}<br />{e.span}</span>
+        </p>
+        <p class="engagement__result">
+          <span class="engagement__result-value"><span class="visually-hidden">{e.result.value}</span><span aria-hidden="true" data-count-view>{e.result.value}</span></span>
+          <span class="t-label">{e.result.caption}</span>
+        </p>
       </div>
-      {w.rows.map((r, i) => (
-        <div class="web3__row" role="row" data-web3-row
-             data-project={r.project} data-what={r.what} data-value={r.value} data-unit={r.unit} data-reveal>
-          <span role="cell" class="web3__no">{String(i + 1).padStart(2, '0')}</span>
-          <span role="cell" class="web3__project">{r.project}</span>
-          <span role="cell" class="web3__what">{r.what}</span>
-          <span role="cell" class="web3__result"><span class="web3__value">{r.value}</span> <span class="web3__unit">{r.unit}</span></span>
+
+      <figure class="engagement__grid" aria-hidden="true" data-days>
+        <div class="days">
+          {days.map((d) => <span class="day" data-day><span class="day__fill"></span><span class="day__no">{d}</span></span>)}
         </div>
-      ))}
-      <div class="web3__row web3__row--more" role="row" data-reveal>
-        <span role="cell" class="web3__no">+</span>
-        <span role="cell" class="web3__project web3__names">
-          <span class="t-label">{w.more.label}</span>
-          {w.more.names.join(' · ')}
-        </span>
-        <span role="cell" class="web3__what">{w.more.what}</span>
-        <span role="cell" class="web3__result"><a class="web3__cta" href={mail}>{w.more.cta} <span aria-hidden="true">↗</span></a></span>
-      </div>
+        <figcaption class="t-label engagement__grid-label" data-days-label data-default={e.gridLabel} data-template={e.dayLabel}>{e.gridLabel}</figcaption>
+      </figure>
     </div>
-  </div>
 
-  <!-- Cursor-following preview (decorative; the row holds the same information) -->
-  <div class="web3__preview" aria-hidden="true" data-web3-preview>
-    <span class="web3__preview-label">Earlier chapter</span>
-    <span class="web3__preview-project" data-p-project></span>
-    <span class="web3__preview-value" data-p-value></span>
-    <span class="web3__preview-unit" data-p-unit></span>
-    <span class="web3__preview-what" data-p-what></span>
+    <!-- Inside the thirty -->
+    <div class="web3__shelf-head ruled">
+      <h3 class="t-label web3__label">{w.shelfLabel}</h3>
+      <p class="web3__note">{w.shelfNote}</p>
+    </div>
+    <div class="thirty" role="table" aria-label={w.shelfLabel}>
+      <div class="thirty__row thirty__row--head ruled" role="row">
+        <span role="columnheader" class="t-label">Case study for Blockwiz</span>
+        <span role="columnheader" class="t-label">{w.featuredLabel}</span>
+        <span role="columnheader" class="t-label thirty__unit-head">What it means</span>
+        <span role="columnheader"><span class="visually-hidden">Request</span></span>
+      </div>
+      {w.shelf.map((s) => (
+        <a class="thirty__row thirty__row--item ruled" role="row" href={mail(s.brand)} data-cursor={w.cta}>
+          <span role="cell" class="thirty__brand">{s.brand}</span>
+          <span role="cell" class="thirty__value">
+            {s.result && <><span class="visually-hidden">{s.result.value}</span><span aria-hidden="true" data-count-view>{s.result.value}</span></>}
+          </span>
+          <span role="cell" class="thirty__unit">{s.result?.unit}</span>
+          <span role="cell" class="thirty__req t-label">{w.cta} <span aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -67,67 +82,107 @@ const mail = `mailto:${site.meta.email}?subject=${encodeURIComponent(w.more.subj
   .web3__head { padding-top: clamp(3rem, 7vw, 6rem); }
   .web3__title { grid-column: 1 / span 9; max-width: 18ch; }
 
-  .web3__table { margin-top: clamp(2.5rem, 6vw, 5rem); }
-  .web3__row {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr);
-    gap: var(--gutter);
-    align-items: baseline;
-    padding-block: 1.35rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .web3__row--head { padding-block: 0 1rem; }
-  .web3__no { font-family: var(--font-mono); font-size: var(--step-label); color: var(--stone); }
-  .web3__project {
-    font-size: clamp(1.375rem, 2.4vw, 2.25rem);
-    letter-spacing: -0.035em;
+  /* ---------- The engagement ---------- */
+  .engagement { margin-top: clamp(3rem, 7vw, 5.5rem); row-gap: 3rem; align-items: center; }
+  .engagement__story { grid-column: 1 / span 5; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .engagement__client { color: var(--pearl-dim); }
+  .engagement__count { display: flex; align-items: flex-end; gap: 1.25rem; max-width: none; }
+  .engagement__num {
+    font-size: clamp(5rem, 13vw, 12rem);
+    line-height: 0.8;
+    letter-spacing: -0.065em;
     font-weight: 500;
     color: var(--pearl);
-    line-height: 1.05;
+    font-variant-numeric: lining-nums tabular-nums;
   }
-  .web3__what { color: var(--pearl-dim); font-size: 0.9375rem; }
-  .web3__result { text-align: right; font-family: var(--font-mono); font-size: var(--step-label); letter-spacing: 0.04em; color: var(--pearl-dim); }
-  .web3__value { color: var(--pearl); font-weight: 500; transition: color var(--dur-quick); }
+  .engagement__count-label { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--pearl); padding-bottom: 0.4rem; }
+  .engagement__result { display: grid; gap: 0.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 26rem; }
+  .engagement__result-value { font-size: clamp(2.75rem, 5.5vw, 5rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 500; color: var(--accent); }
+  .engagement__result .t-label { color: var(--pearl-dim); }
 
-  /* Hover: shift 12px, result goes mauve */
-  [data-web3-row] > * { transition: transform var(--dur-base) var(--ease-out); }
-  [data-web3-row]:hover > .web3__project, [data-web3-row]:hover > .web3__what { transform: translateX(12px); }
-  [data-web3-row]:hover .web3__value { color: var(--accent); }
-  [data-web3-row]:hover .web3__no { color: var(--accent); }
-
-  .web3__names { font-size: clamp(1rem, 1.4vw, 1.25rem); letter-spacing: -0.01em; display: grid; gap: 0.5rem; color: var(--pearl); }
-  .web3__cta { color: var(--pearl); border-bottom: 1px solid var(--accent); padding-bottom: 0.15rem; }
-  .web3__cta span { color: var(--accent); }
-
-  /* Preview card */
-  .web3__preview {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 60;
-    width: 19rem;
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.1rem 1.2rem 1.25rem;
-    background: var(--pearl);
-    color: var(--ink);
+  /* 30-day grid */
+  .engagement__grid { grid-column: 7 / -1; margin: 0; }
+  .days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 0.8vw, 10px); }
+  .day {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid #2E3034;
     border-radius: 4px;
-    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    will-change: transform, opacity;
+    overflow: hidden;
   }
-  .web3__preview-label { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: #55585D; padding-bottom: 0.6rem; margin-bottom: 0.3rem; border-bottom: 1px solid #D9D6D0; }
-  .web3__preview-project { font-size: 1rem; font-weight: 500; }
-  .web3__preview-value { font-size: 2.5rem; letter-spacing: -0.05em; font-weight: 500; line-height: 1; margin-top: 0.4rem; }
-  .web3__preview-unit { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: #55585D; }
-  .web3__preview-what { font-size: 0.875rem; color: #3A3D42; margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px dashed #D9D6D0; }
+  .day__fill {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--pearl) 13%, transparent);
+    transform-origin: bottom center;
+  }
+  /* Day 30 lands the story in the accent */
+  .day:last-child .day__fill { background: var(--accent); }
+  .day:last-child .day__no { color: var(--accent-ink); }
+  .day__no {
+    position: absolute;
+    left: 0.45rem;
+    bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    color: var(--pearl-dim);
+  }
+  .engagement__grid-label { margin-top: 1rem; color: var(--pearl-dim); }
+  /* Scrub the month: pointing at day N lights days 1 to N */
+  .days:global(.is-scrub) .day__fill { opacity: 0.35; transition: opacity 0.25s var(--ease-out); }
+  .days:global(.is-scrub) .day:global(.is-on) .day__fill { opacity: 1; background: color-mix(in srgb, var(--pearl) 30%, transparent); }
+  .days:global(.is-scrub) .day:last-child:global(.is-on) .day__fill { background: var(--accent); }
+  .day:global(.is-here) { border-color: var(--accent); }
+  .days { cursor: crosshair; }
 
-  @media (max-width: 767px) {
-    .web3__row { grid-template-columns: 2rem 1fr; row-gap: 0.4rem; }
-    .web3__row--head { display: none; }
-    .web3__what, .web3__result { grid-column: 2; }
-    .web3__result { text-align: left; }
+  /* ---------- Inside the thirty ---------- */
+  .web3__shelf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-top: clamp(4rem, 9vw, 6.5rem); padding-bottom: 1rem; }
+  .web3__label { color: var(--pearl-dim); }
+  .web3__note { color: var(--pearl-dim); font-size: 0.9375rem; max-width: none; }
+  /* Inside the thirty: a spacious editorial list, one row per case study */
+  .thirty { margin-top: 0.5rem; }
+  .thirty__row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 4fr) 7rem;
+    gap: var(--gutter);
+    align-items: center;
+    padding-block: clamp(1.25rem, 2.6vw, 2rem);
+  }
+  .thirty__row--head { padding-block: 1.25rem 0.9rem; }
+  .thirty__row--head .t-label { color: var(--stone); }
+  .thirty__brand {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--pearl);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .thirty__value {
+    font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    line-height: 0.95;
+    color: var(--pearl);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+    transition: color var(--dur-quick);
+  }
+  .thirty__unit { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.45; color: var(--pearl-dim); max-width: 30ch; }
+  .thirty__req { justify-self: end; color: var(--pearl-dim); white-space: nowrap; transition: color var(--dur-quick); }
+  .thirty__req span { display: inline-block; color: var(--accent); transition: transform var(--dur-base) var(--ease-out); }
+  .thirty__row--item:hover .thirty__brand { transform: translateX(12px); }
+  .thirty__row--item:hover .thirty__value { color: var(--accent); }
+  .thirty__row--item:hover .thirty__req { color: var(--pearl); }
+  .thirty__row--item:hover .thirty__req span { transform: translate(3px, -3px); }
+
+  @media (max-width: 900px) {
+    .engagement__story, .engagement__grid { grid-column: 1 / -1; }
+    .thirty__row { grid-template-columns: 1fr auto; row-gap: 0.4rem; }
+    .thirty__row--head { display: none; }
+    .thirty__value { grid-column: 1; grid-row: 2; }
+    .thirty__unit { grid-column: 1 / -1; grid-row: 3; }
+    .thirty__req { grid-column: 2; grid-row: 1; }
   }
 </style>

@@ -13,16 +13,27 @@ function initCopy(root: HTMLElement) {
   const btn = root.querySelector<HTMLButtonElement>('[data-copy]');
   const status = root.querySelector<HTMLElement>('[data-copy-status]');
   if (!btn) return;
+  // Older browsers / blocked clipboard API: copy through a hidden text field instead
+  const legacyCopy = (text: string) => {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(field);
+    field.select();
+    const ok = document.execCommand('copy');
+    field.remove();
+    return ok;
+  };
   btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy!);
-      btn.textContent = btn.dataset.done!;
-      btn.classList.add('is-done');
-      if (status) status.textContent = `${btn.dataset.copy} ${btn.dataset.done}`;
-      setTimeout(() => { btn.textContent = btn.dataset.label!; btn.classList.remove('is-done'); }, 2000);
-    } catch {
-      window.location.href = `mailto:${btn.dataset.copy}`;
-    }
+    const text = btn.dataset.copy!;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = legacyCopy(text); }
+    if (!ok) { window.location.href = `mailto:${text}`; return; } // last resort: open their mail app
+    btn.textContent = btn.dataset.done!;
+    btn.classList.add('is-done');
+    if (status) status.textContent = `${text} ${btn.dataset.done}`;
+    setTimeout(() => { btn.textContent = btn.dataset.label!; btn.classList.remove('is-done'); }, 2000);
   });
 }
 
@@ -79,7 +90,9 @@ function initDog(root: HTMLElement) {
     .to(walk, { opacity: 0, duration: 0.35 }, '+=0.05')
     .fromTo(sleep, { opacity: 0, scaleY: 1.12, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: 0.6, ease: 'expo.out' }, '<');
 
-  ScrollTrigger.create({ trigger: hello, start: 'top 80%', once: true, onEnter: () => tl.play() });
+  // Contact is the last section, so the page can run out of scroll before the button rises far:
+  // start as soon as the button is comfortably in view.
+  ScrollTrigger.create({ trigger: hello, start: 'top bottom-=80', once: true, onEnter: () => tl.play() });
 }
 
 export function initContact() {

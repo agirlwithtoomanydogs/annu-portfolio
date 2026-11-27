@@ -61,7 +61,7 @@ export function initCursor() {
   document.addEventListener('pointerover', (e) => {
     const t = e.target as Element;
     const labelled = t.closest<HTMLElement>('[data-cursor]');
-    const quiet = t.closest('[data-web3-row]');
+    const quiet = null as Element | null; // (no element currently replaces the cursor)
     overQuiet = !!quiet;
     const link = t.closest('a, button, [role="button"]');
     root.classList.toggle('is-label', !!labelled);

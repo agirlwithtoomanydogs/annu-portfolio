@@ -149,3 +149,22 @@ html.wipe-out .page-wipe { display: flex; }
   text-transform: uppercase;
   color: var(--accent);
 }
+
+/* --------------------------------------------------------------------------
+   Ruled hairline (scripts/motion/section-motion.ts draws it in via --rule)
+   -------------------------------------------------------------------------- */
+.ruled { position: relative; }
+.ruled::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+  transform: scaleX(var(--rule, 1));
+  pointer-events: none;
+}
+/* Mask lines created by title reveals keep descenders */
+.tr-mask { padding-bottom: 0.1em; margin-bottom: -0.1em; }

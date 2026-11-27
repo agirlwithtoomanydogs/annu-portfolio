@@ -14,4 +14,12 @@ export default defineConfig({
   // Inline all CSS: no render-blocking stylesheet requests on first load (§11 performance).
   build: { inlineStylesheets: 'always' },
   integrations: [sitemap()],
+  // Pre-bundle every animation library at dev-server start. Otherwise Vite discovers them one
+  // by one mid-session, re-optimises, and any open tab loses all its scripts ("504 Outdated
+  // Optimize Dep") until a hard refresh. Local preview only; the production build is unaffected.
+  vite: {
+    optimizeDeps: {
+      include: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText', 'gsap/Flip', 'lenis'],
+    },
+  },
 });

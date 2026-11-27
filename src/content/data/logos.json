@@ -2,12 +2,6 @@
   "label": "Clients and brands",
   "items": [
     {
-      "name": "Bybit"
-    },
-    {
-      "name": "Tron"
-    },
-    {
       "name": "BetterInvest"
     },
     {
@@ -24,9 +18,6 @@
     },
     {
       "name": "ChainUp"
-    },
-    {
-      "name": "Walken"
     },
     {
       "name": "Inbox Ninjas"
