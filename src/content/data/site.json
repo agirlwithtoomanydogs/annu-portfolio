@@ -12,67 +12,54 @@
     {
       "id": "intro",
       "folio": "File No. 00 · Introduction",
-      "title": "Hero",
-      "step": 2
+      "title": "Hero"
     },
     {
       "id": "clients",
       "folio": "File No. 01 · Clients & Brands",
-      "title": "Logo strip",
-      "step": 2
+      "title": "Logo strip"
     },
     {
       "id": "lifecycle",
       "folio": "File No. 02 · The Lifecycle",
-      "title": "The Lifecycle",
-      "step": 3
+      "title": "The Lifecycle"
     },
     {
       "id": "files",
       "folio": "File No. 03 · The Case Files",
-      "title": "The Case Files",
-      "step": 4
+      "title": "The Case Files"
     },
     {
       "id": "ledger",
       "folio": "File No. 04 · The Ledger",
-      "title": "The Ledger",
-      "step": 6
+      "title": "The Ledger"
     },
     {
       "id": "web3",
       "folio": "File No. 05 · Earlier Chapter",
-      "title": "Earlier Chapter: Web3",
-      "step": 6
+      "title": "Earlier Chapter: Web3"
     },
     {
       "id": "range",
       "folio": "File No. 06 · The Range",
-      "title": "The Range",
-      "step": 7
+      "title": "The Range"
     },
     {
       "id": "method",
       "folio": "File No. 07 · How I Work",
-      "title": "How I Work",
-      "step": 8
+      "title": "How I Work"
     },
     {
       "id": "record",
       "folio": "File No. 08 · On the Record",
-      "title": "On the Record",
-      "step": 4
+      "title": "On the Record"
     },
     {
       "id": "contact",
       "folio": "File No. 09 · Open",
-      "title": "Contact",
-      "step": 8
+      "title": "Contact"
     }
   ],
-  "preview": {
-    "placeholder": "Arrives in Step"
-  },
   "caseFiles": {
     "title": "The Case Files",
     "count": "04 files · open any",

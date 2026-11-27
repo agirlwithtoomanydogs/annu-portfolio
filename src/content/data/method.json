@@ -1,0 +1,12 @@
+{
+  "title": "How I Work",
+  "methodLabel": "The method",
+  "method": ["Diagnose", "Position", "Build the system", "Measure", "Compound"],
+  "stackLabel": "The AI-native stack",
+  "groups": [
+    { "label": "AI & automation", "tools": ["Claude", "ChatGPT", "Perplexity", "Notion AI", "Midjourney", "Runway", "HeyGen", "Kling", "Cursor", "v0", "Make", "Zapier"] },
+    { "label": "Search & analytics", "tools": ["Ahrefs", "SEMrush", "SurferSEO", "GA4", "Search Console"] },
+    { "label": "CRM & growth", "tools": ["HubSpot", "Salesforce", "Smartlead", "Mixpanel", "Webflow"] }
+  ],
+  "line": "I also train teams to put AI into their marketing workflows, and keep the judgement human."
+}

@@ -1,0 +1,136 @@
+---
+/**
+ * File No. 09 · Open: Contact + footer (CLAUDE.md §6 Contact).
+ * Email (mailto + copy) and LinkedIn only. Never the phone number.
+ */
+import Folio from '../ui/Folio.astro';
+import Dog from './Dog.astro';
+import site from '../../content/data/site.json';
+import c from '../../content/data/contact.json';
+
+const section = site.sections.find((s) => s.id === 'contact')!;
+const hello = `mailto:${c.email}?subject=${encodeURIComponent(c.helloSubject)}`;
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title" data-contact>
+  <div class="wrap">
+    <Folio folio={section.folio} />
+
+    <h2 class="contact__title" id="contact-title" data-reveal>
+      {c.display.map((p) => (p.role === 'accent' ? <em>{p.text}</em> : p.text))}
+    </h2>
+
+    <div class="grid contact__body">
+      <div class="contact__info">
+        <p class="contact__sub" data-reveal>{c.sub}</p>
+        <dl class="contact__channels" data-reveal>
+          <div class="contact__channel">
+            <dt class="t-label">{c.emailLabel}</dt>
+            <dd>
+              <a class="contact__link" href={`mailto:${c.email}`}>{c.email}</a>
+              <button type="button" class="contact__copy" data-copy={c.email} data-label={c.copy} data-done={c.copied}>{c.copy}</button>
+              <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+            </dd>
+          </div>
+          <div class="contact__channel">
+            <dt class="t-label">{c.linkedinLabel}</dt>
+            <dd><a class="contact__link" href={c.linkedin} target="_blank" rel="noopener">{c.linkedinText} <span aria-hidden="true">↗</span></a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="contact__hello">
+        <div class="contact__hello-wrap" data-dog-anchor>
+          <Dog />
+          <a class="contact__btn" href={hello} data-hello>{c.hello} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="contact__footer">
+      <p class="t-label">{c.footer} · <span class="contact__note">{c.footerNote}</span></p>
+      <a class="t-label contact__top" href="#intro">{c.top} <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+</section>
+
+<script>
+  import { initContact } from '../../scripts/motion/contact';
+  initContact();
+</script>
+
+<style>
+  .contact { padding-bottom: clamp(2rem, 4vh, 3rem); }
+  .contact__title {
+    margin-top: clamp(3rem, 8vw, 6.5rem);
+    font-size: clamp(3rem, 8.4vw, 8.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    max-width: 13ch;
+  }
+  .contact__title em { color: var(--accent); font-style: italic; }
+
+  .contact__body { margin-top: clamp(3rem, 8vw, 6rem); row-gap: 4rem; align-items: end; }
+  .contact__info { grid-column: 1 / span 6; display: grid; gap: 2.5rem; }
+  .contact__sub { font-size: var(--step-lede); line-height: 1.45; color: var(--pearl); max-width: 32ch; }
+  .contact__channels { margin: 0; display: grid; }
+  .contact__channel { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .contact__channel:last-child { border-bottom: 1px solid var(--line); }
+  .contact__channel dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
+  .contact__link { color: var(--pearl); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); border-bottom: 1px solid var(--accent); padding-bottom: 0.1rem; word-break: break-all; transition: color var(--dur-quick); }
+  .contact__link:hover { color: var(--accent); }
+  .contact__link span { color: var(--accent); }
+  .contact__copy {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: color var(--dur-quick), border-color var(--dur-quick);
+  }
+  .contact__copy:hover { color: var(--pearl); border-color: var(--pearl-dim); }
+  .contact__copy.is-done { color: var(--accent); border-color: var(--accent); }
+
+  .contact__hello { grid-column: 8 / -1; justify-self: end; padding-top: 9rem; }
+  .contact__hello-wrap { position: relative; display: inline-block; }
+  .contact__btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 2rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 1.125rem;
+    font-weight: 500;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .contact__btn:hover { transform: translateY(-2px); }
+
+  .contact__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: clamp(5rem, 12vh, 8rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .contact__footer p { max-width: none; }
+  .contact__note { color: var(--pearl-dim); text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: 0.9375rem; }
+  .contact__top { color: var(--pearl); }
+  .contact__top span { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .contact__info, .contact__hello { grid-column: 1 / -1; justify-self: start; }
+    .contact__hello { padding-top: 5rem; }
+    .contact__channel { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+</style>

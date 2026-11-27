@@ -1,29 +1,25 @@
 ---
 /**
- * Home. Sections are added in build order (CLAUDE.md §12);
- * the ones not built yet show as labelled placeholders.
+ * Home: every section in its final order (CLAUDE.md §5).
+ * 00 Cover · 01 Clients · 02 Lifecycle · 03 Case Files · 04 Ledger · 05 Web3 ·
+ * 06 Range · 07 How I Work · 08 On the Record · 09 Contact
  */
 import Base from '../layouts/Base.astro';
-import Folio from '../components/ui/Folio.astro';
 import Hero from '../components/hero/Hero.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import Lifecycle from '../components/lifecycle/Lifecycle.astro';
 import CaseFiles from '../components/files/CaseFiles.astro';
-import OnTheRecord from '../components/record/OnTheRecord.astro';
 import LedgerNumbers from '../components/ledger/LedgerNumbers.astro';
 import IndexList from '../components/web3/IndexList.astro';
 import RangeWall from '../components/range/RangeWall.astro';
+import HowIWork from '../components/method/HowIWork.astro';
+import OnTheRecord from '../components/record/OnTheRecord.astro';
+import Contact from '../components/contact/Contact.astro';
 import LedgerCounter from '../components/ledger/LedgerCounter.astro';
 import hero from '../content/data/hero.json';
 import site from '../content/data/site.json';
 
-const { preview } = site;
 const clients = site.sections.find((s) => s.id === 'clients')!;
-// Sections not built yet render as labelled placeholders, in their final order.
-const built = ['intro', 'clients', 'lifecycle', 'files', 'ledger', 'web3', 'range', 'record'];
-const later = site.sections.filter((s) => !built.includes(s.id));
-const fileNo = (folio: string) => folio.match(/\d{2}/)?.[0] ?? '';
-const variants = ['left', 'right', 'center'] as const;
 ---
 
 <Base>
@@ -35,64 +31,9 @@ const variants = ['left', 'right', 'center'] as const;
     <LedgerNumbers />
     <IndexList />
     <RangeWall />
-
-    {later.map((s, i) => (
-      <>
-      {s.id === 'contact' && <OnTheRecord />}
-      <section class={`section placeholder placeholder--${variants[i % 3]}`} id={s.id} aria-labelledby={`${s.id}-title`}>
-        <div class="wrap">
-          <Folio folio={s.folio} />
-          <div class="grid placeholder__body">
-            <span class="placeholder__no" aria-hidden="true">{fileNo(s.folio)}</span>
-            <div class="placeholder__text">
-              <h2 class="t-section" id={`${s.id}-title`}>{s.title}</h2>
-              <p class="t-label placeholder__step">{preview.placeholder} {s.step}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      </>
-    ))}
+    <HowIWork />
+    <OnTheRecord />
+    <Contact />
   </main>
   <LedgerCounter initial={hero.ledger} />
 </Base>
-
-<style>
-  .placeholder { min-height: 70svh; }
-  .placeholder__body {
-    padding-top: clamp(3rem, 8vw, 7rem);
-    row-gap: 1.5rem;
-    align-items: end;
-  }
-  .placeholder__no {
-    font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    font-size: var(--step-number);
-    line-height: 0.8;
-    letter-spacing: var(--tracking-display);
-    font-variant-numeric: tabular-nums;
-    color: var(--line);
-  }
-  .placeholder__text { display: grid; gap: 1.25rem; }
-
-  .placeholder--left .placeholder__text { grid-column: 1 / span 8; grid-row: 1; }
-  .placeholder--left .placeholder__no   { grid-column: 9 / -1; grid-row: 1; justify-self: end; }
-
-  .placeholder--right .placeholder__no   { grid-column: 1 / span 4; grid-row: 1; }
-  .placeholder--right .placeholder__text { grid-column: 5 / -1; grid-row: 1; justify-items: end; text-align: right; }
-
-  .placeholder--center .placeholder__body { justify-items: center; text-align: center; }
-  .placeholder--center .placeholder__no   { grid-column: 1 / -1; grid-row: 1; }
-  .placeholder--center .placeholder__text { grid-column: 2 / span 10; grid-row: 2; justify-items: center; }
-
-  @media (max-width: 767px) {
-    .placeholder__no, .placeholder__text,
-    .placeholder--left .placeholder__text, .placeholder--left .placeholder__no,
-    .placeholder--right .placeholder__text, .placeholder--right .placeholder__no,
-    .placeholder--center .placeholder__text, .placeholder--center .placeholder__no {
-      grid-column: 1 / -1;
-      grid-row: auto;
-    }
-    .placeholder--left .placeholder__no { justify-self: start; }
-  }
-</style>
