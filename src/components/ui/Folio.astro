@@ -11,10 +11,14 @@ interface Props {
 }
 
 const { folio, running = site.runningHeader } = Astro.props;
+// "File No. 02 · The Lifecycle" → the file number carries the accent, like the cover's issue line.
+const m = folio.match(/^(File No\. \d+)( · )(.*)$/);
 ---
 
 <div class="folio" data-folio>
-  <span class="t-label folio__label">{folio}</span>
+  <span class="t-label folio__label">
+    {m ? <><span class="folio__no">{m[1]}</span>{m[2]}{m[3]}</> : folio}
+  </span>
   <span class="t-label folio__running" aria-hidden="true">{running}</span>
   <hr class="rule folio__rule" />
 </div>
@@ -28,6 +32,7 @@ const { folio, running = site.runningHeader } = Astro.props;
     column-gap: var(--gutter);
   }
   .folio__label { color: var(--pearl-dim); }
+  .folio__no { color: var(--accent); }
   .folio__rule { grid-column: 1 / -1; }
 
   @media (max-width: 767px) {

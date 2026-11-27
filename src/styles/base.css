@@ -34,12 +34,12 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 a { color: inherit; text-decoration: none; }
 
-::selection { background: var(--silver); color: var(--ink); }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 /* Visible silver focus ring, keyboard only */
 :focus { outline: none; }
 :focus-visible {
-  outline: 1px solid var(--silver);
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
   border-radius: 2px;
 }

@@ -1,15 +1,25 @@
 {
-  "folio": "File No. 00 · Introduction",
-  "eyebrow": "Content & Growth Strategist · 7+ Years · India / Remote",
-  "lines": [
-    [{ "text": "I make " }, { "text": "complicated", "role": "scramble" }],
-    [{ "text": "products easy to" }],
-    [{ "text": "buy", "role": "em" }, { "text": ", " }, { "text": "believe in", "role": "em" }, { "text": "," }],
-    [{ "text": "and " }, { "text": "stay with", "role": "em" }, { "text": "." }]
+  "masthead": "Annu Singh",
+  "srTitle": "Content & Growth Strategist",
+  "issue": ["File No. 00", "The Case Files", "India / Remote", "2026"],
+  "kicker": "Content & Growth Strategist · 7+ Years",
+  "line": [
+    { "text": "I make complicated products easy to " },
+    { "text": "buy", "role": "em" },
+    { "text": ", " },
+    { "text": "believe in", "role": "em" },
+    { "text": ", and " },
+    { "text": "stay with", "role": "em" },
+    { "text": "." }
   ],
-  "stats": [
-    { "value": "₹100 Cr → ₹500 Cr+", "caption": "GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)" },
-    { "value": "₹8.3 Cr", "caption": "From one organic retention campaign, ₹0 paid media, 2 months" },
-    { "value": "25%", "caption": "Demo-to-close rate from a sales playbook built from zero" }
-  ]
+  "ctas": [
+    { "label": "Open the case files", "href": "#files", "kind": "scroll" },
+    { "label": "Say hello", "href": "mailto:annu.singh19397@gmail.com", "kind": "mail" }
+  ],
+  "coverLines": [
+    { "value": "₹100 Cr → ₹500 Cr+", "caption": "GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)", "ref": "Case 01 · BetterInvest", "href": "#files" },
+    { "value": "₹8.3 Cr", "caption": "From one organic retention campaign, ₹0 paid media, 2 months", "ref": "Case 01 · BetterInvest", "href": "#files" },
+    { "value": "25%", "caption": "Demo-to-close rate from a sales playbook built from zero", "ref": "Case 02 · Jobscoot", "href": "#files" }
+  ],
+  "barcode": "7+ yrs · Fintech · AI · B2B SaaS"
 }

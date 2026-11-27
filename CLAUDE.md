@@ -39,7 +39,9 @@ proves one idea: **Annu makes complicated products easy to buy, believe in, and 
 
 ## 3. Hard rules
 
-- **No orange, red, coral, amber, gold or tan anywhere.** Palette is monochrome + silver.
+- **No orange, red, coral, amber, gold, tan or neon anywhere.** Palette is monochrome + one
+  mauve accent (`--accent`, see §4). _Changed in Step 2 at Annu's request: the site needed a
+  classy, chic colour to give it life._
 - **No em dashes (—) anywhere in site content** (copy, labels, titles, alt text, meta). Use a
   full stop, comma, colon or `·` instead. En dashes in date ranges (Nov 2023 – Mar 2025) are fine.
 - **Never show the phone number.** Contact = email + LinkedIn only.
@@ -62,11 +64,21 @@ proves one idea: **Annu makes complicated products easy to buy, believe in, and 
   --pearl:      #F0EEEA; /* headlines, primary text */
   --pearl-dim:  #A9ACB0; /* body copy, captions */
   --stone:      #7D8085; /* labels, folios, metadata */
-  --silver:     #C3C8CE; /* THE ONLY ACCENT */
+  --silver:     #C3C8CE; /* cool neutral highlight: hairline hovers, secondary detail */
+  --accent:     #CC9DB8; /* MAUVE, the one colour */
+  --accent-ink: #3A1F2F; /* text on a mauve fill */
   --redact:     #000000; /* redaction bars */
 }
 ```
-- **Silver is scarce**: ₹ ledger, key numbers, stamps, links, hover/focus states only.
+- **Mauve is scarce but runs through every fold**, never large fills or body text:
+  - Everywhere: the file number in every folio label (`FILE NO. 02` in mauve), link and CTA
+    underlines, focus rings, text selection, the dots between names in the logo strip.
+  - Hero: italic verbs, kicker, case refs on the cover lines.
+  - Each later section gets one mauve "hero" detail (proposed, confirm with Annu per step):
+    Lifecycle: the travelling investor dot · Case files: folder tab on hover ·
+    Ledger: the ₹ / % unit marks · Redacted decks: the CONFIDENTIAL stamp ·
+    Web3: the hovered row's result · Contact: "Good." in the headline.
+- Silver is now a neutral highlight only (secondary hovers, hairline detail).
 - Hierarchy comes from **contrast and scale, not weight**: pearl headlines, pearl-dim body.
 - Add a subtle animated **film grain** overlay (SVG noise or tiny canvas, ~4–6% opacity) so
   black has depth. Disabled under reduced motion (static grain is fine).
@@ -108,7 +120,7 @@ Single page with deep-linkable sections, plus one route per in-depth case study.
 ```
 
 Home sections, in order:
-1. **Hero**: complicated → clear
+1. **Hero**: The Cover (masthead, line, proof as cover lines)
 2. **Logo strip**: clients & brands
 3. **The Lifecycle**: Acquire → Convert → Retain → Raise (pinned)
 4. **The Case Files**: four manila-style folders (in dark)
@@ -122,15 +134,21 @@ Home sections, in order:
 
 ## 6. Content (verified — use exactly)
 
-### Hero
-- Folio: `FILE NO. 00 · INTRODUCTION`
-- Eyebrow (mono): `CONTENT & GROWTH STRATEGIST · 7+ YEARS · INDIA / REMOTE`
-- Display: "I make **complicated** products easy to *buy*, *believe in*, and *stay with*."
-- Three hero stats (silver numbers, mono captions):
-  - **₹100 Cr → ₹500 Cr+**: GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)
-  - **₹8.3 Cr**: from one organic retention campaign, ₹0 paid media, 2 months
-  - **25%**: demo-to-close rate from a sales playbook built from zero
+### Hero: "The Cover"
+_Changed in Step 2 at Annu's request. The opening is a magazine cover, not a scramble on one word._
+- Masthead (h1, sized to fill the content width exactly): **Annu Singh**
+  (screen readers hear "Annu Singh, Content & Growth Strategist")
+- Issue rule (mono, between two hairlines): `FILE NO. 00 · THE CASE FILES · INDIA / REMOTE · 2026`
+  (first item in mauve)
+- Kicker (mono, mauve): `CONTENT & GROWTH STRATEGIST · 7+ YEARS`
+- Line: "I make complicated products easy to *buy*, *believe in*, and *stay with*."
+  (verbs italic, mauve)
+- Cover lines (right column, each links to its case, with a mauve case ref below the caption):
+  - **₹100 Cr → ₹500 Cr+**: GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025) · `CASE 01 · BETTERINVEST`
+  - **₹8.3 Cr**: from one organic retention campaign, ₹0 paid media, 2 months · `CASE 01 · BETTERINVEST`
+  - **25%**: demo-to-close rate from a sales playbook built from zero · `CASE 02 · JOBSCOOT`
 - CTAs: `Open the case files` (scroll) · `Say hello` (mailto)
+- Barcode detail, bottom left: `7+ YRS · FINTECH · AI · B2B SAAS`
 
 ### Logo strip
 Bybit · Tron · BetterInvest · Jobscoot · Geniffy · Nitro Network · Blockwiz · ChainUp ·
@@ -248,10 +266,11 @@ Source: the matching Google Drive folders.
 
 ## 7. Signature interactions (spec)
 
-1. **Hero — complicated → clear.** On load, the word *complicated* renders as scrambled,
-   overlapping, jittering glyphs (SplitText chars with random offsets/rotation/opacity).
-   Over ~1.2s (or on first scroll), glyphs snap into clean alignment, then the rest of the
-   sentence reveals line-by-line (mask reveal, staggered). Stats count up after.
+1. **Hero: the cover prints itself.** The masthead name rises letter by letter out of its
+   baseline (the one hero moment, ~1.2s). The issue rules draw left to right, the line rises
+   out of line masks, kicker and CTAs fade up, and the cover lines slide in from the right as
+   their rules draw and numbers count up (in "A → B", A holds and B climbs from A).
+   Reduced motion: everything fades in over 200ms.
 2. **The ₹ Ledger margin counter.** A fixed mono counter in the left margin
    (`₹ 100 CR`), like a page number. Inside the BetterInvest case file and the Lifecycle
    section it scrubs from ₹100 Cr → ₹500 Cr with scroll progress. Elsewhere it shows the
@@ -290,9 +309,9 @@ Source: the matching Google Drive folders.
 - One easing family: `expo.out` for entrances, `power2.inOut` for scrubs. Durations 0.6–1.2s.
 - One hero moment per section. Everything else is quiet (fades, 24–40px rises, mask reveals).
 - Smooth scroll with **Lenis** (lerp ~0.1). No scroll-jacking except the Lifecycle pin.
-- Text reveals with SplitText by line (masks), not by character — except the hero word.
+- Text reveals with SplitText by line (masks), not by character, except the masthead name.
 - Never animate layout properties; transform/opacity only. 60fps on a mid-range laptop.
-- `prefers-reduced-motion: reduce` → no Lenis, no pinning, no scramble, no physics, no
+- `prefers-reduced-motion: reduce` → no Lenis, no pinning, no masthead or count-up animation, no physics, no
   cursor; content appears with simple 200ms opacity fades. Site must be fully usable.
 
 ---
@@ -367,7 +386,7 @@ Form Videos, Technical Content, WhatsApp Creatives).
 0. In this (new, empty) local folder: `git init`, add a `.gitignore` (node_modules, dist,
    .astro, raw-assets, .env). Commit `CLAUDE.md` as the first commit. No GitHub remote yet.
 1. Scaffold Astro project, tokens, fonts, base layout, grain, folio furniture, Lenis.
-2. Hero (incl. scramble → clear) + logo marquee.
+2. Hero ("The Cover", incl. masthead entrance) + logo marquee.
 3. The Lifecycle (pinned conveyor) + ₹ ledger counter.
 4. Case-file folders on home + `/files/[slug]` template + BetterInvest content.
 5. Remaining case files + redacted deck component.

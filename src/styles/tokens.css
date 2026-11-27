@@ -1,6 +1,6 @@
 /* ==========================================================================
    Design tokens, "Ink & Pearl" (CLAUDE.md §4)
-   Monochrome + silver. No warm hues anywhere.
+   Monochrome + one mauve accent. No orange, red, gold or neon.
    ========================================================================== */
 
 :root {
@@ -11,7 +11,9 @@
   --pearl:      #F0EEEA; /* headlines, primary text */
   --pearl-dim:  #A9ACB0; /* body copy, captions */
   --stone:      #7D8085; /* labels, folios, metadata (>= 13px only) */
-  --silver:     #C3C8CE; /* THE ONLY ACCENT, use sparingly */
+  --silver:     #C3C8CE; /* cool neutral highlight: hairline hovers, secondary detail */
+  --accent:     #CC9DB8; /* MAUVE, the one colour. Scarce: verbs, kickers, file refs, CTAs, focus */
+  --accent-ink: #3A1F2F; /* text on a mauve fill */
   --redact:     #000000; /* redaction bars */
 
   /* Type families */
