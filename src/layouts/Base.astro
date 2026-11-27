@@ -13,6 +13,7 @@ import '../styles/base.css';
 import '../styles/type.css';
 
 import displayFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import displayItalic from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-italic.woff2?url';
 import Grain from '../components/ui/Grain.astro';
 import Cursor from '../components/ui/Cursor.astro';
 import site from '../content/data/site.json';
@@ -30,6 +31,20 @@ interface Props {
 
 const { title = site.meta.title, description = site.meta.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url('og.png'), Astro.site);
+const contact = (await import('../content/data/contact.json')).default;
+// Structured data: tells search engines who this site is about.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.meta.name,
+  jobTitle: site.meta.jobTitle,
+  description: site.meta.description,
+  url: new URL(url(''), Astro.site).href,
+  email: `mailto:${site.meta.email}`,
+  sameAs: [contact.linkedin],
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+};
 ---
 
 <!doctype html>
@@ -50,11 +65,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#101112" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="preload" href={displayItalic} as="font" type="font/woff2" crossorigin fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.meta.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.meta.name}, ${site.meta.jobTitle}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <slot name="head" />
   </head>
   <body>

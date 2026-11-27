@@ -1,7 +1,9 @@
 ---
 /**
- * File No. 07 · How I Work: the method as a five-step chain, the stack as a grouped mono list,
- * and the line about training teams. Quiet section by design: one reveal, no tricks.
+ * File No. 07 · How I Work.
+ * The method is the hero: five full-width rows in display type, lit one by one as you
+ * scroll (scripts/motion/method.ts). Then the training line as a statement, then the stack.
+ * Reduced motion / no JS: every row fully lit.
  */
 import Folio from '../ui/Folio.astro';
 import site from '../../content/data/site.json';
@@ -10,91 +12,121 @@ import m from '../../content/data/method.json';
 const section = site.sections.find((s) => s.id === 'method')!;
 ---
 
-<section class="section method" id="method" aria-labelledby="method-title">
+<section class="section method" id="method" aria-labelledby="method-title" data-method>
   <div class="wrap">
     <Folio folio={section.folio} />
-    <div class="grid method__head">
-      <h2 class="t-section method__title" id="method-title">{m.title}</h2>
-    </div>
+    <h2 class="visually-hidden" id="method-title">{m.title}</h2>
 
-    <h3 class="t-label method__label">{m.methodLabel}</h3>
-    <ol class="method__chain">
-      {m.method.map((step, i) => (
-        <li data-reveal>
+    <ol class="method__rows" data-method-rows>
+      {m.method.map((s, i) => (
+        <li class="method__row" data-method-row>
           <span class="method__no">{String(i + 1).padStart(2, '0')}</span>
-          <span class="method__step">{step}</span>
-          {i < m.method.length - 1 && <span class="method__arrow" aria-hidden="true">→</span>}
+          <span class="method__step">{s.step}</span>
+          <span class="method__detail">{s.detail}</span>
         </li>
       ))}
     </ol>
 
-    <div class="grid method__lower">
-      <div class="method__stack">
-        <h3 class="t-label method__label">{m.stackLabel}</h3>
-        <dl class="method__groups">
-          {m.groups.map((g) => (
-            <div class="method__group" data-reveal>
-              <dt class="t-label">{g.label}</dt>
-              <dd>
-                <ul role="list">{g.tools.map((t) => <li>{t}</li>)}</ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
+    <p class="method__statement" data-reveal>
+      {m.statement.map((p) => (p.role === 'accent' ? <em>{p.text}</em> : p.text))}
+    </p>
+
+    <div class="method__stack" data-reveal>
+      <div class="method__stack-head">
+        <h3 class="t-label">{m.stackLabel}</h3>
+        <p class="t-label method__count">{m.stackCount}</p>
       </div>
-      <p class="method__line" data-reveal>{m.line}</p>
+      <div class="method__groups">
+        {m.groups.map((g) => (
+          <div class="method__group">
+            <p class="t-label method__group-label">{g.label} <span>{String(g.tools.length).padStart(2, '0')}</span></p>
+            <ul role="list">{g.tools.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
+<script>
+  import { initMethod } from '../../scripts/motion/method';
+  initMethod();
+</script>
+
 <style>
-  .method__head { padding-top: clamp(3rem, 7vw, 6rem); }
-  .method__title { grid-column: 1 / span 8; }
-  .method__label { color: var(--pearl-dim); margin-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-
-  .method__chain {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  /* ---------- The method: a contents page of five moves ---------- */
+  .method__rows { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; border-top: 1px solid var(--line); }
+  .method__row {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 22rem);
     gap: var(--gutter);
+    align-items: center;
+    padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
   }
-  .method__chain li { position: relative; display: grid; gap: 0.75rem; align-content: start; padding-top: 1.5rem; }
-  .method__no { font-family: var(--font-mono); font-size: var(--step-label); color: var(--accent); }
-  .method__step { font-size: clamp(1.375rem, 2.3vw, 2.25rem); letter-spacing: -0.035em; font-weight: 500; line-height: 1.02; color: var(--pearl); max-width: 9ch; }
-  .method__arrow { position: absolute; right: -0.25rem; top: 1.4rem; color: var(--stone); font-size: 1.1rem; }
-
-  .method__lower { align-items: start; row-gap: 3rem; }
-  .method__stack { grid-column: 1 / span 8; }
-  .method__groups { margin: 0; display: grid; }
-  .method__group { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .method__group dt { color: var(--stone); }
-  .method__group dd { margin: 0; }
-  .method__group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0; }
-  .method__group li {
+  .method__no {
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
+    font-size: var(--step-label);
+    color: var(--accent);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+  /* Before a row is reached (set by the script): number dims to stone */
+  .method__row:global(.is-waiting) .method__no { color: var(--stone); }
+  .method__step {
+    font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    font-weight: 500;
     color: var(--pearl);
   }
-  .method__group li:not(:last-child)::after { content: '·'; color: var(--stone); margin-inline: 0.65rem; }
+  .method__detail {
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    line-height: 1.5;
+    color: var(--pearl-dim);
+  }
 
-  .method__line {
-    grid-column: 10 / -1;
-    margin-top: clamp(3rem, 7vw, 5.5rem);
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--accent);
-    font-size: var(--step-lede);
-    line-height: 1.4;
+  /* ---------- The statement ---------- */
+  .method__statement {
+    max-width: 22ch;
+    margin: clamp(5rem, 12vw, 9rem) 0 0 auto;
+    font-size: clamp(2rem, 4.4vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    font-weight: 500;
     color: var(--pearl);
+    text-wrap: balance;
   }
+  .method__statement em { color: var(--accent); font-style: italic; }
+
+  /* ---------- The stack ---------- */
+  .method__stack {
+    margin-top: clamp(4rem, 10vw, 7rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--ink-raised);
+    border: 1px solid #2A2C30;
+    border-radius: 14px;
+  }
+  .method__stack-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem; border-bottom: 1px solid #2A2C30; }
+  .method__stack-head .t-label { color: var(--pearl); }
+  .method__count { color: var(--accent) !important; }
+  .method__groups { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); padding-top: 1.75rem; }
+  .method__group-label { color: var(--stone); margin-bottom: 1rem; }
+  .method__group-label span { color: var(--pearl-dim); margin-left: 0.4rem; }
+  .method__group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .method__group li {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #2E3034;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    color: var(--pearl);
+    transition: border-color var(--dur-quick), color var(--dur-quick);
+  }
+  .method__group li:hover { border-color: var(--accent); color: var(--accent); }
 
   @media (max-width: 900px) {
-    .method__chain { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
-    .method__arrow { display: none; }
-    .method__stack, .method__line { grid-column: 1 / -1; }
-    .method__line { margin-top: 0; }
-    .method__group { grid-template-columns: 1fr; gap: 0.6rem; }
+    .method__row { grid-template-columns: 2.5rem 1fr; row-gap: 0.5rem; }
+    .method__detail { grid-column: 2; }
+    .method__statement { margin-left: 0; }
+    .method__groups { grid-template-columns: 1fr; }
   }
 </style>

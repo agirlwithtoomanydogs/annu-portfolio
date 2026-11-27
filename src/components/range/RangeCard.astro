@@ -15,7 +15,6 @@ const dark = ['deck', 'long', 'short', 'meta'].includes(item.kind);
   style={`--w:${item.w}px`}
   data-range-card={index}
   data-cursor="Open"
-  aria-label={`${item.label}: open larger`}
 >
   <span class="rcard__art" aria-hidden="true">
     {item.kind === 'deck' && (<>
@@ -73,7 +72,7 @@ const dark = ['deck', 'long', 'short', 'meta'].includes(item.kind);
       <span class="r-quote">“</span><span class="r-line w90" /><span class="r-line w80" /><span class="r-line w90" /><span class="r-line w40" />
     </>)}
   </span>
-  <span class="rcard__label">{item.label}</span>
+  <span class="rcard__label">{item.label}<span class="visually-hidden">, open larger</span></span>
 </button>
 
 <style>

@@ -1,12 +1,22 @@
 {
   "title": "How I Work",
-  "methodLabel": "The method",
-  "method": ["Diagnose", "Position", "Build the system", "Measure", "Compound"],
+  "_note": "Step names are from CLAUDE.md. The one-line 'detail' under each step is Claude's draft in Annu's voice: confirm with Annu.",
+  "method": [
+    { "step": "Diagnose", "detail": "Find where the journey leaks: who drops off, where, and why." },
+    { "step": "Position", "detail": "Turn the complicated thing into one clear reason to say yes." },
+    { "step": "Build the system", "detail": "Content, outbound and lifecycle wired into one engine, not loose campaigns." },
+    { "step": "Measure", "detail": "Every message tied to a number, so the next decision is obvious." },
+    { "step": "Compound", "detail": "Keep what works, cut what doesn't, and let the wins stack." }
+  ],
+  "statement": [
+    { "text": "I also train teams to put AI into their marketing workflows, " },
+    { "text": "and keep the judgement human.", "role": "accent" }
+  ],
   "stackLabel": "The AI-native stack",
+  "stackCount": "22 tools · one workflow",
   "groups": [
     { "label": "AI & automation", "tools": ["Claude", "ChatGPT", "Perplexity", "Notion AI", "Midjourney", "Runway", "HeyGen", "Kling", "Cursor", "v0", "Make", "Zapier"] },
     { "label": "Search & analytics", "tools": ["Ahrefs", "SEMrush", "SurferSEO", "GA4", "Search Console"] },
     { "label": "CRM & growth", "tools": ["HubSpot", "Salesforce", "Smartlead", "Mixpanel", "Webflow"] }
-  ],
-  "line": "I also train teams to put AI into their marketing workflows, and keep the judgement human."
+  ]
 }

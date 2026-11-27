@@ -28,7 +28,6 @@ const href = ready ? url(`files/${slug}/`) : undefined;
   data-folder={ready ? slug : undefined}
   data-cursor={ready ? "Open" : undefined}
   data-flip-id={ready ? `folder-${slug}` : undefined}
-  aria-label={ready ? `Open case ${no}: ${client}. ${title}` : undefined}
 >
   <span class="folder__papers" aria-hidden="true"><span></span><span></span></span>
   <span class="folder__tab">Case {no}</span>

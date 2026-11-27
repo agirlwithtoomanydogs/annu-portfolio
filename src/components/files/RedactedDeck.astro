@@ -10,7 +10,7 @@ import site from '../../content/data/site.json';
 import lc from '../../content/data/lifecycle.json';
 
 interface Props { company: string; purpose: string; role: string; index: number }
-const { company, purpose, role, index } = Astro.props;
+const { company, purpose, index } = Astro.props;
 
 const subject = `${site.decks.subjectPrefix} ${company}: ${purpose.replace(/[“”]/g, '')}`;
 const href = `mailto:${site.meta.email}?subject=${encodeURIComponent(subject)}`;
@@ -25,7 +25,8 @@ const layouts = [
 const shapes = layouts[index % layouts.length];
 ---
 
-<a class="rdeck" href={href} data-deck={index} data-cursor="Request" aria-label={`${company}, ${purpose}. ${lc.stamp}. Request access by email.`}>
+<a class="rdeck" href={href} data-deck={index} data-cursor="Request">
+  <span class="visually-hidden">{company}, {purpose.replace(/[“”]/g, '')}. {lc.stamp}. Request access by email.</span>
   <span class="rdeck__slide" aria-hidden="true">
     <span class="rdeck__blur">
       {shapes.map((c) => <span class={`sh ${c}`} />)}

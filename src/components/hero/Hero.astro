@@ -92,25 +92,29 @@ function glue(parts: Part[]) {
     padding-block: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 4vh, 2.5rem);
   }
   .cover {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: clamp(1rem, 2.6vh, 1.75rem);
   }
 
   /* Pre-JS: hide entrance pieces so nothing flashes. Failsafe reveals after 2.5s. */
-  :global(html.js:not(.hero-ready)) [data-hero-fade],
-  :global(html.js:not(.hero-ready)) [data-mast-text],
-  :global(html.js:not(.hero-ready)) [data-line],
-  :global(html.js:not(.hero-ready)) [data-cover-line] {
-    opacity: 0;
-    animation: hero-failsafe 0s 2.5s forwards;
+  /* Only when motion is allowed: with reduced motion the cover is simply there from the start. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js:not(.hero-ready)) [data-hero-fade],
+    :global(html.js:not(.hero-ready)) [data-mast-text],
+    :global(html.js:not(.hero-ready)) [data-count] {
+      opacity: 0;
+      animation: hero-failsafe 0s 2.5s forwards;
+    }
   }
   @keyframes hero-failsafe { to { opacity: 1; } }
 
   /* ---- Masthead: sized by JS to fill the measure exactly (--mast); vw fallback ---- */
   .cover__mast {
     font-weight: 500;
-    font-size: var(--mast, 15.5vw);
+    /* Exact fit: the name in this face is about 4.7em wide, so this fills the measure with no script. */
+    font-size: 21.35cqw;
     line-height: 0.8;
     letter-spacing: -0.065em;
     white-space: nowrap;

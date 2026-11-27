@@ -259,11 +259,21 @@ video · whitepapers (Legacy Network) · technical content · blogs · memes · 
 Source: the matching Google Drive folders.
 
 ### How I Work
-- Method: **Diagnose → Position → Build the system → Measure → Compound.**
-- AI-native stack (show as a clean mono list, grouped): Claude, ChatGPT, Perplexity, Notion AI,
-  Midjourney, Runway, HeyGen, Kling, Cursor, v0, Make, Zapier · Ahrefs, SEMrush, SurferSEO,
-  GA4, Search Console · HubSpot, Salesforce, Smartlead, Mixpanel, Webflow.
-- Line: "I also train teams to put AI into their marketing workflows, and keep the judgement human."
+_Rebuilt in Step 10 at Annu's request to be more impactful._
+- Method as the hero: five full-width rows in display type, lit one by one with scroll
+  (opacity + transform), number turns mauve when reached. Each step has a one-line meaning
+  (Claude's draft in Annu's voice, confirm with Annu):
+  - Diagnose: Find where the journey leaks: who drops off, where, and why.
+  - Position: Turn the complicated thing into one clear reason to say yes.
+  - Build the system: Content, outbound and lifecycle wired into one engine, not loose campaigns.
+  - Measure: Every message tied to a number, so the next decision is obvious.
+  - Compound: Keep what works, cut what doesn't, and let the wins stack.
+- Statement: "I also train teams to put AI into their marketing workflows, *and keep the
+  judgement human.*" (accent part in mauve italic)
+- AI-native stack in a framed panel, "22 tools · one workflow", grouped as tags:
+  AI & automation (Claude, ChatGPT, Perplexity, Notion AI, Midjourney, Runway, HeyGen, Kling,
+  Cursor, v0, Make, Zapier) · Search & analytics (Ahrefs, SEMrush, SurferSEO, GA4, Search
+  Console) · CRM & growth (HubSpot, Salesforce, Smartlead, Mixpanel, Webflow).
 
 ### Testimonials ("On the record")
 _Added in Step 4 at Annu's request._ Source: Annu's LinkedIn recommendations, stored word for word

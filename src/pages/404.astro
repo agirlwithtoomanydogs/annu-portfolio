@@ -1,0 +1,22 @@
+---
+/**
+ * GitHub Pages serves this for any address that doesn't exist.
+ */
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="File not found · Annu Singh">
+  <main id="main" class="wrap nf">
+    <p class="t-label"><span class="t-accent">File No. 404</span> · Not on record</p>
+    <h1 class="nf__title">This file isn't in the archive.</h1>
+    <a class="nf__link" href={url('')}>Back to the cover <span aria-hidden="true">↑</span></a>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+  .nf__title { font-size: clamp(2.75rem, 8vw, 7.5rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 500; max-width: 12ch; }
+  .nf__link { align-self: flex-start; color: var(--pearl); border-bottom: 1px solid var(--accent); padding-bottom: 0.2rem; }
+  .nf__link span { color: var(--accent); }
+</style>

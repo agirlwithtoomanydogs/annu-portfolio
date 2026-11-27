@@ -13,7 +13,11 @@ const bg = `url("data:image/svg+xml,${encodeURIComponent(noise)}")`;
 <style>
   .grain {
     position: fixed;
-    inset: -50%;
+    /* Fixed pixel box (not % of the viewport) so font loading or viewport changes can never shift it */
+    top: -1200px;
+    left: -1200px;
+    width: 5000px;
+    height: 5000px;
     z-index: var(--z-grain);
     pointer-events: none;
     background-image: var(--grain);

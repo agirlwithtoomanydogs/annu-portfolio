@@ -2,11 +2,11 @@
  * Count the numbers inside a string up, keeping the surrounding text and decimals.
  * "₹8.3 Cr" → 0.0 … 8.3.  In "A → B", A holds still and B climbs from A.
  */
-import type { gsap } from 'gsap';
+type Timeline = { to: (target: object, vars: object, position?: number | string) => unknown };
 
 const NUM = /\d+(?:\.\d+)?/g;
 
-export function countUp(el: HTMLElement, tl: gsap.core.Timeline, at: number | string, duration = 1.4) {
+export function countUp(el: HTMLElement, tl: Timeline, at: number | string, duration = 1.4) {
   // Keep the original: a re-run must not read a half-counted value.
   const template = (el.dataset.value ??= el.textContent ?? '');
   const matches = [...template.matchAll(NUM)];
