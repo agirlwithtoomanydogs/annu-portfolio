@@ -42,7 +42,7 @@
   --max-width: 1440px;
   --gutter: 24px;
   --margin: clamp(1.25rem, 7vw, 7.5rem); /* 6–8vw, clamped for tiny + huge screens */
-  --section-pad: clamp(6rem, 14vh, 11rem);
+  --section-pad: clamp(5rem, 11vh, 8.5rem);
 
   /* Motion (§8), mirrors GSAP's expo.out and power2.inOut */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);

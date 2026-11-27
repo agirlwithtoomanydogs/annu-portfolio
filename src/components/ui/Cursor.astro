@@ -1,0 +1,62 @@
+---
+/**
+ * Custom cursor (CLAUDE.md §7.9): a pearl dot plus a trailing ring. Over interactive
+ * elements the ring grows; elements with data-cursor="Open" etc. show that label in it.
+ * Only for fine pointers with motion allowed; touch and reduced motion keep the system cursor.
+ */
+---
+
+<div class="cursor" aria-hidden="true" data-cursor-root>
+  <span class="cursor__ring" data-cursor-ring></span>
+  <span class="cursor__label" data-cursor-label></span>
+  <span class="cursor__dot" data-cursor-dot></span>
+</div>
+
+<script>
+  import { initCursor } from '../../scripts/motion/cursor';
+  initCursor();
+</script>
+
+<style>
+  .cursor { display: none; }
+  :global(html.has-cursor) .cursor { display: block; }
+  :global(html.has-cursor), :global(html.has-cursor) * { cursor: none !important; }
+  :global(html.has-cursor) input, :global(html.has-cursor) textarea { cursor: text !important; }
+
+  .cursor__dot, .cursor__ring, .cursor__label {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 400;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--pearl); transition: opacity var(--dur-quick); }
+  .cursor__ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--pearl) 55%, transparent);
+    transition: background-color var(--dur-quick), border-color var(--dur-quick), opacity var(--dur-quick);
+  }
+  .cursor__label {
+    width: 120px;
+    margin: -0.5em 0 0 -60px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    opacity: 0;
+    transition: opacity var(--dur-quick);
+  }
+  /* Size changes are scale transforms set by the script; these only change colour. */
+  :global(.cursor.is-link) .cursor__ring { border-color: var(--accent); }
+  :global(.cursor.is-label) .cursor__ring { background: var(--accent); border-color: var(--accent); }
+  :global(.cursor.is-label) .cursor__label { opacity: 1; }
+  :global(.cursor.is-label) .cursor__dot, :global(.cursor.is-link) .cursor__dot { opacity: 0; }
+  :global(.cursor.is-hidden) .cursor__ring, :global(.cursor.is-hidden) .cursor__dot { opacity: 0; }
+</style>

@@ -126,3 +126,26 @@ html.lenis, html.lenis body { height: auto; }
     transition-property: opacity !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Page transition panel (scripts/motion/transition.ts)
+   -------------------------------------------------------------------------- */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: flex-end;
+  padding: var(--margin);
+  background: var(--ink-raised);
+  pointer-events: none;
+}
+html.wipe-in .page-wipe,
+html.wipe-out .page-wipe { display: flex; }
+.page-wipe__label {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}

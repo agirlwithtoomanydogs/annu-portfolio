@@ -1,19 +1,43 @@
 {
   "intro": "Before fintech, I learned growth at internet speed.",
-  "columns": { "project": "Project", "what": "What I did", "result": "Result" },
+  "columns": {
+    "project": "Project",
+    "what": "What I did",
+    "result": "Result"
+  },
   "rows": [
-    { "project": "Arcade2Earn", "what": "SEO content pipeline, Web3 gaming", "value": "25,000+", "unit": "organic visitors / 90 days" },
-    { "project": "gDex", "what": "YouTube growth campaign", "value": "385,000", "unit": "views / 7 days" },
-    { "project": "Rola", "what": "PR-led traffic campaign", "value": "36,000", "unit": "visits / 7 days" },
-    { "project": "Fashion League", "what": "Telegram community growth", "value": "15,000", "unit": "members / 45 days" },
-    { "project": "Adaswap", "what": "SEO + PR content", "value": "25,000+", "unit": "views / 30 days" },
-    { "project": "ChainUp", "what": "Topical authority, content clusters", "value": "Domain authority", "unit": "growth / 90 days" },
-    { "project": "Blockwiz", "what": "30 B2B case studies in 30 days", "value": "+45%", "unit": "client onboarding" },
-    { "project": "Nitro Network", "what": "IoT / NFT content strategy", "value": "+50%", "unit": "traffic, +20% conversions, +25% app retention" }
+    {
+      "project": "gDex",
+      "what": "YouTube growth campaign",
+      "value": "385,000",
+      "unit": "views / 7 days"
+    },
+    {
+      "project": "Arcade2Earn",
+      "what": "SEO content pipeline, Web3 gaming",
+      "value": "25,000+",
+      "unit": "organic visitors / 90 days"
+    },
+    {
+      "project": "Blockwiz",
+      "what": "30 B2B case studies in 30 days",
+      "value": "+45%",
+      "unit": "client onboarding"
+    },
+    {
+      "project": "Nitro Network",
+      "what": "IoT / NFT content strategy",
+      "value": "+50%",
+      "unit": "website traffic lift"
+    }
   ],
   "more": {
     "label": "Also on file",
-    "names": ["Bybit", "Tron", "Walken", "C-Trade", "Caldance", "The Assembly NFT", "Legacy Suit"],
+    "names": [
+      "Bybit",
+      "Tron",
+      "Walken"
+    ],
     "what": "Case studies",
     "cta": "Request the PDFs",
     "subject": "Case study request: Web3"

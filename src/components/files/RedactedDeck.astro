@@ -25,7 +25,7 @@ const layouts = [
 const shapes = layouts[index % layouts.length];
 ---
 
-<a class="rdeck" href={href} data-deck={index} aria-label={`${company}, ${purpose}. ${lc.stamp}. Request access by email.`}>
+<a class="rdeck" href={href} data-deck={index} data-cursor="Request" aria-label={`${company}, ${purpose}. ${lc.stamp}. Request access by email.`}>
   <span class="rdeck__slide" aria-hidden="true">
     <span class="rdeck__blur">
       {shapes.map((c) => <span class={`sh ${c}`} />)}

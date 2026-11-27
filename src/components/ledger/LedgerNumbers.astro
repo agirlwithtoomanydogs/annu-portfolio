@@ -17,7 +17,6 @@ const parts = (v: string) => v.split(/([₹%+\/])/).filter(Boolean).map((t) => (
     <Folio folio={section.folio} />
     <div class="grid ledger-sec__head">
       <h2 class="t-section ledger-sec__title" id="ledger-title">{ledger.title}</h2>
-      <p class="t-label ledger-sec__count">{ledger.count}</p>
     </div>
 
     <ol class="ledger-sec__list">

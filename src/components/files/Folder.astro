@@ -26,6 +26,7 @@ const href = ready ? url(`files/${slug}/`) : undefined;
   class:list={['folder', { 'is-pending': !ready }]}
   href={href}
   data-folder={ready ? slug : undefined}
+  data-cursor={ready ? "Open" : undefined}
   data-flip-id={ready ? `folder-${slug}` : undefined}
   aria-label={ready ? `Open case ${no}: ${client}. ${title}` : undefined}
 >

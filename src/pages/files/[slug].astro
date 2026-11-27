@@ -221,7 +221,7 @@ const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suf
     <!-- Next file -->
     <nav class="wrap case-next" aria-label={t.nextLabel}>
       {next.data.ready ? (
-        <a class="case-next__link" href={url(`files/${next.id}/`)}>
+        <a class="case-next__link" href={url(`files/${next.id}/`)} data-cursor="Next">
           <span class="t-label">{t.nextLabel} · Case {next.data.no}</span>
           <span class="case-next__title">{next.data.client}: {next.data.title}</span>
         </a>

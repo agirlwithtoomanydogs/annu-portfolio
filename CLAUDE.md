@@ -229,29 +229,28 @@ Intro: "Most marketers own a stage. I own the journey."
   so nothing depends on hover. Role wording per deck is Claude's draft: confirm with Annu.
 
 ### The Ledger (selected numbers)
-Large display numbers, mono captions, silver accents:
+_Trimmed in Step 9 at Annu's request: one number per entry, five entries, no count label.
+Two-number entries (Nitro Network, Inbox Ninjas) and the 93% (shown in Lifecycle/Jobscoot)
+were dropped as confusing; their numbers stay valid elsewhere._
+Large display numbers, mono captions, mauve units:
 - ₹500 Cr+ GTV (from ₹100 Cr) · BetterInvest
 - ₹8.3 Cr retention revenue, ₹0 paid · BetterInvest
 - 25% demo-to-close · Jobscoot
-- 93% peak open rate · Jobscoot outbound
 - 45% client onboarding lift · Blockwiz (30 case studies in 30 days)
-- 50% website traffic lift, 20% conversion lift · Nitro Network
-- 53% open / 37% reply across 96+ campaigns · Inbox Ninjas
 - 385,000 YouTube views in 7 days · gDex
 
 ### Earlier Chapter: Web3 (index list)
 Intro: "Before fintech, I learned growth at internet speed."
+_Trimmed in Step 9 at Annu's request: only the most impactful, credible rows, one number each._
 | Project | What | Result |
 |---|---|---|
-| Arcade2Earn | SEO content pipeline, Web3 gaming | 25,000+ organic visitors / 90 days |
 | gDex | YouTube growth campaign | 385,000 views / 7 days |
-| Rola | PR-led traffic campaign | 36,000 visits / 7 days |
-| Fashion League | Telegram community growth | 15,000 members / 45 days |
-| Adaswap | SEO + PR content | 25,000+ views / 30 days |
-| ChainUp | Topical authority, content clusters | Domain authority growth / 90 days |
+| Arcade2Earn | SEO content pipeline, Web3 gaming | 25,000+ organic visitors / 90 days |
 | Blockwiz | 30 B2B case studies in 30 days | +45% client onboarding |
-| Nitro Network | IoT/NFT content strategy | +50% traffic, +20% conversions, +25% app retention |
-| Bybit · Tron · Walken · C-Trade · Caldance · The Assembly NFT · Legacy Suit | Case studies | Link to PDFs |
+| Nitro Network | IoT/NFT content strategy | +50% website traffic lift |
+| Also on file: Bybit · Tron · Walken | Case studies | PDFs on request |
+Dropped from display (still valid facts): Rola, Fashion League, Adaswap, ChainUp, C-Trade,
+Caldance, The Assembly NFT, Legacy Suit; Nitro's +20% conversions / +25% app retention.
 
 ### The Range (artifact wall)
 Formats: investor decks · newsletters · webinar decks · ebooks & brochures · one-pagers ·
@@ -325,6 +324,10 @@ show name + relationship + month/year, no photos; drop em dashes by trimming, no
    "Request") over interactive elements. Disabled on touch devices.
 10. **Page transitions.** Between home and case files: a full-screen ink panel wipes with the
     next folio label in mono, ~600ms. Use Astro View Transitions + GSAP.
+    _Built in Step 9 as a GSAP wipe around normal page loads (transition.ts) instead of Astro's
+    ClientRouter, so every page's scripts start fresh; same look and timing. Folder clicks keep
+    their own Flip expansion. Cursor labels: Open (folders, cover lines), Drag (Range cards on
+    the physics table), Request (decks), Next (next-file link)._
 
 ---
 

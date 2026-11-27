@@ -14,8 +14,14 @@ import '../styles/type.css';
 
 import displayFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Grain from '../components/ui/Grain.astro';
+import Cursor from '../components/ui/Cursor.astro';
 import site from '../content/data/site.json';
 import { url } from '../lib/url';
+import { getCollection } from 'astro:content';
+
+// Labels shown on the page-transition panel, e.g. "Case 02 · Jobscoot".
+const wipeLabels: Record<string, string> = { home: site.runningHeader };
+for (const f of await getCollection('files')) wipeLabels[f.id] = `Case ${f.data.no} · ${f.data.client}`;
 
 interface Props {
   title?: string;
@@ -30,7 +36,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (sessionStorage.getItem('page-wipe') !== null && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('wipe-in');
+        }
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -45,15 +58,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot name="head" />
   </head>
   <body>
+    <div class="page-wipe" aria-hidden="true" data-wipe><span class="page-wipe__label" data-wipe-label></span></div>
+    <script is:inline>
+      try {
+        var l = sessionStorage.getItem('page-wipe');
+        if (l !== null) { document.querySelector('[data-wipe-label]').textContent = l; sessionStorage.removeItem('page-wipe'); }
+      } catch (e) {}
+    </script>
+    <script type="application/json" id="wipe-labels" set:html={JSON.stringify(wipeLabels)}></script>
     <a class="skip-link" href="#main">{site.skipLink}</a>
     <slot />
     <Grain />
+    <Cursor />
 
     <script>
       import { initSmoothScroll } from '../scripts/motion/smooth-scroll';
       import { initReveals } from '../scripts/motion/reveal';
+      import { initTransitions } from '../scripts/motion/transition';
       initSmoothScroll();
       initReveals();
+      initTransitions();
     </script>
   </body>
 </html>

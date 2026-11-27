@@ -14,6 +14,7 @@ const dark = ['deck', 'long', 'short', 'meta'].includes(item.kind);
   class:list={['rcard', `rcard--${item.kind}`, { 'rcard--dark': dark }]}
   style={`--w:${item.w}px`}
   data-range-card={index}
+  data-cursor="Open"
   aria-label={`${item.label}: open larger`}
 >
   <span class="rcard__art" aria-hidden="true">

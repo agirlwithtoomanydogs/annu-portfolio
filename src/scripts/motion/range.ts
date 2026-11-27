@@ -52,6 +52,7 @@ async function initPhysics(table: HTMLElement) {
   const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint } = Matter;
 
   table.classList.add('is-physics');
+  table.querySelectorAll<HTMLElement>('[data-range-card]').forEach((c) => { c.dataset.cursor = 'Drag'; });
   const cards = [...table.querySelectorAll<HTMLElement>('[data-range-card]')];
   const engine = Engine.create({ gravity: { x: 0, y: 0 } });
 
