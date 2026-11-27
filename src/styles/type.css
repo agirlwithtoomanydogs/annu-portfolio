@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Typography, magazine furniture.
+   Hierarchy from contrast and scale, never weight.
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  color: var(--pearl);
+  text-wrap: balance;
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga', 'calt';
+}
+
+p { text-wrap: pretty; max-width: var(--measure); hanging-punctuation: first; }
+
+em, .italic { font-style: italic; }
+
+/* Display, the hero line */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: var(--step-hero);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+  letter-spacing: var(--tracking-display);
+  color: var(--pearl);
+}
+
+/* Section titles */
+.t-section {
+  font-family: var(--font-display);
+  font-size: var(--step-section);
+  font-weight: var(--display-weight);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  color: var(--pearl);
+}
+
+/* Big ledger numbers */
+.t-number {
+  font-family: var(--font-display);
+  font-size: var(--step-number);
+  font-weight: var(--display-weight);
+  line-height: 0.85;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--silver);
+}
+
+/* Lede / intro paragraph */
+.t-lede {
+  font-size: var(--step-lede);
+  line-height: 1.45;
+  color: var(--pearl);
+  max-width: 34ch;
+}
+
+/* Body */
+.t-body { font-size: var(--step-body); line-height: 1.6; color: var(--pearl-dim); }
+
+/* Mono labels: folios, eyebrows, captions, metadata */
+.t-label {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+}
+
+/* Tiny labels go a shade lighter so they stay above 4.5:1 */
+.t-micro {
+  font-family: var(--font-mono);
+  font-size: var(--step-micro);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--pearl-dim);
+}
+
+.t-silver { color: var(--silver); }
+.t-pearl  { color: var(--pearl); }
+
+/* Inline links: silver underline that draws on hover */
+.link {
+  color: var(--pearl);
+  background: linear-gradient(var(--silver), var(--silver)) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out), color var(--dur-quick);
+}
+.link:hover { color: var(--silver); background-size: 0% 1px; background-position: 100% 100%; }

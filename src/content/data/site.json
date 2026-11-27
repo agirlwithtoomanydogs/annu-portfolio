@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Annu Singh · Content & Growth Strategist",
+    "description": "I make complicated products easy to buy, believe in, and stay with. Content & Growth Strategist for fintech, wealth-tech, AI and B2B SaaS.",
+    "name": "Annu Singh",
+    "jobTitle": "Content & Growth Strategist",
+    "email": "annu.singh19397@gmail.com"
+  },
+  "runningHeader": "Annu Singh / Case Files / 2026",
+  "skipLink": "Skip to content",
+  "sections": [
+    { "id": "intro",     "folio": "File No. 00 · Introduction", "title": "Hero",                  "step": 2 },
+    { "id": "clients",   "folio": "File No. 01 · Clients",      "title": "Logo strip",            "step": 2 },
+    { "id": "lifecycle", "folio": "File No. 02 · The Lifecycle","title": "The Lifecycle",         "step": 3 },
+    { "id": "files",     "folio": "File No. 03 · The Case Files","title": "The Case Files",       "step": 4 },
+    { "id": "ledger",    "folio": "File No. 04 · The Ledger",   "title": "The Ledger",            "step": 6 },
+    { "id": "web3",      "folio": "File No. 05 · Earlier Chapter","title": "Earlier Chapter: Web3","step": 6 },
+    { "id": "range",     "folio": "File No. 06 · The Range",    "title": "The Range",             "step": 7 },
+    { "id": "method",    "folio": "File No. 07 · How I Work",   "title": "How I Work",            "step": 8 },
+    { "id": "contact",   "folio": "File No. 09 · Open",         "title": "Contact",               "step": 8 }
+  ],
+  "preview": {
+    "notice": "Foundation preview · Step 1 of 10",
+    "eyebrow": "Content & Growth Strategist · 7+ Years · India / Remote",
+    "specimenLabel": "Type specimen",
+    "numberSample": "₹500 Cr+",
+    "numberCaption": "GTV, from ₹100 Cr · BetterInvest",
+    "bodySample": "I didn't just write the emails. I decided what to send, to whom, and when. Then I tracked how each message moved the numbers.",
+    "placeholder": "Arrives in Step"
+  }
+}

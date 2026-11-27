@@ -1,0 +1,36 @@
+---
+/**
+ * Magazine furniture for every section:
+ * folio label (top-left) · running header (top-right) · hairline rule.
+ */
+import site from '../../content/data/site.json';
+
+interface Props {
+  folio: string;
+  running?: string;
+}
+
+const { folio, running = site.runningHeader } = Astro.props;
+---
+
+<div class="folio" data-folio>
+  <span class="t-label folio__label">{folio}</span>
+  <span class="t-label folio__running" aria-hidden="true">{running}</span>
+  <hr class="rule folio__rule" />
+</div>
+
+<style>
+  .folio {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: 0.875rem;
+    column-gap: var(--gutter);
+  }
+  .folio__label { color: var(--pearl-dim); }
+  .folio__rule { grid-column: 1 / -1; }
+
+  @media (max-width: 767px) {
+    .folio__running { display: none; }
+  }
+</style>

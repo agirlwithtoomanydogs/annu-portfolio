@@ -10,7 +10,7 @@ defaults, this file wins. When something is unclear, ask before guessing.
 ## 1. The brief in one paragraph
 
 A dark, clean, editorial portfolio that feels like **a private archive of high-stakes
-work** — part investigative dossier, part financial magazine. It must feel state of the
+work**: part investigative dossier, part financial magazine. It must feel state of the
 art: considered motion, magazine-grade typography, tactile "paper" objects in a dark
 space. Every animation should make something *clearer*, never just decorate. The site
 proves one idea: **Annu makes complicated products easy to buy, believe in, and stay with.**
@@ -30,7 +30,7 @@ proves one idea: **Annu makes complicated products easy to buy, believe in, and 
 1. Founders of seed–Series B **fintech / wealth-tech / AI & B2B SaaS** startups hiring a
    growth or content lead, or a fractional consultant.
 2. Hiring managers for **Product Marketing / Content Strategy lead** roles (India + remote).
-3. Web3 is an **"earlier chapter"** — shown as proof of range and speed, never the lead.
+3. Web3 is an **"earlier chapter"**: shown as proof of range and speed, never the lead.
 
 **Voice:** confident, precise, numbers-forward, a little wry. Short sentences. No buzzwords
 ("leverage", "synergy", "passionate"). Let the numbers do the bragging.
@@ -40,6 +40,8 @@ proves one idea: **Annu makes complicated products easy to buy, believe in, and 
 ## 3. Hard rules
 
 - **No orange, red, coral, amber, gold or tan anywhere.** Palette is monochrome + silver.
+- **No em dashes (—) anywhere in site content** (copy, labels, titles, alt text, meta). Use a
+  full stop, comma, colon or `·` instead. En dashes in date ranges (Nov 2023 – Mar 2025) are fine.
 - **Never show the phone number.** Contact = email + LinkedIn only.
 - **Confidential decks are always blurred** with a redaction bar + "CONFIDENTIAL · AVAILABLE
   ON REQUEST" stamp. Never ship a readable confidential page.
@@ -65,25 +67,29 @@ proves one idea: **Annu makes complicated products easy to buy, believe in, and 
 }
 ```
 - **Silver is scarce**: ₹ ledger, key numbers, stamps, links, hover/focus states only.
-- Hierarchy comes from **contrast and scale, not weight**: pearl serif headlines, pearl-dim body.
+- Hierarchy comes from **contrast and scale, not weight**: pearl headlines, pearl-dim body.
 - Add a subtle animated **film grain** overlay (SVG noise or tiny canvas, ~4–6% opacity) so
   black has depth. Disabled under reduced motion (static grain is fine).
 
 ### Type
 | Role | Font | Notes |
 |---|---|---|
-| Display / headlines | **Instrument Serif** (regular + italic) | Huge. Italic for emphasis words. |
-| Body / UI | **Inter Tight** (400, 500) | 17–18px body, 1.6 line-height |
+| Display / headlines | **Schibsted Grotesk** (variable, 500 + italic) | Huge, tight tracking (-0.045em). Italic for emphasis words. |
+| Body / UI | **Schibsted Grotesk** (400, 500) | 17–18px body, 1.6 line-height |
 | Data / labels / folios | **JetBrains Mono** (400, 500) | Uppercase, +0.08em tracking, 11–13px |
 
-Self-host via `@fontsource/*`. Preload the display font. Fluid type with `clamp()`:
-- Hero display: `clamp(3.5rem, 11vw, 11rem)`, line-height 0.92, tracking -0.02em
-- Section titles: `clamp(2.5rem, 6vw, 6rem)`
-- Big numbers: `clamp(4rem, 14vw, 14rem)` in serif, tabular figures
+_Changed in Step 1 at Annu's request: Instrument Serif + Inter Tight felt hard to read and
+templated; replaced with one clean, readable grotesque for headlines and body._
+
+Self-host via `@fontsource-variable/schibsted-grotesk` and `@fontsource/jetbrains-mono`.
+Preload the display font. Fluid type with `clamp()`:
+- Hero display: `clamp(2.75rem, 7.6vw, 8.75rem)`, line-height 0.94, tracking -0.045em, weight 500
+- Section titles: `clamp(2.25rem, 5vw, 5rem)`
+- Big numbers: `clamp(3.5rem, 10vw, 10rem)` in the display face, tabular figures
 
 ### Layout
 - 12-column grid, 24px gutters, max content width 1440px, generous margins (6–8vw).
-- Magazine furniture on every section: **folio label** top-left (`FILE NO. 03 — BETTERINVEST`),
+- Magazine furniture on every section: **folio label** top-left (`FILE NO. 03 · BETTERINVEST`),
   running header top-right (`ANNU SINGH / CASE FILES / 2026`), hairline rules in `--line`.
 - Asymmetric compositions. Large negative space. Text never full-width on desktop (max ~62ch).
 
@@ -102,28 +108,28 @@ Single page with deep-linkable sections, plus one route per in-depth case study.
 ```
 
 Home sections, in order:
-1. **Hero** — complicated → clear
-2. **Logo strip** — clients & brands
-3. **The Lifecycle** — Acquire → Convert → Retain → Raise (pinned)
-4. **The Case Files** — four manila-style folders (in dark)
-5. **The Ledger** — selected numbers
-6. **Earlier Chapter: Web3** — editorial index list
-7. **The Range** — draggable artifact wall
-8. **How I Work** — AI-native stack + method
-9. **Contact** — with the sleeping dog
+1. **Hero**: complicated → clear
+2. **Logo strip**: clients & brands
+3. **The Lifecycle**: Acquire → Convert → Retain → Raise (pinned)
+4. **The Case Files**: four manila-style folders (in dark)
+5. **The Ledger**: selected numbers
+6. **Earlier Chapter: Web3**: editorial index list
+7. **The Range**: draggable artifact wall
+8. **How I Work**: AI-native stack + method
+9. **Contact**: with the sleeping dog
 
 ---
 
 ## 6. Content (verified — use exactly)
 
 ### Hero
-- Folio: `FILE NO. 00 — INTRODUCTION`
+- Folio: `FILE NO. 00 · INTRODUCTION`
 - Eyebrow (mono): `CONTENT & GROWTH STRATEGIST · 7+ YEARS · INDIA / REMOTE`
 - Display: "I make **complicated** products easy to *buy*, *believe in*, and *stay with*."
 - Three hero stats (silver numbers, mono captions):
-  - **₹100 Cr → ₹500 Cr+** — GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)
-  - **₹8.3 Cr** — from one organic retention campaign, ₹0 paid media, 2 months
-  - **25%** — demo-to-close rate from a sales playbook built from zero
+  - **₹100 Cr → ₹500 Cr+**: GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)
+  - **₹8.3 Cr**: from one organic retention campaign, ₹0 paid media, 2 months
+  - **25%**: demo-to-close rate from a sales playbook built from zero
 - CTAs: `Open the case files` (scroll) · `Say hello` (mailto)
 
 ### Logo strip
@@ -135,28 +141,28 @@ Walken · Inbox Ninjas · (add others as assets arrive). Monochrome pearl at 50%
 Intro: "Most marketers own a stage. I own the journey."
 | Stage | Verb | Proof |
 |---|---|---|
-| 01 Acquire | Buy | AEO/SEO frameworks; 0→1 organic across LinkedIn, Instagram, Reddit, WhatsApp; Smartlead outbound — 895 emails, up to 93% opens, up to 15% replies, <0.5% bounce |
+| 01 Acquire | Buy | AEO/SEO frameworks; 0→1 organic across LinkedIn, Instagram, Reddit, WhatsApp; Smartlead outbound: 895 emails, up to 93% opens, up to 15% replies, <0.5% bounce |
 | 02 Convert | Buy | Sales playbook (discovery, objections, pricing, closing) → 25% demo-to-close (7 of 28); landing pages, demo decks, 7-day trial funnel |
 | 03 Retain | Stay with | Investor newsletters, 3- & 6-month recaps, onboarding emails, monthly webinars; Comeback campaign → ₹8.3 Cr, ₹0 paid |
 | 04 Raise | Believe in | Investor pitch decks (CredX, Geniffy), AIF launch narrative, investor relations |
 
-### Case File 01 — BetterInvest (the flagship)
+### Case File 01 · BetterInvest (the flagship)
 - Title: **"The whole investor journey."**
 - Role: Content & Marketing Strategist, Growth & Communications · Chennai · Nov 2023 – Mar 2025
 - Headline number: **₹100 Cr → ₹500 Cr+ GTV** during tenure
-- Framing: "I didn't just write the emails. I decided what to send, to whom, and when —
-  and tracked how each message moved the numbers."
+- Framing: "I didn't just write the emails. I decided what to send, to whom, and when.
+  Then I tracked how each message moved the numbers."
 - Four chapters:
-  1. **Investor lifecycle** — owned investor communication from onboarding to retention:
+  1. **Investor lifecycle**: owned investor communication from onboarding to retention:
      monthly newsletters (The BetterInvest Insider), 3- and 6-month performance recaps,
      purchaser onboarding emails, event alerts, monthly webinars, success stories, and
      trust content like "Has BetterInvest ever defaulted?". Comeback campaign for at-risk
      investors → **₹8.3 Cr in 2 months, ₹0 paid media**.
-  2. **New initiatives** — growth for new launches incl. corporate comms, investor relations
+  2. **New initiatives**: growth for new launches incl. corporate comms, investor relations
      and GTM for an Alternative Investment Fund in entertainment (AIF decks, "Financing for
      Movies"), BI Wallet announcement, channel partner material.
-  3. **Hindi market** — business development for the Hindi-speaking market.
-  4. **Performance creative** — creative strategy for PPC.
+  3. **Hindi market**: business development for the Hindi-speaking market.
+  4. **Performance creative**: creative strategy for PPC.
 - Supporting results: +40% engagement across social, newsletters and investor campaigns;
   +35% audience engagement and +20% lead-to-client conversion from webinars, case studies
   and website revamps; founder personal branding; escalation communications.
@@ -164,7 +170,7 @@ Intro: "Most marketers own a stage. I own the journey."
   newsletters, recaps, webinar decks, brochures, ebook, one-pagers. **Decks = blurred.**
 - ⚠️ TODO confirm with Annu: AIF fund size (old site said ₹300 Cr target) before using it.
 
-### Case File 02 — Jobscoot
+### Case File 02 · Jobscoot
 - Title: **"A growth engine, from zero."** · US career-services startup (0→1) · 2025 – present
 - Organic acquisition from zero across LinkedIn, Instagram, Facebook, Reddit, WhatsApp
   communities; content calendar; case-study library.
@@ -177,7 +183,7 @@ Intro: "Most marketers own a stage. I own the journey."
 - Artifacts: Smartlead dashboard screenshot (`Campaign Metrics`), client brochure,
   case study PDF.
 
-### Case File 03 — Geniffy
+### Case File 03 · Geniffy
 - Title: **"Positioning a pivot."** · AI work-coordination platform (0→1)
 - 3 customer-facing positioning hypotheses around workplace coordination & follow-through,
   validated with founders, product, ops and CS leaders; benchmarked against Granola,
@@ -187,14 +193,14 @@ Intro: "Most marketers own a stage. I own the journey."
 - Content, LinkedIn and founder branding to build category authority pre-launch; visual and
   brand direction; product-experience docs; fundraising narrative and deck (**blurred**).
 
-### Case File 04 — Fundraising narratives
+### Case File 04 · Fundraising narratives
 - Title: **"Decks that raise."**
 - CredX investor deck (sister brand of Jobscoot), Geniffy pitch deck, BetterInvest AIF decks,
   "Financing for Movies" deck, company overview decks. **All blurred + stamped.**
 - Show as a fanned stack; each card hover-reveals: company, purpose, Annu's role.
 
 ### The Ledger (selected numbers)
-Large serif numbers, mono captions, silver accents:
+Large display numbers, mono captions, silver accents:
 - ₹500 Cr+ GTV (from ₹100 Cr) · BetterInvest
 - ₹8.3 Cr retention revenue, ₹0 paid · BetterInvest
 - 25% demo-to-close · Jobscoot
@@ -229,10 +235,10 @@ Source: the matching Google Drive folders.
 - AI-native stack (show as a clean mono list, grouped): Claude, ChatGPT, Perplexity, Notion AI,
   Midjourney, Runway, HeyGen, Kling, Cursor, v0, Make, Zapier · Ahrefs, SEMrush, SurferSEO,
   GA4, Search Console · HubSpot, Salesforce, Smartlead, Mixpanel, Webflow.
-- Line: "I also train teams to put AI into their marketing workflows — and keep the judgement human."
+- Line: "I also train teams to put AI into their marketing workflows, and keep the judgement human."
 
 ### Contact
-- Folio: `FILE NO. 09 — OPEN`
+- Folio: `FILE NO. 09 · OPEN`
 - Display: "Got a complicated product? *Good.*"
 - Sub: "Open to senior growth & content roles and select consulting. Based in India, working globally."
 - Email: annu.singh19397@gmail.com (copy-to-clipboard + mailto) · LinkedIn
@@ -298,9 +304,9 @@ Source: the matching Google Drive folders.
 - **Lenis** for smooth scroll (`lenis`).
 - **Matter.js** for the Range wall (`matter-js`), lazy-loaded when the section is near.
 - **OGL** for the Web3 hover distortion (`ogl`), lazy-loaded; CSS fallback.
-- Fonts via `@fontsource/instrument-serif`, `@fontsource/inter-tight`, `@fontsource/jetbrains-mono`.
+- Fonts via `@fontsource-variable/schibsted-grotesk`, `@fontsource/jetbrains-mono`.
 - Images: Astro `<Image />`, AVIF/WebP, explicit sizes, lazy below the fold.
-- Deploy: **GitHub Pages, same address as the current site** — see §13. Do not change the URL.
+- Deploy: **GitHub Pages, same address as the current site**: see §13. Do not change the URL.
 
 ### Folder structure
 ```
@@ -351,8 +357,8 @@ Form Videos, Technical Content, WhatsApp Creatives).
 - Full keyboard navigation, visible silver focus rings, skip link, semantic landmarks,
   alt text on every artifact, `aria-hidden` on decorative motion.
 - Works at 360px, 768px, 1280px, 1920px. Touch-friendly; no hover-only information.
-- SEO: title "Annu Singh — Content & Growth Strategist", meta description from the hero line,
-  Open Graph image (dark, serif name + line), JSON-LD `Person`, sitemap.
+- SEO: title "Annu Singh · Content & Growth Strategist", meta description from the hero line,
+  Open Graph image (dark, display-face name + line), JSON-LD `Person`, sitemap.
 
 ---
 

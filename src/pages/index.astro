@@ -1,0 +1,209 @@
+---
+/**
+ * Step 1, foundation preview.
+ * Shows the type system, grid, folio furniture, grain and smooth scroll using real copy.
+ * Each placeholder section is replaced by its real component in later build steps.
+ */
+import Base from '../layouts/Base.astro';
+import Folio from '../components/ui/Folio.astro';
+import site from '../content/data/site.json';
+import hero from '../content/data/hero.json';
+
+const { preview } = site;
+const later = site.sections.slice(2);
+const fileNo = (folio: string) => folio.match(/\d{2}/)?.[0] ?? '';
+const variants = ['left', 'right', 'center'] as const;
+---
+
+<Base>
+  <main id="main">
+    <!-- Hero (static for now, scramble → clear arrives in Step 2) -->
+    <section class="section hero" id="intro" aria-labelledby="hero-title">
+      <div class="wrap hero__wrap">
+        <Folio folio={hero.folio} />
+
+        <div class="grid hero__meta">
+          <p class="t-micro hero__notice">{preview.notice}</p>
+          <p class="t-label hero__eyebrow">{hero.eyebrow}</p>
+        </div>
+
+        <h1 class="t-hero hero__title" id="hero-title">
+          {hero.lines.map((line, i) => (
+            <span class={`hero__line hero__line--${i + 1}`}>
+              {line.map((part) =>
+                part.role === 'em' ? <em>{part.text}</em>
+                : part.role === 'scramble' ? <span class="hero__key">{part.text}</span>
+                : part.text
+              )}
+            </span>
+          ))}
+        </h1>
+
+        <ul class="grid hero__stats" role="list">
+          {hero.stats.map((s) => (
+            <li class="hero__stat">
+              <span class="hero__stat-value">{s.value}</span>
+              <span class="t-label hero__stat-caption">{s.caption}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Type specimen: the type families at work -->
+    <section class="section specimen" aria-label={preview.specimenLabel}>
+      <div class="wrap">
+        <Folio folio={preview.specimenLabel} />
+        <div class="grid specimen__body">
+          <p class="t-lede specimen__quote">{preview.bodySample}</p>
+          <div class="specimen__number">
+            <p class="t-number">{preview.numberSample}</p>
+            <p class="t-label">{preview.numberCaption}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Placeholder sections, in final order; compositions rotate left / right / centre -->
+    {later.map((s, i) => (
+      <section class={`section placeholder placeholder--${variants[i % 3]}`} id={s.id} aria-labelledby={`${s.id}-title`}>
+        <div class="wrap">
+          <Folio folio={s.folio} />
+          <div class="grid placeholder__body">
+            <span class="placeholder__no" aria-hidden="true">{fileNo(s.folio)}</span>
+            <div class="placeholder__text">
+              <h2 class="t-section" id={`${s.id}-title`}>{s.title}</h2>
+              <p class="t-label placeholder__step">{preview.placeholder} {s.step}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 5vh, 3.5rem);
+  }
+  .hero__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero__meta { align-items: start; }
+  .hero__notice { grid-column: 1 / span 4; color: var(--stone); font-size: var(--step-label); }
+  .hero__eyebrow { grid-column: 8 / -1; text-align: right; color: var(--pearl-dim); }
+
+  /* The line is set as a staircase across the full measure, not a left-hugging block */
+  .hero__title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero__line { display: block; white-space: nowrap; }
+  .hero__line--2 { padding-left: 1.75em; }
+  .hero__line--3 { padding-left: 0.6em; }
+  .hero__line--4 { align-self: flex-end; }
+  .hero__title em { font-style: italic; }
+  .hero__key { color: var(--pearl); }
+
+  .hero__stats { list-style: none; padding: 0; row-gap: 1.5rem; }
+  .hero__stat {
+    grid-column: span 4;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero__stat-value {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(1.5rem, 0.9rem + 1.5vw, 2.5rem);
+    text-wrap: balance;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: lining-nums proportional-nums;
+    color: var(--silver);
+  }
+  .hero__stat-caption { max-width: 30ch; color: var(--pearl-dim); }
+
+  /* ---------- Specimen: quote left/top, number right/bottom ---------- */
+  .specimen__body {
+    padding-top: clamp(3rem, 8vw, 7rem);
+    row-gap: 3rem;
+  }
+  .specimen__quote {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    align-self: start;
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    line-height: 1.35;
+    max-width: 26ch;
+  }
+  .specimen__number {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    align-self: end;
+    padding-top: clamp(6rem, 14vw, 12rem);
+    display: grid;
+    justify-items: end;
+    text-align: right;
+    gap: 1.25rem;
+  }
+
+  /* ---------- Placeholders ---------- */
+  .placeholder { min-height: 70svh; }
+  .placeholder__body {
+    padding-top: clamp(3rem, 8vw, 7rem);
+    row-gap: 1.5rem;
+    align-items: end;
+  }
+  .placeholder__no {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--step-number);
+    line-height: 0.8;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--line);
+  }
+  .placeholder__text { display: grid; gap: 1.25rem; }
+
+  .placeholder--left .placeholder__text { grid-column: 1 / span 8; grid-row: 1; }
+  .placeholder--left .placeholder__no   { grid-column: 9 / -1; grid-row: 1; justify-self: end; }
+
+  .placeholder--right .placeholder__no   { grid-column: 1 / span 4; grid-row: 1; }
+  .placeholder--right .placeholder__text { grid-column: 5 / -1; grid-row: 1; justify-items: end; text-align: right; }
+
+  .placeholder--center .placeholder__body { justify-items: center; text-align: center; }
+  .placeholder--center .placeholder__no   { grid-column: 1 / -1; grid-row: 1; }
+  .placeholder--center .placeholder__text { grid-column: 2 / span 10; grid-row: 2; justify-items: center; }
+
+  /* ---------- Mobile: one column, keep a little asymmetry ---------- */
+  @media (max-width: 767px) {
+    .hero__notice, .hero__eyebrow { grid-column: 1 / -1; text-align: left; }
+    .hero__notice { order: 2; }
+    .hero__title { display: block; flex: 0 0 auto; margin-block: auto; }
+    .hero__line { display: inline; white-space: normal; padding: 0; }
+    .hero__stat { grid-column: 1 / -1; }
+
+    .specimen__quote, .specimen__number { grid-column: 1 / -1; grid-row: auto; }
+    .specimen__number { padding-top: 0; }
+
+    .placeholder__no, .placeholder__text,
+    .placeholder--left .placeholder__text, .placeholder--left .placeholder__no,
+    .placeholder--right .placeholder__text, .placeholder--right .placeholder__no,
+    .placeholder--center .placeholder__text, .placeholder--center .placeholder__no {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .placeholder--left .placeholder__no { justify-self: start; }
+  }
+</style>

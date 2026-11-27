@@ -1,0 +1,15 @@
+{
+  "folio": "File No. 00 · Introduction",
+  "eyebrow": "Content & Growth Strategist · 7+ Years · India / Remote",
+  "lines": [
+    [{ "text": "I make " }, { "text": "complicated", "role": "scramble" }],
+    [{ "text": "products easy to" }],
+    [{ "text": "buy", "role": "em" }, { "text": ", " }, { "text": "believe in", "role": "em" }, { "text": "," }],
+    [{ "text": "and " }, { "text": "stay with", "role": "em" }, { "text": "." }]
+  ],
+  "stats": [
+    { "value": "₹100 Cr → ₹500 Cr+", "caption": "GTV growth during my tenure at BetterInvest (Nov 2023 – Mar 2025)" },
+    { "value": "₹8.3 Cr", "caption": "From one organic retention campaign, ₹0 paid media, 2 months" },
+    { "value": "25%", "caption": "Demo-to-close rate from a sales playbook built from zero" }
+  ]
+}

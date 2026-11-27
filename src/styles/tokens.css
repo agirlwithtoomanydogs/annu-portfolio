@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Design tokens, "Ink & Pearl" (CLAUDE.md §4)
+   Monochrome + silver. No warm hues anywhere.
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --ink:        #101112; /* page background */
+  --ink-raised: #17181A; /* folders, cards, pinned sections */
+  --line:       #25272A; /* hairlines, grid rules */
+  --pearl:      #F0EEEA; /* headlines, primary text */
+  --pearl-dim:  #A9ACB0; /* body copy, captions */
+  --stone:      #7D8085; /* labels, folios, metadata (>= 13px only) */
+  --silver:     #C3C8CE; /* THE ONLY ACCENT, use sparingly */
+  --redact:     #000000; /* redaction bars */
+
+  /* Type families */
+  --font-display: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body:    'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Display tuning, each display face needs its own weight/size/tracking */
+  --display-weight: 500;
+  --display-leading: 0.94;
+
+  /* Fluid type scale */
+  --step-hero:    clamp(2.75rem, 7.6vw, 8.75rem);
+  --step-section: clamp(2.25rem, 5vw, 5rem);
+  --step-number:  clamp(3.5rem, 10vw, 10rem);
+  --step-lede:    clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --step-body:    clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); /* 17–18px */
+  --step-label:   0.8125rem;                                /* 13px mono */
+  --step-micro:   0.6875rem;                                /* 11px mono, pearl-dim only */
+
+  --tracking-display: -0.045em;
+  --tracking-label:   0.08em;
+  --measure: 62ch;
+
+  /* Layout */
+  --max-width: 1440px;
+  --gutter: 24px;
+  --margin: clamp(1.25rem, 7vw, 7.5rem); /* 6–8vw, clamped for tiny + huge screens */
+  --section-pad: clamp(6rem, 14vh, 11rem);
+
+  /* Motion (§8), mirrors GSAP's expo.out and power2.inOut */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-quick: 200ms;
+  --dur-base:  600ms;
+  --dur-slow:  1200ms;
+
+  /* Layers */
+  --z-grain: 100;
+  --z-skip:  200;
+}

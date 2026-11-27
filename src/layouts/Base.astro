@@ -1,0 +1,55 @@
+---
+/**
+ * Base layout: fonts, tokens, meta, grain, skip link, smooth scroll.
+ */
+import '@fontsource-variable/schibsted-grotesk';            /* headlines + body; latin-ext carries ₹ */
+import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/type.css';
+
+import displayFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import Grain from '../components/ui/Grain.astro';
+import site from '../content/data/site.json';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.meta.title, description = site.meta.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#101112" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{site.skipLink}</a>
+    <slot />
+    <Grain />
+
+    <script>
+      import { initSmoothScroll } from '../scripts/motion/smooth-scroll';
+      initSmoothScroll();
+    </script>
+  </body>
+</html>
