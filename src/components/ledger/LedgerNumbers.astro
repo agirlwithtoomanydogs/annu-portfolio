@@ -1,0 +1,89 @@
+---
+/**
+ * File No. 04 · The Ledger: selected numbers, set like a statement of account.
+ * Units (₹ % + / ,) carry the mauve accent; figures rise out of their row as rules draw.
+ */
+import Folio from '../ui/Folio.astro';
+import site from '../../content/data/site.json';
+import ledger from '../../content/data/ledger.json';
+
+const section = site.sections.find((s) => s.id === 'ledger')!;
+/** Split "₹500 Cr+" into digits and unit marks, so marks can take the accent. */
+const parts = (v: string) => v.split(/([₹%+\/])/).filter(Boolean).map((t) => ({ t, unit: /^[₹%+\/]$/.test(t) }));
+---
+
+<section class="section ledger-sec" id="ledger" aria-labelledby="ledger-title" data-ledger-section={ledger.ledger} data-ledger-numbers>
+  <div class="wrap">
+    <Folio folio={section.folio} />
+    <div class="grid ledger-sec__head">
+      <h2 class="t-section ledger-sec__title" id="ledger-title">{ledger.title}</h2>
+      <p class="t-label ledger-sec__count">{ledger.count}</p>
+    </div>
+
+    <ol class="ledger-sec__list">
+      {ledger.entries.map((e, i) => (
+        <li class:list={['grid', 'entry', { 'entry--lead': e.tier === 1 }]} data-entry>
+          <span class="entry__no">{String(i + 1).padStart(2, '0')}</span>
+          <span class="entry__value"><span class="entry__mask"><span class="entry__digits" data-entry-value>
+            {parts(e.value).map((p) => (p.unit ? <span class="u">{p.t}</span> : p.t))}
+          </span></span></span>
+          <span class="entry__caption">{e.caption}</span>
+          <span class="entry__source t-label">{e.source}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { initLedgerNumbers } from '../../scripts/motion/ledger-numbers';
+  initLedgerNumbers();
+</script>
+
+<style>
+  .ledger-sec__head { padding-top: clamp(3rem, 7vw, 6rem); align-items: end; row-gap: 1rem; }
+  .ledger-sec__title { grid-column: 1 / span 8; }
+  .ledger-sec__count { grid-column: 10 / -1; justify-self: end; }
+
+  .ledger-sec__list { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 5rem) 0 0; border-top: 1px solid var(--line); }
+
+  .entry {
+    position: relative;
+    align-items: baseline;
+    row-gap: 0.75rem;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .entry::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--line);
+    transform-origin: left center;
+    transform: scaleX(var(--rule, 1));
+  }
+  .entry__no { grid-column: 1 / span 1; font-family: var(--font-mono); font-size: var(--step-label); color: var(--stone); }
+  .entry__value { grid-column: 2 / span 6; }
+  .entry__mask { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .entry__digits {
+    display: inline-block;
+    font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    color: var(--pearl);
+    white-space: nowrap;
+  }
+  .entry--lead .entry__digits { font-size: clamp(3.25rem, 8.5vw, 8.5rem); }
+  .entry__digits .u { color: var(--accent); }
+  .entry__caption { grid-column: 8 / span 4; color: var(--pearl-dim); max-width: 30ch; }
+  .entry__source { grid-column: 12 / -1; justify-self: end; text-align: right; color: var(--pearl); }
+
+  @media (max-width: 900px) {
+    .ledger-sec__title, .ledger-sec__count { grid-column: 1 / -1; justify-self: start; }
+    .entry__no { grid-column: 1 / -1; }
+    .entry__value, .entry__caption { grid-column: 1 / -1; }
+    .entry__source { grid-column: 1 / -1; justify-self: start; text-align: left; }
+  }
+</style>

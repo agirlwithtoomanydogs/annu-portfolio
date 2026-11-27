@@ -10,6 +10,8 @@ import Marquee from '../components/ui/Marquee.astro';
 import Lifecycle from '../components/lifecycle/Lifecycle.astro';
 import CaseFiles from '../components/files/CaseFiles.astro';
 import OnTheRecord from '../components/record/OnTheRecord.astro';
+import LedgerNumbers from '../components/ledger/LedgerNumbers.astro';
+import IndexList from '../components/web3/IndexList.astro';
 import LedgerCounter from '../components/ledger/LedgerCounter.astro';
 import hero from '../content/data/hero.json';
 import site from '../content/data/site.json';
@@ -17,7 +19,7 @@ import site from '../content/data/site.json';
 const { preview } = site;
 const clients = site.sections.find((s) => s.id === 'clients')!;
 // Sections not built yet render as labelled placeholders, in their final order.
-const built = ['intro', 'clients', 'lifecycle', 'files', 'record'];
+const built = ['intro', 'clients', 'lifecycle', 'files', 'ledger', 'web3', 'record'];
 const later = site.sections.filter((s) => !built.includes(s.id));
 const fileNo = (folio: string) => folio.match(/\d{2}/)?.[0] ?? '';
 const variants = ['left', 'right', 'center'] as const;
@@ -29,6 +31,8 @@ const variants = ['left', 'right', 'center'] as const;
     <Marquee folio={clients.folio} id={clients.id} />
     <Lifecycle />
     <CaseFiles />
+    <LedgerNumbers />
+    <IndexList />
 
     {later.map((s, i) => (
       <>

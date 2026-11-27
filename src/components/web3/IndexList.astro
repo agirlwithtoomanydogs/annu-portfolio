@@ -1,0 +1,133 @@
+---
+/**
+ * File No. 05 · Earlier Chapter: Web3 (CLAUDE.md §7.7). An editorial index:
+ * number · project · what · result. Hover (fine pointers only): a typographic preview
+ * card follows the cursor with lerp and leans with velocity; the row shifts 12px and its
+ * result turns mauve. All information is in the row itself, so touch loses nothing.
+ */
+import Folio from '../ui/Folio.astro';
+import site from '../../content/data/site.json';
+import w from '../../content/data/web3.json';
+
+const section = site.sections.find((s) => s.id === 'web3')!;
+const mail = `mailto:${site.meta.email}?subject=${encodeURIComponent(w.more.subject)}`;
+---
+
+<section class="section web3" id="web3" aria-labelledby="web3-title" data-web3>
+  <div class="wrap">
+    <Folio folio={section.folio} />
+    <div class="grid web3__head">
+      <h2 class="t-section web3__title" id="web3-title">{w.intro}</h2>
+    </div>
+
+    <div class="web3__table" role="table" aria-label={section.title}>
+      <div class="web3__row web3__row--head" role="row">
+        <span role="columnheader" class="web3__no"><span class="visually-hidden">No.</span></span>
+        <span role="columnheader" class="t-label">{w.columns.project}</span>
+        <span role="columnheader" class="t-label">{w.columns.what}</span>
+        <span role="columnheader" class="t-label web3__result">{w.columns.result}</span>
+      </div>
+      {w.rows.map((r, i) => (
+        <div class="web3__row" role="row" data-web3-row
+             data-project={r.project} data-what={r.what} data-value={r.value} data-unit={r.unit} data-reveal>
+          <span role="cell" class="web3__no">{String(i + 1).padStart(2, '0')}</span>
+          <span role="cell" class="web3__project">{r.project}</span>
+          <span role="cell" class="web3__what">{r.what}</span>
+          <span role="cell" class="web3__result"><span class="web3__value">{r.value}</span> <span class="web3__unit">{r.unit}</span></span>
+        </div>
+      ))}
+      <div class="web3__row web3__row--more" role="row" data-reveal>
+        <span role="cell" class="web3__no">+</span>
+        <span role="cell" class="web3__project web3__names">
+          <span class="t-label">{w.more.label}</span>
+          {w.more.names.join(' · ')}
+        </span>
+        <span role="cell" class="web3__what">{w.more.what}</span>
+        <span role="cell" class="web3__result"><a class="web3__cta" href={mail}>{w.more.cta} <span aria-hidden="true">↗</span></a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cursor-following preview (decorative; the row holds the same information) -->
+  <div class="web3__preview" aria-hidden="true" data-web3-preview>
+    <span class="web3__preview-label">Earlier chapter</span>
+    <span class="web3__preview-project" data-p-project></span>
+    <span class="web3__preview-value" data-p-value></span>
+    <span class="web3__preview-unit" data-p-unit></span>
+    <span class="web3__preview-what" data-p-what></span>
+  </div>
+</section>
+
+<script>
+  import { initWeb3 } from '../../scripts/motion/web3';
+  initWeb3();
+</script>
+
+<style>
+  .web3__head { padding-top: clamp(3rem, 7vw, 6rem); }
+  .web3__title { grid-column: 1 / span 9; max-width: 18ch; }
+
+  .web3__table { margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .web3__row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr);
+    gap: var(--gutter);
+    align-items: baseline;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .web3__row--head { padding-block: 0 1rem; }
+  .web3__no { font-family: var(--font-mono); font-size: var(--step-label); color: var(--stone); }
+  .web3__project {
+    font-size: clamp(1.375rem, 2.4vw, 2.25rem);
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--pearl);
+    line-height: 1.05;
+  }
+  .web3__what { color: var(--pearl-dim); font-size: 0.9375rem; }
+  .web3__result { text-align: right; font-family: var(--font-mono); font-size: var(--step-label); letter-spacing: 0.04em; color: var(--pearl-dim); }
+  .web3__value { color: var(--pearl); font-weight: 500; transition: color var(--dur-quick); }
+
+  /* Hover: shift 12px, result goes mauve */
+  [data-web3-row] > * { transition: transform var(--dur-base) var(--ease-out); }
+  [data-web3-row]:hover > .web3__project, [data-web3-row]:hover > .web3__what { transform: translateX(12px); }
+  [data-web3-row]:hover .web3__value { color: var(--accent); }
+  [data-web3-row]:hover .web3__no { color: var(--accent); }
+
+  .web3__names { font-size: clamp(1rem, 1.4vw, 1.25rem); letter-spacing: -0.01em; display: grid; gap: 0.5rem; color: var(--pearl); }
+  .web3__cta { color: var(--pearl); border-bottom: 1px solid var(--accent); padding-bottom: 0.15rem; }
+  .web3__cta span { color: var(--accent); }
+
+  /* Preview card */
+  .web3__preview {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 19rem;
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem 1.25rem;
+    background: var(--pearl);
+    color: var(--ink);
+    border-radius: 4px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .web3__preview-label { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6B6E73; padding-bottom: 0.6rem; margin-bottom: 0.3rem; border-bottom: 1px solid #D9D6D0; }
+  .web3__preview-project { font-size: 1rem; font-weight: 500; }
+  .web3__preview-value { font-size: 2.5rem; letter-spacing: -0.05em; font-weight: 500; line-height: 1; margin-top: 0.4rem; }
+  .web3__preview-unit { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: #55585D; }
+  .web3__preview-what { font-size: 0.875rem; color: #3A3D42; margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px dashed #D9D6D0; }
+
+  @media (max-width: 767px) {
+    .web3__row { grid-template-columns: 2rem 1fr; row-gap: 0.4rem; }
+    .web3__row--head { display: none; }
+    .web3__what, .web3__result { grid-column: 2; }
+    .web3__result { text-align: left; }
+  }
+</style>

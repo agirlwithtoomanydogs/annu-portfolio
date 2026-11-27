@@ -1,0 +1,15 @@
+{
+  "title": "The Ledger",
+  "count": "08 entries",
+  "ledger": "₹ 500 Cr",
+  "entries": [
+    { "value": "₹500 Cr+", "caption": "GTV, grown from ₹100 Cr during my tenure", "source": "BetterInvest", "tier": 1 },
+    { "value": "₹8.3 Cr", "caption": "retention revenue from one organic campaign, ₹0 paid", "source": "BetterInvest", "tier": 1 },
+    { "value": "25%", "caption": "demo-to-close rate from a playbook built from zero", "source": "Jobscoot" },
+    { "value": "93%", "caption": "peak open rate on outbound", "source": "Jobscoot" },
+    { "value": "45%", "caption": "client onboarding lift from 30 case studies in 30 days", "source": "Blockwiz" },
+    { "value": "50% / 20%", "caption": "website traffic lift and conversion lift", "source": "Nitro Network" },
+    { "value": "53% / 37%", "caption": "open rate and reply rate across 96+ campaigns", "source": "Inbox Ninjas" },
+    { "value": "385,000", "caption": "YouTube views in 7 days", "source": "gDex" }
+  ]
+}
