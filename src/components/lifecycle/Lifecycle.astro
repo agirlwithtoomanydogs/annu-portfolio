@@ -1,0 +1,261 @@
+---
+/**
+ * The Lifecycle (CLAUDE.md §7.3): Acquire → Convert → Retain → Raise.
+ * Default markup is a vertical, unpinned list (mobile, reduced motion, no JS).
+ * scripts/motion/lifecycle.ts upgrades it on desktop to the pinned horizontal conveyor,
+ * with a mauve investor dot travelling the rail and the ₹ ledger scrubbing 100 → 500.
+ */
+import Folio from '../ui/Folio.astro';
+import ArtifactCard from './ArtifactCard.astro';
+import lc from '../../content/data/lifecycle.json';
+
+const { ledger } = lc;
+---
+
+<section class="lifecycle" id="lifecycle" aria-labelledby="lc-title" data-lifecycle>
+  <div class="wrap lc-head">
+    <Folio folio={lc.folio} />
+    <div class="grid lc-head__body">
+      <h2 class="t-section lc-title" id="lc-title">{lc.intro}</h2>
+      <div class="lc-head__aside">
+        <p class="t-label lc-sub">{lc.sub}</p>
+        <p class="t-label lc-inline-ledger">
+          <span class="t-accent">{ledger.prefix}{ledger.from}{ledger.suffix} → {ledger.prefix}{ledger.to}{ledger.suffix}</span> · {ledger.label}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lc-pin" data-lc-pin>
+    <div class="wrap lc-rail" aria-hidden="true" data-lc-rail>
+      <div class="lc-rail__line"><span class="lc-rail__fill"></span></div>
+      <div class="lc-rail__dotwrap"><span class="lc-rail__dot"></span></div>
+      <ol class="lc-rail__marks">
+        {lc.stages.map((s) => (
+          <li class="t-label" data-lc-mark><span>{s.no}</span> {s.name}</li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="lc-viewport">
+      <ol class="lc-track" data-lc-track>
+        {lc.stages.map((s) => (
+          <li class="lc-stage" data-lc-stage>
+            <div class="lc-stage__text">
+              <p class="t-label lc-stage__no">{s.no} / 04</p>
+              <h3 class="lc-stage__name">{s.name}</h3>
+              <p class="lc-stage__verb">Easy to <em>{s.verb}</em></p>
+              <p class="lc-stage__proof">
+                <span class="lc-stage__proof-value">{s.proof.value}</span>
+                <span class="lc-stage__proof-cap">{s.proof.caption}</span>
+              </p>
+              <ul class="lc-stage__points">
+                {s.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+            <div class="lc-stage__cards">
+              {s.cards.map((c, i) => <ArtifactCard card={c as any} stamp={lc.stamp} index={i} />)}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initLifecycle } from '../../scripts/motion/lifecycle';
+  initLifecycle();
+</script>
+
+<style>
+  .lifecycle { position: relative; padding-top: var(--section-pad); }
+
+  /* ---------- Head ---------- */
+  .lc-head__body { padding-top: clamp(3rem, 7vw, 6rem); row-gap: 1.5rem; align-items: end; }
+  .lc-title { grid-column: 1 / span 8; max-width: 16ch; }
+  .lc-head__aside { grid-column: 10 / -1; display: grid; gap: 0.75rem; justify-items: end; text-align: right; }
+  .lc-sub { color: var(--pearl-dim); max-width: 26ch; }
+  .lc-inline-ledger { display: none; }
+
+  /* ---------- Default: vertical journey ---------- */
+  .lc-rail { display: none; }
+  .lc-pin { padding-block: clamp(3rem, 8vw, 6rem) var(--section-pad); }
+  .lc-track {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 var(--margin);
+    max-width: calc(var(--max-width) + var(--margin) * 2);
+    display: grid;
+    gap: clamp(4rem, 10vw, 7rem);
+  }
+  .lc-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+    border-left: 1px solid var(--line);
+  }
+  .lc-stage::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .lc-stage__no { color: var(--stone); margin-bottom: 1rem; }
+  .lc-stage__name {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+  }
+  .lc-stage__verb { margin-top: 0.6rem; font-size: var(--step-lede); color: var(--pearl-dim); }
+  .lc-stage__verb em { color: var(--accent); font-style: italic; }
+  .lc-stage__proof {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .lc-stage__proof-value { font-size: clamp(1.75rem, 2.8vw, 2.75rem); letter-spacing: -0.04em; font-weight: 500; color: var(--pearl); line-height: 1; }
+  .lc-stage__proof-cap { color: var(--pearl-dim); font-size: 0.9375rem; max-width: 34ch; }
+  .lc-stage__points {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--pearl-dim);
+  }
+  .lc-stage__points li { display: flex; gap: 0.6rem; }
+  .lc-stage__points li::before { content: '·'; color: var(--stone); }
+
+  .lc-stage__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
+    align-items: start;
+    padding-top: 1rem;
+  }
+  .lc-stage__cards > :nth-child(2) { margin-top: 2.5rem; }
+
+  @media (max-width: 1023px) {
+    .lc-title { grid-column: 1 / -1; }
+    .lc-head__aside { grid-column: 1 / -1; justify-items: start; text-align: left; }
+    .lc-inline-ledger { display: block; }
+  }
+  @media (max-width: 767px) {
+    .lc-stage { grid-template-columns: 1fr; }
+    .lc-stage__cards { grid-template-columns: 1fr; max-width: 22rem; }
+    .lc-stage__cards > :nth-child(2) { margin-top: 0; }
+  }
+
+  /* ---------- Pinned conveyor (desktop, motion allowed; class set by JS) ---------- */
+  .lifecycle:global(.is-pinned) .lc-pin {
+    height: 100svh;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(2.5rem, 7vh, 4.5rem);
+    overflow: hidden;
+  }
+  .lifecycle:global(.is-pinned) .lc-rail {
+    --p: 0;
+    display: block;
+    position: relative;
+    height: 2.5rem;
+  }
+  .lc-rail__line {
+    position: absolute;
+    left: var(--margin);
+    right: var(--margin);
+    top: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .lc-rail__fill {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--accent) 60%, var(--line));
+    transform-origin: left center;
+    transform: scaleX(var(--p));
+  }
+  .lc-rail__dotwrap {
+    position: absolute;
+    left: var(--margin);
+    right: var(--margin);
+    top: 0;
+    height: 0;
+    transform: translateX(calc(var(--p) * 100%));
+  }
+  .lc-rail__dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 13px;
+    height: 13px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .lc-rail__marks {
+    position: absolute;
+    left: var(--margin);
+    right: var(--margin);
+    top: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .lc-rail__marks li {
+    position: absolute;
+    left: calc(var(--at, 0) * 100%);
+    transform: translateX(calc(var(--at, 0) * -100%));
+    white-space: nowrap;
+    color: var(--stone);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+  .lc-rail__marks li span { color: inherit; }
+  .lc-rail__marks li:global(.is-passed) { color: var(--pearl-dim); }
+  .lc-rail__marks li:global(.is-active) { color: var(--pearl); }
+  .lc-rail__marks li:global(.is-active) span { color: var(--accent); }
+
+  .lifecycle:global(.is-pinned) .lc-track {
+    display: flex;
+    gap: clamp(6rem, 14vw, 14rem);
+    max-width: none;
+    width: max-content;
+    margin: 0;
+    padding: 0 var(--margin);
+    will-change: transform;
+  }
+  .lifecycle:global(.is-pinned) .lc-stage {
+    flex: 0 0 auto;
+    width: min(1120px, 74vw);
+    border-left: 0;
+    padding-left: 0;
+    align-items: center;
+  }
+  .lifecycle:global(.is-pinned) .lc-stage::before { display: none; }
+
+  /* Content fades out as it slides into the margins, so it never collides with the ledger */
+  .lifecycle:global(.is-pinned) .lc-viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--margin) * 0.85), #000 calc(var(--margin) * 1.15), #000 calc(100% - var(--margin) * 0.6), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--margin) * 0.85), #000 calc(var(--margin) * 1.15), #000 calc(100% - var(--margin) * 0.6), transparent 100%);
+  }
+  .lifecycle:global(.is-pinned) .lc-stage { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  @media (min-width: 1280px) {
+    .lifecycle:global(.is-pinned) .lc-stage__cards { zoom: 1.25; gap: 1.75rem; }
+  }
+</style>

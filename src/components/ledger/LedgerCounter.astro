@@ -1,0 +1,48 @@
+---
+/**
+ * The ₹ ledger margin counter (CLAUDE.md §7.2): a fixed mono "page number" in the left margin.
+ * Shows the key number of the section in view; the Lifecycle scrubs it ₹100 Cr → ₹500 Cr.
+ * Desktop only (≥1024px). Decorative: every number it shows also appears in the page text.
+ */
+interface Props { initial: string; label?: string }
+const { initial, label = 'Ledger' } = Astro.props;
+---
+
+<div class="ledger" aria-hidden="true" data-ledger>
+  <span class="ledger__label">{label}</span>
+  <span class="ledger__rule"></span>
+  <span class="ledger__window"><span class="ledger__value" data-ledger-value>{initial}</span></span>
+</div>
+
+<script>
+  import { initLedger } from '../../scripts/motion/ledger';
+  initLedger();
+</script>
+
+<style>
+  .ledger {
+    position: fixed;
+    left: calc(max(var(--margin), (100vw - var(--max-width)) / 2) / 2);
+    top: 50%;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    gap: 0.9rem;
+    writing-mode: vertical-rl;
+    transform: translate(-50%, -50%) rotate(180deg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  @media (min-width: 1024px) { .ledger { display: flex; } }
+
+  .ledger__label { color: var(--stone); }
+  .ledger__rule { width: 1px; height: 2rem; background: var(--line); }
+  .ledger__window { overflow: hidden; display: inline-block; }
+  .ledger__value { display: inline-block; color: var(--pearl); }
+  .ledger__value::first-letter { color: var(--accent); }
+</style>

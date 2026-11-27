@@ -7,11 +7,14 @@ import Base from '../layouts/Base.astro';
 import Folio from '../components/ui/Folio.astro';
 import Hero from '../components/hero/Hero.astro';
 import Marquee from '../components/ui/Marquee.astro';
+import Lifecycle from '../components/lifecycle/Lifecycle.astro';
+import LedgerCounter from '../components/ledger/LedgerCounter.astro';
+import hero from '../content/data/hero.json';
 import site from '../content/data/site.json';
 
 const { preview } = site;
 const clients = site.sections.find((s) => s.id === 'clients')!;
-const later = site.sections.slice(2);
+const later = site.sections.slice(3);
 const fileNo = (folio: string) => folio.match(/\d{2}/)?.[0] ?? '';
 const variants = ['left', 'right', 'center'] as const;
 ---
@@ -20,6 +23,7 @@ const variants = ['left', 'right', 'center'] as const;
   <main id="main">
     <Hero />
     <Marquee folio={clients.folio} id={clients.id} />
+    <Lifecycle />
 
     {later.map((s, i) => (
       <section class={`section placeholder placeholder--${variants[i % 3]}`} id={s.id} aria-labelledby={`${s.id}-title`}>
@@ -36,6 +40,7 @@ const variants = ['left', 'right', 'center'] as const;
       </section>
     ))}
   </main>
+  <LedgerCounter initial={hero.ledger} />
 </Base>
 
 <style>

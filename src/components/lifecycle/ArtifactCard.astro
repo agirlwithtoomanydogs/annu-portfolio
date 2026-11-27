@@ -1,0 +1,160 @@
+---
+/**
+ * A paper artifact on the dark table: built from real numbers until image exports arrive.
+ * Types: metrics · list · pipeline · email · stat · deck (deck is always redacted).
+ */
+interface Card {
+  type: 'metrics' | 'list' | 'pipeline' | 'email' | 'stat' | 'deck';
+  label: string;
+  items?: (string | { k: string; v: string })[];
+  numbered?: boolean;
+  total?: number;
+  won?: number;
+  caption?: string;
+  title?: string;
+  value?: string;
+}
+interface Props { card: Card; stamp: string; index: number }
+const { card, stamp, index } = Astro.props;
+const tilt = [-2.5, 3, -1.5, 2][index % 4];
+---
+
+<figure class={`paper paper--${card.type}`} style={`--tilt:${tilt}deg`} data-card>
+  <figcaption class="paper__label">{card.label}</figcaption>
+
+  {card.type === 'metrics' && (
+    <dl class="paper__metrics">
+      {(card.items as { k: string; v: string }[]).map((m) => (
+        <div><dt>{m.k}</dt><dd>{m.v}</dd></div>
+      ))}
+    </dl>
+  )}
+
+  {card.type === 'list' && (
+    <ol class={`paper__list ${card.numbered ? 'is-numbered' : ''}`}>
+      {(card.items as string[]).map((item, i) => (
+        <li>{card.numbered && <span>{String(i + 1).padStart(2, '0')}</span>}{item}</li>
+      ))}
+    </ol>
+  )}
+
+  {card.type === 'pipeline' && (
+    <div class="paper__pipeline">
+      <div class="paper__dots" role="img" aria-label={card.caption}>
+        {Array.from({ length: card.total! }, (_, i) => <span class={i < card.won! ? 'is-won' : ''} />)}
+      </div>
+      <p class="paper__caption">{card.caption}</p>
+    </div>
+  )}
+
+  {card.type === 'email' && (
+    <div class="paper__email" aria-hidden="true">
+      <p class="paper__email-title">{card.title}</p>
+      <span class="bar w90" /><span class="bar w70" /><span class="bar w80" />
+      <span class="paper__email-block" />
+      <span class="bar w60" /><span class="bar w75" />
+    </div>
+  )}
+
+  {card.type === 'stat' && (
+    <div class="paper__stat">
+      <p class="paper__stat-value">{card.value}</p>
+      <p class="paper__caption">{card.caption}</p>
+    </div>
+  )}
+
+  {card.type === 'deck' && (
+    <div class="paper__deck" aria-label={`${card.label}: ${stamp}`} role="img">
+      <div class="paper__deck-slide" aria-hidden="true">
+        <span class="s1" /><span class="s2" /><span class="s3" /><span class="s4" />
+      </div>
+      <span class="paper__deck-bar" aria-hidden="true" />
+      <span class="paper__stamp" aria-hidden="true">
+        {stamp.split(' · ').map((part, i) => <span class={i === 0 ? 'big' : ''}>{part}</span>)}
+      </span>
+    </div>
+  )}
+</figure>
+
+<style>
+  .paper {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 1.1rem 1.15rem 1.25rem;
+    background: var(--pearl);
+    color: var(--ink);
+    border-radius: 3px;
+    transform: rotate(var(--tilt));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 28px 50px -22px rgba(0, 0, 0, 0.9);
+  }
+  .paper__label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #55585D;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid #D9D6D0;
+  }
+  .paper__caption { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: #55585D; margin-top: 0.6rem; }
+
+  /* metrics */
+  .paper__metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; margin: 0; }
+  .paper__metrics dt { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6E73; }
+  .paper__metrics dd { margin: 0.15rem 0 0; font-size: 1.375rem; letter-spacing: -0.03em; font-weight: 500; line-height: 1.1; }
+
+  /* list */
+  .paper__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; }
+  .paper__list li { display: flex; gap: 0.75rem; align-items: baseline; padding-bottom: 0.45rem; border-bottom: 1px dashed #D9D6D0; }
+  .paper__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .paper__list span { font-family: var(--font-mono); font-size: 0.6875rem; color: #6B6E73; }
+
+  /* pipeline: 28 demos, 7 won */
+  .paper__dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .paper__dots span { aspect-ratio: 1; border: 1px solid #B9B6B0; border-radius: 2px; }
+  .paper__dots span.is-won { background: var(--ink); border-color: var(--ink); }
+
+  /* email */
+  .paper__email { display: grid; gap: 0.45rem; }
+  .paper__email-title { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  .bar { display: block; height: 6px; border-radius: 3px; background: #DCD9D3; }
+  .w90 { width: 90%; } .w80 { width: 80%; } .w75 { width: 75%; } .w70 { width: 70%; } .w60 { width: 60%; }
+  .paper__email-block { display: block; height: 3.25rem; margin-block: 0.3rem; border-radius: 2px; background: linear-gradient(135deg, #CFCBC4, #E4E1DB); }
+
+  /* stat */
+  .paper__stat-value { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+
+  /* deck: never readable. Pre-blurred shapes, redaction bar, stamp */
+  .paper--deck { background: #1C1D20; color: var(--pearl); }
+  .paper--deck .paper__label { color: var(--pearl-dim); border-color: #2C2E32; }
+  .paper__deck { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: #26282C; }
+  .paper__deck-slide { position: absolute; inset: 0; filter: blur(10px); }
+  .paper__deck-slide span { position: absolute; background: #5A5D63; border-radius: 4px; }
+  .s1 { left: 8%; top: 14%; width: 55%; height: 14%; }
+  .s2 { left: 8%; top: 36%; width: 38%; height: 8%; }
+  .s3 { left: 60%; top: 34%; width: 30%; height: 50%; background: #75787E !important; }
+  .s4 { left: 8%; top: 56%; width: 44%; height: 26%; }
+  .paper__deck-bar { position: absolute; left: 6%; right: 30%; top: 22%; height: 16%; background: var(--redact); }
+  .paper__stamp .big { font-size: 0.75rem; letter-spacing: 0.14em; font-weight: 500; }
+  .paper__stamp {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    padding: 0.4rem 0.6rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%) rotate(-7deg);
+    white-space: nowrap;
+    background: rgba(16, 17, 18, 0.55);
+  }
+</style>

@@ -1,0 +1,102 @@
+{
+  "folio": "File No. 02 · The Lifecycle",
+  "intro": "Most marketers own a stage. I own the journey.",
+  "sub": "Follow one investor from first click to fundraise.",
+  "ledger": { "from": 100, "to": 500, "prefix": "₹ ", "suffix": " Cr", "label": "GTV · BetterInvest" },
+  "stages": [
+    {
+      "no": "01",
+      "name": "Acquire",
+      "verb": "buy",
+      "proof": { "value": "93%", "caption": "peak open rate on 895 outbound emails" },
+      "points": [
+        "AEO / SEO frameworks",
+        "0→1 organic across LinkedIn, Instagram, Reddit, WhatsApp",
+        "Smartlead outbound: up to 15% replies, <0.5% bounce"
+      ],
+      "cards": [
+        {
+          "type": "metrics",
+          "label": "Outbound · Smartlead",
+          "items": [
+            { "k": "Emails", "v": "895" },
+            { "k": "Opens", "v": "up to 93%" },
+            { "k": "Replies", "v": "up to 15%" },
+            { "k": "Bounce", "v": "<0.5%" }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Organic · 0→1",
+          "items": ["LinkedIn", "Instagram", "Reddit", "WhatsApp"]
+        }
+      ]
+    },
+    {
+      "no": "02",
+      "name": "Convert",
+      "verb": "buy",
+      "proof": { "value": "25%", "caption": "demo-to-close (7 of 28) from a playbook built from zero" },
+      "points": [
+        "Sales playbook: discovery, objections, pricing, closing",
+        "Landing pages and demo decks",
+        "7-day trial funnel"
+      ],
+      "cards": [
+        {
+          "type": "list",
+          "label": "Sales Playbook · Contents",
+          "numbered": true,
+          "items": ["Discovery", "Objections", "Pricing", "Closing"]
+        },
+        {
+          "type": "pipeline",
+          "label": "Demos → Closed",
+          "total": 28,
+          "won": 7,
+          "caption": "7 of 28 closed"
+        }
+      ]
+    },
+    {
+      "no": "03",
+      "name": "Retain",
+      "verb": "stay with",
+      "proof": { "value": "₹8.3 Cr", "caption": "from one comeback campaign, ₹0 paid media" },
+      "points": [
+        "Investor newsletters and 3- & 6-month recaps",
+        "Onboarding emails and monthly webinars",
+        "Comeback campaign for at-risk investors"
+      ],
+      "cards": [
+        {
+          "type": "email",
+          "label": "Monthly newsletter",
+          "title": "The BetterInvest Insider"
+        },
+        {
+          "type": "stat",
+          "label": "Comeback campaign",
+          "value": "₹8.3 Cr",
+          "caption": "2 months · ₹0 paid"
+        }
+      ]
+    },
+    {
+      "no": "04",
+      "name": "Raise",
+      "verb": "believe in",
+      "proof": { "value": "Decks that raise.", "caption": "investor narratives for CredX, Geniffy and an AIF launch" },
+      "points": [
+        "Investor pitch decks (CredX, Geniffy)",
+        "AIF launch narrative",
+        "Investor relations"
+      ],
+      "cards": [
+        { "type": "deck", "label": "CredX · Investor deck" },
+        { "type": "deck", "label": "Geniffy · Pitch deck" }
+      ]
+    }
+  ],
+  "stamp": "Confidential · Available on request"
+}
