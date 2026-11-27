@@ -58,6 +58,12 @@
       "step": 8
     },
     {
+      "id": "record",
+      "folio": "File No. 08 · On the Record",
+      "title": "On the Record",
+      "step": 4
+    },
+    {
       "id": "contact",
       "folio": "File No. 09 · Open",
       "title": "Contact",
@@ -66,5 +72,23 @@
   ],
   "preview": {
     "placeholder": "Arrives in Step"
+  },
+  "caseFiles": {
+    "title": "The Case Files",
+    "count": "04 files · open any",
+    "pending": "In preparation"
+  },
+  "casePage": {
+    "back": "All case files",
+    "role": "Role",
+    "location": "Base",
+    "period": "Period",
+    "framingLabel": "The brief I gave myself",
+    "artifactsLabel": "From the file",
+    "chaptersLabel": "Chapters",
+    "resultsLabel": "What else moved",
+    "alsoLabel": "Also owned",
+    "nextLabel": "Next file",
+    "pending": "In preparation"
   }
 }

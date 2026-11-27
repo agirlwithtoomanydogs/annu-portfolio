@@ -1,0 +1,62 @@
+---
+/**
+ * The Case Files section on home: four folders, staggered on the grid.
+ */
+import { getCollection } from 'astro:content';
+import Folio from '../ui/Folio.astro';
+import Folder from './Folder.astro';
+import site from '../../content/data/site.json';
+
+const section = site.sections.find((s) => s.id === 'files')!;
+const files = (await getCollection('files')).sort((a, b) => a.data.order - b.data.order);
+const copy = site.caseFiles;
+---
+
+<section class="section casefiles" id="files" aria-labelledby="files-title">
+  <div class="wrap">
+    <Folio folio={section.folio} />
+    <div class="grid casefiles__head">
+      <h2 class="t-section casefiles__title" id="files-title">{copy.title}</h2>
+      <p class="t-label casefiles__count">{copy.count}</p>
+    </div>
+
+    <ol class="casefiles__list" role="list">
+      {files.map((f) => (
+        <li data-reveal>
+          <Folder slug={f.id} {...f.data} pending={copy.pending} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { initFolders } from '../../scripts/motion/folders';
+  initFolders();
+</script>
+
+<style>
+  .casefiles__head { padding-top: clamp(3rem, 7vw, 6rem); align-items: end; row-gap: 1rem; }
+  .casefiles__title { grid-column: 1 / span 8; }
+  .casefiles__count { grid-column: 10 / -1; justify-self: end; }
+
+  .casefiles__list {
+    list-style: none;
+    padding: 0;
+    margin: clamp(3rem, 7vw, 6rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: clamp(3rem, 6vw, 5rem);
+  }
+  /* Staggered, magazine-style: not a uniform 2x2 */
+  .casefiles__list li:nth-child(1) { grid-column: 1 / span 7; }
+  .casefiles__list li:nth-child(2) { grid-column: 8 / span 5; margin-top: clamp(4rem, 12vw, 10rem); }
+  .casefiles__list li:nth-child(3) { grid-column: 2 / span 5; }
+  .casefiles__list li:nth-child(4) { grid-column: 7 / span 6; margin-top: clamp(2rem, 6vw, 5rem); }
+
+  @media (max-width: 900px) {
+    .casefiles__list li:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+    .casefiles__title, .casefiles__count { grid-column: 1 / -1; justify-self: start; }
+  }
+</style>

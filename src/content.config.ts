@@ -1,3 +1,44 @@
-// Content collections are defined here as they arrive (case files in Step 4).
-// src/content/data/*.json is imported directly for now.
-export const collections = {};
+/**
+ * Content collections. Case files live in src/content/files/*.md (frontmatter only).
+ * Every number in them must come from CLAUDE.md §6.
+ */
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const card = z.object({
+  type: z.enum(['metrics', 'list', 'pipeline', 'email', 'stat', 'deck']),
+  label: z.string(),
+  items: z.array(z.union([z.string(), z.object({ k: z.string(), v: z.string() })])).optional(),
+  numbered: z.boolean().optional(),
+  total: z.number().optional(),
+  won: z.number().optional(),
+  caption: z.string().optional(),
+  title: z.string().optional(),
+  value: z.string().optional(),
+});
+
+const files = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/files' }),
+  schema: z.object({
+    no: z.string(),
+    order: z.number(),
+    ready: z.boolean(),
+    client: z.string(),
+    title: z.string(),
+    sector: z.string(),
+    role: z.string().optional(),
+    location: z.string().optional(),
+    period: z.string(),
+    headline: z.object({ value: z.string(), caption: z.string() }),
+    framing: z.string().optional(),
+    chapters: z
+      .array(z.object({ title: z.string(), body: z.string(), result: z.object({ value: z.string(), caption: z.string() }).optional() }))
+      .optional(),
+    results: z.array(z.object({ value: z.string(), caption: z.string() })).optional(),
+    alsoOwned: z.array(z.string()).optional(),
+    artifacts: z.array(card).optional(),
+    ledger: z.object({ from: z.number(), to: z.number(), prefix: z.string(), suffix: z.string() }).optional(),
+  }),
+});
+
+export const collections = { files };

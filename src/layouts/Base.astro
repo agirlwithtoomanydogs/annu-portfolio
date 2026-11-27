@@ -42,6 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">{site.skipLink}</a>
@@ -50,7 +51,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <script>
       import { initSmoothScroll } from '../scripts/motion/smooth-scroll';
+      import { initReveals } from '../scripts/motion/reveal';
       initSmoothScroll();
+      initReveals();
     </script>
   </body>
 </html>

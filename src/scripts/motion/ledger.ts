@@ -40,4 +40,15 @@ export function initLedger() {
       onToggle: (self) => self.isActive && setLedger(text),
     });
   });
+
+  // Pages that tell a growth story (BetterInvest) scrub the counter with reading progress.
+  document.querySelectorAll<HTMLElement>('[data-ledger-scrub]').forEach((el) => {
+    const { from, to, prefix, suffix } = JSON.parse(el.dataset.ledgerScrub!);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => setLedger(`${prefix}${Math.round(from + (to - from) * self.progress)}${suffix}`, { instant: true }),
+    });
+  });
 }

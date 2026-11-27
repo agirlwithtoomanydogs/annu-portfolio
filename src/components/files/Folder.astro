@@ -1,0 +1,164 @@
+---
+/**
+ * A dark case-file folder (CLAUDE.md §7.4). Tab in mono; papers peek out of the top.
+ * Hover: lifts 8px, tab turns mauve, papers rise. Click (ready files): expands into the page.
+ * Files not written yet render as a closed folder marked "In preparation".
+ */
+import { url } from '../../lib/url';
+
+interface Props {
+  slug: string;
+  no: string;
+  client: string;
+  title: string;
+  sector: string;
+  period: string;
+  headline: { value: string; caption: string };
+  ready: boolean;
+  pending: string;
+}
+const { slug, no, client, title, sector, period, headline, ready, pending } = Astro.props;
+const Tag = ready ? 'a' : 'div';
+const href = ready ? url(`files/${slug}/`) : undefined;
+---
+
+<Tag
+  class:list={['folder', { 'is-pending': !ready }]}
+  href={href}
+  data-folder={ready ? slug : undefined}
+  data-flip-id={ready ? `folder-${slug}` : undefined}
+  aria-label={ready ? `Open case ${no}: ${client}. ${title}` : undefined}
+>
+  <span class="folder__papers" aria-hidden="true"><span></span><span></span></span>
+  <span class="folder__tab">Case {no}</span>
+  <span class="folder__body">
+    <span class="folder__top">
+      <span class="folder__who">
+        <span class="folder__client">{client}</span>
+        <span class="folder__meta">{sector}</span>
+      </span>
+      <span class="folder__period">{period}</span>
+    </span>
+    <span class="folder__title">{title}</span>
+    <span class="folder__foot">
+      <span class="folder__headline">
+        <span class="folder__value">{headline.value}</span>
+        <span class="folder__caption">{headline.caption}</span>
+      </span>
+      <span class="folder__open">
+        {ready ? <>Open file <span class="folder__arrow" aria-hidden="true">→</span></> : pending}
+      </span>
+    </span>
+  </span>
+</Tag>
+
+<style>
+  .folder {
+    position: relative;
+    display: block;
+    padding-top: 2.4rem; /* room for the tab */
+    color: inherit;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  /* Papers tucked inside the folder, peeking above its top edge */
+  .folder__papers { position: absolute; inset: 2.4rem 0 0 0; pointer-events: none; }
+  .folder__papers span {
+    position: absolute;
+    left: 6%;
+    right: 10%;
+    top: -0.9rem;
+    height: 60%;
+    background: var(--pearl);
+    border-radius: 3px;
+    transform: rotate(-1.2deg);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .folder__papers span + span {
+    left: 14%;
+    right: 4%;
+    top: -0.45rem;
+    background: #D9D6D0;
+    transform: rotate(1.6deg);
+  }
+
+  .folder__tab {
+    position: absolute;
+    top: 0.05rem;
+    left: 0;
+    z-index: 2;
+    padding: 0.7rem 1.2rem 0.75rem;
+    background: var(--ink-raised);
+    border: 1px solid #2A2C30;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+    transition: color var(--dur-quick);
+  }
+
+  .folder__body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    min-height: clamp(20rem, 30vw, 26rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 35%),
+      var(--ink-raised);
+    border: 1px solid #2A2C30;
+    border-radius: 0 14px 14px 14px;
+    box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.9);
+    align-content: space-between;
+  }
+  .folder__top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
+  .folder__who { display: grid; gap: 0.3rem; }
+  .folder__client { font-size: 1.0625rem; font-weight: 500; color: var(--pearl); }
+  .folder__meta, .folder__caption, .folder__open, .folder__period {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .folder__title {
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+    color: var(--pearl);
+    max-width: 12ch;
+  }
+  .folder__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed #34363A;
+  }
+  .folder__headline { display: grid; gap: 0.35rem; }
+  .folder__value { font-size: clamp(1.25rem, 1.8vw, 1.75rem); letter-spacing: -0.035em; font-weight: 500; color: var(--pearl); line-height: 1; }
+  .folder__caption { color: var(--pearl-dim); max-width: 26ch; }
+  .folder__open { color: var(--pearl); white-space: nowrap; }
+  .folder__arrow { display: inline-block; color: var(--accent); transition: transform var(--dur-base) var(--ease-out); }
+  .folder__period { color: var(--pearl-dim); white-space: nowrap; }
+
+  /* Hover / focus: lift, mauve tab, papers rise */
+  a.folder:hover, a.folder:focus-visible { transform: translateY(-8px); }
+  a.folder:hover .folder__tab, a.folder:focus-visible .folder__tab { color: var(--accent); }
+  a.folder:hover .folder__papers span { transform: translateY(-10px) rotate(-2.5deg); }
+  a.folder:hover .folder__papers span + span { transform: translateY(-16px) rotate(3deg); }
+  a.folder:hover .folder__arrow { transform: translateX(5px); }
+  a.folder:focus-visible { outline-offset: 8px; }
+
+  /* Not written yet: closed, quieter */
+  .is-pending .folder__papers { display: none; }
+  .is-pending .folder__body { background: #141517; }
+  .is-pending .folder__title, .is-pending .folder__value { color: var(--pearl-dim); }
+  .is-pending .folder__open { color: var(--stone); }
+</style>

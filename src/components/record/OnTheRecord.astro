@@ -1,0 +1,105 @@
+---
+/**
+ * File No. 08 · On the Record: the most credible LinkedIn recommendations, verbatim.
+ * One lead quote, two supporting; each shows who they are and how they worked with Annu.
+ */
+import Folio from '../ui/Folio.astro';
+import site from '../../content/data/site.json';
+import t from '../../content/data/testimonials.json';
+
+const section = site.sections.find((s) => s.id === 'record')!;
+const picks = t.home.map((id) => t.items.find((q) => q.id === id)!);
+const [lead, ...rest] = picks;
+---
+
+<section class="section record" id="record" aria-labelledby="record-home-title">
+  <div class="wrap">
+    <Folio folio={section.folio} />
+    <h2 class="visually-hidden" id="record-home-title">{section.title}</h2>
+
+    <div class="grid record__body">
+      <figure class="record__lead" data-reveal>
+        <blockquote><p>{lead.quote}</p></blockquote>
+        <figcaption>
+          <span class="record__name">{lead.name}</span>
+          <span class="record__title">{lead.title}</span>
+          <span class="t-label">{lead.relation} · {lead.date}</span>
+        </figcaption>
+      </figure>
+
+      <div class="record__side">
+        {rest.map((q) => (
+          <figure class="record__item" data-reveal>
+            <blockquote><p>{q.quote}</p></blockquote>
+            <figcaption>
+              <span class="record__name">{q.name}</span>
+              <span class="record__title">{q.title}</span>
+              <span class="t-label">{q.relation} · {q.date}</span>
+            </figcaption>
+          </figure>
+        ))}
+        <a class="record__source" href={t.linkedin.href} target="_blank" rel="noopener">
+          {t.linkedin.label} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .record__body { padding-top: clamp(3rem, 7vw, 6rem); row-gap: 3.5rem; align-items: start; }
+
+  blockquote { margin: 0; }
+  /* Quotes are read as sentences, not headlines: lighter weight, near-neutral tracking, open leading. */
+  blockquote p::before { content: '“'; color: var(--accent); }
+  blockquote p::after { content: '”'; color: var(--accent); }
+
+  .record__lead { grid-column: 1 / span 7; margin: 0; }
+  .record__lead blockquote p {
+    font-size: clamp(1.75rem, 3.3vw, 3.25rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+    color: var(--pearl);
+    max-width: 24ch;
+    text-indent: -0.42em;
+  }
+
+  .record__side { grid-column: 9 / -1; display: grid; gap: 3rem; padding-top: clamp(0rem, 4vw, 3.5rem); }
+  .record__item { margin: 0; }
+  .record__item blockquote p {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.55;
+    letter-spacing: 0.002em;
+    font-weight: 400;
+    color: var(--pearl);
+    text-indent: -0.42em;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .record__lead figcaption { max-width: 34rem; margin-top: 2rem; }
+  .record__name { color: var(--pearl); font-weight: 500; }
+  .record__title { color: var(--pearl-dim); font-size: 0.9375rem; }
+
+  .record__source {
+    justify-self: start;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--accent);
+    color: var(--pearl);
+    font-size: 0.9375rem;
+    transition: color var(--dur-quick);
+  }
+  .record__source:hover { color: var(--accent); }
+  .record__source span { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .record__lead, .record__side { grid-column: 1 / -1; }
+    .record__side { padding-top: 0; }
+  }
+</style>

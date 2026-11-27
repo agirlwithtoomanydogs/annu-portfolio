@@ -5,6 +5,9 @@
  * Markup is complete without JS; scripts/motion/hero.ts adds the entrance.
  */
 import hero from '../../content/data/hero.json';
+import { url } from '../../lib/url';
+
+const link = (href: string) => (href.startsWith('#') || href.startsWith('mailto:') ? href : url(href));
 
 type Part = { text: string; role?: string };
 
@@ -57,7 +60,7 @@ function glue(parts: Part[]) {
       <ul class="cover__lines" role="list">
         {hero.coverLines.map((s) => (
           <li data-cover-line>
-            <a href={s.href} class="cover__item">
+            <a href={link(s.href)} class="cover__item">
               <span class="cover__num">
                 <span class="visually-hidden">{s.value}</span>
                 <span aria-hidden="true" data-count>{s.value}</span>

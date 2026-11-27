@@ -128,7 +128,8 @@ Home sections, in order:
 6. **Earlier Chapter: Web3**: editorial index list
 7. **The Range**: draggable artifact wall
 8. **How I Work**: AI-native stack + method
-9. **Contact**: with the sleeping dog
+9. **On the Record** (File No. 08): the most credible testimonials
+10. **Contact**: with the sleeping dog
 
 ---
 
@@ -186,7 +187,10 @@ Intro: "Most marketers own a stage. I own the journey."
   and website revamps; founder personal branding; escalation communications.
 - Artifacts (Drive → `E-Materials`, `Newsletter`, `One Pagers`, `Decks`, `PPC`):
   newsletters, recaps, webinar decks, brochures, ebook, one-pagers. **Decks = blurred.**
-- ⚠️ TODO confirm with Annu: AIF fund size (old site said ₹300 Cr target) before using it.
+- AIF (confirmed by Annu in Step 4 from the AIF deck): BetterInvest Media & Entertainment Fund,
+  AIF Cat II, close-ended, fund size **₹300 Cr + ₹200 Cr green-shoe option**. Do NOT publish the
+  target IRR or fund term: return figures for an AIF should not be marketed publicly. The deck
+  itself stays blurred.
 
 ### Case File 02 · Jobscoot
 - Title: **"A growth engine, from zero."** · US career-services startup (0→1) · 2025 – present
@@ -254,6 +258,20 @@ Source: the matching Google Drive folders.
   Midjourney, Runway, HeyGen, Kling, Cursor, v0, Make, Zapier · Ahrefs, SEMrush, SurferSEO,
   GA4, Search Console · HubSpot, Salesforce, Smartlead, Mixpanel, Webflow.
 - Line: "I also train teams to put AI into their marketing workflows, and keep the judgement human."
+
+### Testimonials ("On the record")
+_Added in Step 4 at Annu's request._ Source: Annu's LinkedIn recommendations, stored word for word
+in `src/content/data/testimonials.json` (10 people). Rules: never reword; trim only with "…";
+show name + relationship + month/year, no photos; drop em dashes by trimming, not rewriting.
+  Testimonials are set **upright, weight 400, near-neutral tracking (about -0.015em large,
+  0 small) and open leading (1.2 to 1.55)**, never the tight headline tracking. No italic.
+- **Only the most credible are shown** (Annu's call): people who managed Annu, hired her, or
+  reported to her, with recent, specific recommendations. The other six stay stored, unused.
+  - Home, File No. 08 · On the Record: Ruthvik Sai (lead; managed Annu, builds CredX),
+    Tripadh Naidu (client), Kshitij Deshmukh (fintech & alternative investments). Ends with a
+    link to all recommendations on LinkedIn.
+  - BetterInvest case page: Ramya Shree (reported to Annu at BetterInvest).
+  - Jobscoot case page (Step 5): Ruthvik Sai.
 
 ### Contact
 - Folio: `FILE NO. 09 · OPEN`

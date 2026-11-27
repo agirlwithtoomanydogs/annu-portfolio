@@ -8,13 +8,17 @@ import Folio from '../components/ui/Folio.astro';
 import Hero from '../components/hero/Hero.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import Lifecycle from '../components/lifecycle/Lifecycle.astro';
+import CaseFiles from '../components/files/CaseFiles.astro';
+import OnTheRecord from '../components/record/OnTheRecord.astro';
 import LedgerCounter from '../components/ledger/LedgerCounter.astro';
 import hero from '../content/data/hero.json';
 import site from '../content/data/site.json';
 
 const { preview } = site;
 const clients = site.sections.find((s) => s.id === 'clients')!;
-const later = site.sections.slice(3);
+// Sections not built yet render as labelled placeholders, in their final order.
+const built = ['intro', 'clients', 'lifecycle', 'files', 'record'];
+const later = site.sections.filter((s) => !built.includes(s.id));
 const fileNo = (folio: string) => folio.match(/\d{2}/)?.[0] ?? '';
 const variants = ['left', 'right', 'center'] as const;
 ---
@@ -24,8 +28,11 @@ const variants = ['left', 'right', 'center'] as const;
     <Hero />
     <Marquee folio={clients.folio} id={clients.id} />
     <Lifecycle />
+    <CaseFiles />
 
     {later.map((s, i) => (
+      <>
+      {s.id === 'contact' && <OnTheRecord />}
       <section class={`section placeholder placeholder--${variants[i % 3]}`} id={s.id} aria-labelledby={`${s.id}-title`}>
         <div class="wrap">
           <Folio folio={s.folio} />
@@ -38,6 +45,7 @@ const variants = ['left', 'right', 'center'] as const;
           </div>
         </div>
       </section>
+      </>
     ))}
   </main>
   <LedgerCounter initial={hero.ledger} />

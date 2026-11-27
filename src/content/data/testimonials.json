@@ -1,0 +1,120 @@
+{
+  "_note": "LinkedIn recommendations, copied word for word from Annu's profile (Step 4). Only trim with an ellipsis; never reword. 'quote' is the line used on the site; 'full' is the complete recommendation.",
+  "label": "On the Record",
+  "items": [
+    {
+      "id": "ramya",
+      "name": "Ramya Shree",
+      "title": "Putting the 'marketing' back in content marketing",
+      "relation": "Reported to Annu at BetterInvest",
+      "date": "Jan 2025",
+      "file": "betterinvest",
+      "quote": "It was a privilege to work under Annu Singh at BetterInvest. Her leadership, strategic thinking, and ability to guide the team were truly inspiring. She consistently drove results while ensuring a collaborative and supportive environment.",
+      "full": "It was a privilege to work under Annu Singh at BetterInvest. Her leadership, strategic thinking, and ability to guide the team were truly inspiring. She consistently drove results while ensuring a collaborative and supportive environment. I highly recommend her for any future endeavors.",
+      "use": true
+    },
+    {
+      "id": "ruthvik",
+      "name": "Ruthvik Sai",
+      "title": "Building CredX · Product @Visibol",
+      "relation": "Managed Annu directly",
+      "date": "Jul 2026",
+      "file": "jobscoot",
+      "quote": "Annu has demonstrated strong ownership from day one. She thinks beyond execution, understands customer psychology deeply, and consistently approaches growth with a data-backed, experimentation-first mindset.",
+      "full": "Annu has demonstrated strong ownership from day one. She thinks beyond execution, understands customer psychology deeply, and consistently approaches growth with a data-backed, experimentation-first mindset. What I value most is her bias for accountability and her team-first attitude. She proactively unblocks others, shares learnings, and optimizes for collective outcomes rather than individual wins. A strong start in just one month. Looking forward to seeing her scale impact, accelerate growth loops, and create compounding value for the business.",
+      "use": true
+    },
+    {
+      "id": "tripadh",
+      "name": "Tripadh Naidu",
+      "title": "Building self-improving memory for AI coding agents",
+      "relation": "Client",
+      "date": "Sep 2026",
+      "quote": "What I appreciate most is that she doesn't just follow instructions, she brings her own ideas and thinks about what would actually work for the audience.",
+      "full": "I've been working with Anu on our content strategy for the past month, and I've had a really good experience so far. She's been consistent, and more importantly, she takes the time to understand the product and the direction before creating content. What I appreciate most is that she doesn't just follow instructions, she brings her own ideas and thinks about what would actually work for the audience. We've been refining the strategy along the way, and she's adapted really well to the changes. It's been great working with someone who takes ownership of the work and genuinely cares about getting better results. I'd definitely recommend Anu to anyone looking for someone who can take content seriously and contribute beyond just execution.",
+      "use": true
+    },
+    {
+      "id": "kshitij",
+      "name": "Kshitij Deshmukh",
+      "title": "FinTech, Lending & Alternative Investments · Strategy · Operations",
+      "relation": "Worked with Annu on a different team",
+      "date": "Oct 2025",
+      "quote": "What stood out most was her ability to blend strategic clarity with practical execution…",
+      "full": "I had the opportunity to work with Annu for less than six months, but in that short span, she left a lasting impression through her sharp technical expertise in marketing and the thoughtful approach she brought to every campaign she directed. What stood out most was her ability to blend strategic clarity with practical execution, ensuring that every initiative wasn't just well-planned but also well-delivered. She carries herself with a strong sense of professional etiquette, communicates with clarity, and isn't hesitant to be direct when the situation demands it. This balance makes working with her both efficient and inspiring. Annu is someone who naturally raises the bar for the team around her.",
+      "fullNote": "Original uses an em dash before 'ensuring'; shown here with a comma per the site's no-em-dash rule. The site quote is trimmed before it.",
+      "use": true
+    },
+    {
+      "id": "nilanjan",
+      "name": "Nilanjan Mukherjee",
+      "title": "Marketing @WeTrade",
+      "relation": "Worked with Annu on a different team",
+      "date": "Oct 2022",
+      "quote": "Composed. Efficient. Aware. … Annu was always quick to put the provided data into context and made sure the content stood out.",
+      "full": "Composed. Efficient. Aware. These are the three traits that define Annu's work ethic. Had the pleasure of collaborating with her on an internal marketing project, Annu was always quick to put the provided data into context and made sure the content stood out. It was truly a pleasure working with her.",
+      "use": false
+    },
+    {
+      "id": "snehal",
+      "name": "Snehal Sharma",
+      "title": "Content Specialist",
+      "relation": "Same team",
+      "date": "Oct 2022",
+      "file": "web3:blockwiz",
+      "quote": "Her multitasking ability was unlike I've seen before and made an applause-worthy contribution to all the case studies done for Blockwiz.",
+      "full": "I've had the pleasure of working with Annu. Her multitasking ability was unlike I've seen before and made an applause-worthy contribution to all the case studies done for Blockwiz. I was impressed by Annu's ability to handle any situation calmly and patiently, even with the toughest situtaions. She is a great teammate to work with and is always helpful and cordial.",
+      "use": false
+    },
+    {
+      "id": "suhail",
+      "name": "Suhail Lone",
+      "title": "Web3 Marketer · Driving TVL Growth & Adoption",
+      "relation": "Worked with Annu on a different team",
+      "date": "Oct 2022",
+      "quote": "Annu is a take-charge person who is able to present creative solutions to complex problems and communicate the benefits to the company.",
+      "full": "I've had the pleasure of working with Annu. Her abilities in leadership makes her to view solutions rather than problems. Thanks to interpersonal skills she has great relations with both company clients and potential customers. She showed a high level of content management, brand strategist, and social media management skills and was a valuable contributor to our projects. Besides being an out of the box thinker, she is joy to work with, Annu is a take-charge person who is able to present creative solutions to complex problems and communicate the benefits to the company. I have always felt Annu was one of the best team mates I've ever had the opportunity of working with",
+      "use": false
+    },
+    {
+      "id": "sylvia",
+      "name": "Sylvia Jemutai",
+      "title": "Technical SEO Manager",
+      "relation": "Managed Annu directly",
+      "date": "Nov 2022",
+      "quote": "She is willing to learn, relearn and unlearn at all times.",
+      "full": "Working with Annu was such a great experience. she is willing to learn, relearn and unlearn at all times. She has a positive attitude towards life and always loves to figure out tasks. I wish you all the best Annu. It was a pleasure working with you.",
+      "use": false
+    },
+    {
+      "id": "william",
+      "name": "William Qanavizian",
+      "title": "Founder, AgentsDash.Ai",
+      "relation": "Managed Annu directly",
+      "date": "Apr 2022",
+      "quote": "Annu's multitasking ability was amazing, as she worked independently and helped to increase our company's growth level.",
+      "full": "Annu's multitasking ability was amazing, as she worked independently and helped to increase our company's growth level.",
+      "use": false
+    },
+    {
+      "id": "guy",
+      "name": "Guy Enosh",
+      "title": "Founder, Emailwiz.ai",
+      "relation": "Managed Annu directly",
+      "date": "Dec 2021",
+      "quote": "Annu is a good copywriter, with great communication skills and who puts a lot of effort into her work.",
+      "full": "Annu is a good copywriter, with great communication skills and who puts a lot of effort into her work. She is willing to learn and always thrives to get better. It was a pleasure working with you!",
+      "use": false
+    }
+  ],
+  "_selection": "Only the most credible are shown: people who managed Annu, hired her, or reported to her, with recent, specific recommendations. The rest stay stored but unused.",
+  "linkedin": {
+    "label": "Read every recommendation on LinkedIn",
+    "href": "https://www.linkedin.com/in/annusinghmarketingspecialist007/details/recommendations/"
+  },
+  "home": [
+    "ruthvik",
+    "tripadh",
+    "kshitij"
+  ]
+}

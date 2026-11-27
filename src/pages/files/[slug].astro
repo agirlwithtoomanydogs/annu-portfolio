@@ -1,0 +1,326 @@
+---
+/**
+ * Case-file page template (CLAUDE.md §5, §6). One page per written case file.
+ * Content comes from src/content/files/<slug>.md; nothing is hard-coded here.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArtifactCard from '../../components/lifecycle/ArtifactCard.astro';
+import LedgerCounter from '../../components/ledger/LedgerCounter.astro';
+import site from '../../content/data/site.json';
+import lc from '../../content/data/lifecycle.json';
+import testimonials from '../../content/data/testimonials.json';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('files')).sort((a, b) => a.data.order - b.data.order);
+  return all
+    .filter((f) => f.data.ready)
+    .map((f) => {
+      const next = all[(all.indexOf(f) + 1) % all.length];
+      return { params: { slug: f.id }, props: { file: f, next } };
+    });
+}
+
+interface Props { file: CollectionEntry<'files'>; next: CollectionEntry<'files'> }
+const { file, next } = Astro.props;
+const d = file.data;
+const t = site.casePage;
+const onRecord = testimonials.items.filter((q) => q.file === file.id);
+const ledgerStart = d.ledger ? `${d.ledger.prefix}${d.ledger.from}${d.ledger.suffix}` : '';
+---
+
+<Base title={`${d.client}: ${d.title} · Annu Singh`} description={`${d.headline.value} ${d.headline.caption}. ${d.framing ?? d.title}`}>
+  <script is:inline slot="head">
+    // Arriving from a home folder: start under the expanded folder panel, then wipe it away.
+    try {
+      if (sessionStorage.getItem('folder-transition')) {
+        document.documentElement.classList.add('from-folder');
+        sessionStorage.removeItem('folder-transition');
+      }
+    } catch (e) {}
+  </script>
+
+  <div class="case-curtain" aria-hidden="true" data-curtain>
+    <span class="case-curtain__tab">Case {d.no}</span>
+  </div>
+
+  <header class="wrap case-bar">
+    <a class="case-back" href={`${url('')}#files`}><span aria-hidden="true">←</span> {t.back}</a>
+    <span class="t-label case-running">{site.runningHeader}</span>
+  </header>
+
+  <main id="main" class="case" data-case data-ledger-scrub={d.ledger ? JSON.stringify(d.ledger) : undefined}>
+    <!-- Cover of the file -->
+    <section class="wrap case-hero" aria-labelledby="case-title">
+      <p class="t-label case-tab" data-case-in><span class="t-accent">Case {d.no}</span> · {d.client}</p>
+      <h1 class="case-title" id="case-title" data-case-title>{d.title}</h1>
+
+      <div class="grid case-hero__foot">
+        <dl class="case-meta" data-case-in>
+          {d.role && <div><dt>{t.role}</dt><dd>{d.role}</dd></div>}
+          {d.location && <div><dt>{t.location}</dt><dd>{d.location}</dd></div>}
+          <div><dt>{t.period}</dt><dd>{d.period}</dd></div>
+        </dl>
+        <p class="case-headline" data-case-in>
+          <span class="case-headline__value">{d.headline.value}</span>
+          <span class="t-label case-headline__cap">{d.headline.caption}</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Documents fan out of the folder -->
+    {d.artifacts && (
+      <section class="case-docs" aria-label={t.artifactsLabel}>
+        <p class="wrap t-label case-docs__label">{t.artifactsLabel}</p>
+        <div class="case-docs__fan" data-fan>
+          {d.artifacts.map((c, i) => (
+            <div class="case-docs__item"><ArtifactCard card={c as any} stamp={lc.stamp} index={i} /></div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Framing -->
+    {d.framing && (
+      <section class="wrap case-framing" data-reveal>
+        <blockquote class="case-quote"><p>{d.framing}</p></blockquote>
+      </section>
+    )}
+
+    <!-- Chapters -->
+    {d.chapters && (
+      <section class="wrap case-chapters" aria-labelledby="chapters-title">
+        <h2 class="t-label case-section-label" id="chapters-title">{t.chaptersLabel}</h2>
+        <ol class="case-chapters__list">
+          {d.chapters.map((c, i) => (
+            <li class="grid case-chapter" data-reveal>
+              <span class="case-chapter__no">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="case-chapter__title">{c.title}</h3>
+              <div class="case-chapter__body">
+                <p>{c.body}</p>
+                {c.result && (
+                  <p class="case-chapter__result">
+                    <span class="case-chapter__result-value">{c.result.value}</span>
+                    <span class="t-label">{c.result.caption}</span>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Supporting results -->
+    {d.results && (
+      <section class="wrap case-results" aria-labelledby="results-title">
+        <h2 class="t-label case-section-label" id="results-title">{t.resultsLabel}</h2>
+        <ul class="grid case-results__list" role="list">
+          {d.results.map((r) => (
+            <li data-reveal>
+              <span class="case-results__value">{r.value}</span>
+              <span class="case-results__cap">{r.caption}</span>
+            </li>
+          ))}
+        </ul>
+        {d.alsoOwned && (
+          <p class="case-also" data-reveal>
+            <span class="t-label">{t.alsoLabel}</span>
+            {d.alsoOwned.join(' · ')}
+          </p>
+        )}
+      </section>
+    )}
+
+    <!-- On the record: what people who worked with Annu here said (LinkedIn, verbatim) -->
+    {onRecord.length > 0 && (
+      <section class="wrap case-record" aria-labelledby="record-title">
+        <h2 class="t-label case-section-label" id="record-title">{testimonials.label}</h2>
+        {onRecord.map((q) => (
+          <figure class="case-record__item" data-reveal>
+            <blockquote><p>{q.quote}</p></blockquote>
+            <figcaption>
+              <span class="case-record__name">{q.name}</span>
+              <span class="t-label">{q.relation} · {q.date}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <!-- Next file -->
+    <nav class="wrap case-next" aria-label={t.nextLabel}>
+      {next.data.ready ? (
+        <a class="case-next__link" href={url(`files/${next.id}/`)}>
+          <span class="t-label">{t.nextLabel} · Case {next.data.no}</span>
+          <span class="case-next__title">{next.data.client}: {next.data.title}</span>
+        </a>
+      ) : (
+        <div class="case-next__link is-pending">
+          <span class="t-label">{t.nextLabel} · Case {next.data.no} · {t.pending}</span>
+          <span class="case-next__title">{next.data.client}: {next.data.title}</span>
+        </div>
+      )}
+      <a class="case-back" href={`${url('')}#files`}><span aria-hidden="true">←</span> {t.back}</a>
+    </nav>
+  </main>
+
+  {d.ledger && <LedgerCounter initial={ledgerStart} />}
+</Base>
+
+<script>
+  import { initCasePage } from '../../scripts/motion/case-page';
+  initCasePage();
+</script>
+
+<style>
+  /* ---------- Curtain (continuation of the expanded folder) ---------- */
+  .case-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: none;
+    background: var(--ink-raised);
+    pointer-events: none;
+  }
+  :global(html.from-folder) .case-curtain { display: block; }
+  .case-curtain__tab {
+    position: absolute;
+    left: var(--margin);
+    top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---------- Bar ---------- */
+  .case-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .case-back {
+    font-family: var(--font-mono);
+    font-size: var(--step-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--pearl);
+  }
+  .case-back span { display: inline-block; color: var(--accent); transition: transform var(--dur-base) var(--ease-out); }
+  .case-back:hover span { transform: translateX(-4px); }
+
+  /* ---------- Hero ---------- */
+  .case-hero { padding-block: clamp(4rem, 12vh, 8rem) clamp(3rem, 8vh, 5rem); }
+  .case-tab { color: var(--pearl-dim); }
+  .case-title {
+    margin-top: 1.5rem;
+    font-size: clamp(3rem, 9.5vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    font-weight: 500;
+    max-width: 11ch;
+  }
+  .case-title :global(.ct-mask) { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .case-hero__foot { margin-top: clamp(3rem, 8vh, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); row-gap: 2rem; align-items: end; }
+  .case-meta { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 0; }
+  .case-meta dt { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); margin-bottom: 0.35rem; }
+  .case-meta dd { margin: 0; color: var(--pearl); max-width: 24ch; }
+  .case-headline { grid-column: 7 / -1; display: grid; justify-items: end; text-align: right; gap: 0.6rem; max-width: none; }
+  .case-headline__value { font-size: clamp(2rem, 3.8vw, 3.75rem); letter-spacing: -0.045em; font-weight: 500; line-height: 1; color: var(--pearl); white-space: nowrap; }
+  .case-headline__cap { color: var(--pearl-dim); }
+
+  /* ---------- Docs fan ---------- */
+  .case-docs { padding-block: clamp(2rem, 6vh, 4rem) clamp(5rem, 12vh, 8rem); overflow: hidden; }
+  .case-docs__label { margin-bottom: 2.5rem; }
+  .case-docs__fan {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-inline: var(--margin);
+  }
+  .case-docs__item { flex: 0 1 17rem; min-width: 0; }
+  .case-docs__item + .case-docs__item { margin-left: -1.5rem; }
+  .case-docs__item:nth-child(even) { margin-top: 2.5rem; }
+
+  /* ---------- Framing ---------- */
+  .case-framing { padding-block: clamp(4rem, 12vh, 8rem); border-top: 1px solid var(--line); }
+  .case-quote { margin: 0; }
+  .case-quote p {
+    font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--pearl);
+    max-width: 24ch;
+    margin-left: auto;
+    text-indent: -0.4em;
+  }
+  .case-quote p::before { content: '“'; color: var(--accent); }
+  .case-quote p::after { content: '”'; color: var(--accent); }
+
+  /* ---------- Chapters ---------- */
+  .case-section-label { color: var(--pearl-dim); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .case-chapters { padding-bottom: clamp(4rem, 10vh, 7rem); }
+  .case-chapters__list { list-style: none; padding: 0; margin: 0; }
+  .case-chapter { padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); row-gap: 1rem; align-items: baseline; }
+  .case-chapter__no { grid-column: 1 / span 1; font-family: var(--font-mono); font-size: var(--step-label); color: var(--accent); }
+  .case-chapter__title { grid-column: 2 / span 4; font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -0.035em; font-weight: 500; line-height: 1.05; }
+  .case-chapter__body { grid-column: 7 / -1; display: grid; gap: 1.5rem; }
+  .case-chapter__body p { color: var(--pearl-dim); }
+  .case-chapter__result { display: grid; gap: 0.4rem; padding: 1.25rem 1.5rem; background: var(--ink-raised); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .case-chapter__result-value { font-size: clamp(2rem, 3vw, 2.75rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1; color: var(--pearl); }
+
+  /* ---------- Results ---------- */
+  .case-results { padding-bottom: clamp(4rem, 10vh, 7rem); }
+  .case-results__list { list-style: none; padding: 0; margin: 2.5rem 0 0; row-gap: 2.5rem; }
+  .case-results__list li { grid-column: span 4; display: grid; gap: 0.75rem; align-content: start; }
+  .case-results__value { font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -0.055em; font-weight: 500; line-height: 0.9; color: var(--pearl); }
+  .case-results__cap { color: var(--pearl-dim); max-width: 28ch; }
+  .case-also { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: baseline; color: var(--pearl); max-width: none; }
+
+  /* ---------- On the record ---------- */
+  .case-record { padding-bottom: clamp(4rem, 10vh, 7rem); }
+  .case-record__item { margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1.5rem; }
+  .case-record__item blockquote { grid-column: 3 / -1; margin: 0; }
+  .case-record__item blockquote p {
+    font-size: clamp(1.375rem, 2.3vw, 2.125rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    color: var(--pearl);
+    max-width: 34ch;
+    text-indent: -0.42em;
+  }
+  .case-record__item blockquote p::before { content: '“'; color: var(--accent); }
+  .case-record__item blockquote p::after { content: '”'; color: var(--accent); }
+  .case-record__item figcaption { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; padding-top: 1rem; border-top: 1px solid var(--line); max-width: 52rem; }
+  .case-record__name { color: var(--pearl); font-weight: 500; }
+  @media (max-width: 767px) {
+    .case-record__item blockquote, .case-record__item figcaption { grid-column: 1 / -1; }
+  }
+
+  /* ---------- Next ---------- */
+  .case-next { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; padding-block: clamp(3rem, 8vh, 5rem) clamp(4rem, 10vh, 6rem); border-top: 1px solid var(--line); }
+  .case-next__link { display: grid; gap: 0.75rem; }
+  .case-next__title { font-size: clamp(1.75rem, 3.4vw, 3.25rem); letter-spacing: -0.04em; font-weight: 500; line-height: 1; color: var(--pearl); transition: color var(--dur-quick); }
+  a.case-next__link:hover .case-next__title { color: var(--accent); }
+  .case-next__link.is-pending .case-next__title { color: var(--pearl-dim); }
+
+  @media (max-width: 767px) {
+    .case-meta, .case-headline { grid-column: 1 / -1; }
+    .case-headline { justify-items: start; text-align: left; }
+    .case-headline__value { white-space: normal; }
+    .case-docs__fan { flex-wrap: wrap; gap: 1.25rem; justify-content: flex-start; }
+    .case-docs__item { flex: 1 1 calc(50% - 1rem); }
+    .case-docs__item + .case-docs__item { margin-left: 0; }
+    .case-docs__item:nth-child(even) { margin-top: 1.5rem; }
+    .case-chapter__no, .case-chapter__title, .case-chapter__body { grid-column: 1 / -1; }
+    .case-results__list li { grid-column: 1 / -1; }
+  }
+</style>
